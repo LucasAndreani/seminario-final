@@ -7,6 +7,8 @@ import M_TricasMobile from "./pages/M_TricasMobile";
 import FichaSocioMobile2 from "./pages/FichaSocioMobile2";
 import SociosMobile from "./pages/SociosMobile";
 import DashboardMobile2 from "./pages/DashboardMobile2";
+import Asistencia from "./pages/Asistencia";
+import AsistenciaMobile from "./pages/AsistenciaMobile";
 
 function App() {
   return (
@@ -18,10 +20,12 @@ function App() {
           <Route path="/socios" element={<ListadoDeSocios />} />
           <Route path="/socios/:id" element={<FichaDelSocio />} />
           <Route path="/metricas" element={<M_TricasAvanzadas />} />
+          <Route path="/asistencia" element={<Asistencia />} />
           <Route path="/mobile/dashboard" element={<DashboardMobile2 />} />
           <Route path="/mobile/socios" element={<SociosMobile />} />
           <Route path="/mobile/socios/:id" element={<FichaSocioMobile2 />} />
           <Route path="/mobile/metricas" element={<M_TricasMobile />} />
+          <Route path="/mobile/asistencia" element={<AsistenciaMobile />} />
         </Routes>
       </div>
     </BrowserRouter>

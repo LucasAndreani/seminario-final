@@ -17,7 +17,7 @@ function FichaSocioMobile2() {
           data-node-id="04f8f4ca"
         >
           <div
-            className="flex w-full flex-col items-center gap-3 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-6"
+            className="flex w-full flex-col items-center gap-3 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-6"
             data-node-id="8a6b0aca"
           >
             <div
@@ -25,7 +25,7 @@ function FichaSocioMobile2() {
               data-node-id="2e7f58a1"
             >
               <span
-                className="font-['Inter'] text-[28px] font-[700] leading-[36px] text-[#ffffff]"
+                className="font-['Outfit'] text-[28px] font-[700] leading-[36px] text-[#ffffff]"
                 data-node-id="20c2c5b3"
               >
                 MC
@@ -36,13 +36,13 @@ function FichaSocioMobile2() {
               data-node-id="86ec325b"
             >
               <span
-                className="font-['Inter'] text-[22px] font-[700] leading-[28px] text-[#1e293b]"
+                className="font-['Outfit'] text-[22px] font-[700] leading-[28px] text-[#1e293b]"
                 data-node-id="69e0b382"
               >
                 Martín Castillo
               </span>
               <span
-                className="font-['Inter'] text-[13px] font-[400] leading-[19px] text-[#64748b]"
+                className="font-['Outfit'] text-[13px] font-[400] leading-[19px] text-[#64748b]"
                 data-node-id="7c62948b"
               >
                 Socio desde Enero 2024
@@ -53,7 +53,7 @@ function FichaSocioMobile2() {
               data-node-id="7884efae"
             >
               <span
-                className="font-['Inter'] text-[12px] font-[600] leading-[18px] text-[#d97706]"
+                className="font-['Outfit'] text-[12px] font-[600] leading-[18px] text-[#d97706]"
                 data-node-id="5582b406"
               >
                 En riesgo · Plan Premium Mensual
@@ -61,11 +61,11 @@ function FichaSocioMobile2() {
             </div>
           </div>
           <div
-            className="flex w-full flex-col items-start gap-4 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
+            className="flex w-full flex-col items-start gap-4 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
             data-node-id="d0d024a4"
           >
             <span
-              className="font-['Inter'] text-[15px] font-[600] leading-[22px] text-[#1e293b]"
+              className="font-['Outfit'] text-[15px] font-[600] leading-[22px] text-[#1e293b]"
               data-node-id="3b75fb4c"
             >
               Datos de Contacto
@@ -79,7 +79,7 @@ function FichaSocioMobile2() {
                 data-node-id="d77c1a9c"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#94a3b8] h-4 w-4 flex-none"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#94a3b8] h-4 w-4 flex-none"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -105,7 +105,7 @@ function FichaSocioMobile2() {
                   />
                 </svg>
                 <span
-                  className="font-['Inter'] text-[14px] font-[400] leading-[21px] text-[#475569]"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#475569]"
                   data-node-id="7ea9aac2"
                 >
                   martin.castillo@email.com
@@ -116,7 +116,7 @@ function FichaSocioMobile2() {
                 data-node-id="8cc66062"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#94a3b8] h-4 w-4 flex-none"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#94a3b8] h-4 w-4 flex-none"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -133,7 +133,7 @@ function FichaSocioMobile2() {
                   />
                 </svg>
                 <span
-                  className="font-['Inter'] text-[14px] font-[400] leading-[21px] text-[#475569]"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#475569]"
                   data-node-id="266bba9b"
                 >
                   +54 11 5678-9012
@@ -144,7 +144,7 @@ function FichaSocioMobile2() {
                 data-node-id="cd2ec582"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#94a3b8] h-4 w-4 flex-none"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#94a3b8] h-4 w-4 flex-none"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -173,7 +173,7 @@ function FichaSocioMobile2() {
                   />
                 </svg>
                 <span
-                  className="font-['Inter'] text-[14px] font-[400] leading-[21px] text-[#475569]"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#475569]"
                   data-node-id="6e9d54ae"
                 >
                   Av. Corrientes 1234, CABA
@@ -182,11 +182,11 @@ function FichaSocioMobile2() {
             </div>
           </div>
           <div
-            className="flex w-full flex-col items-start gap-4 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
+            className="flex w-full flex-col items-start gap-4 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
             data-node-id="fc0d73bb"
           >
             <span
-              className="font-['Inter'] text-[15px] font-[600] leading-[22px] text-[#1e293b]"
+              className="font-['Outfit'] text-[15px] font-[600] leading-[22px] text-[#1e293b]"
               data-node-id="c7084df0"
             >
               Membresía
@@ -196,13 +196,13 @@ function FichaSocioMobile2() {
               data-node-id="9683d0e7"
             >
               <span
-                className="font-['Inter'] text-[13px] font-[500] leading-[19px] text-[#94a3b8]"
+                className="font-['Outfit'] text-[13px] font-[500] leading-[19px] text-[#94a3b8]"
                 data-node-id="d4268fdf"
               >
                 Tipo de plan
               </span>
               <span
-                className="font-['Inter'] text-[14px] font-[600] leading-[21px] text-[#1e293b]"
+                className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#1e293b]"
                 data-node-id="76f62698"
               >
                 Premium Mensual
@@ -213,13 +213,13 @@ function FichaSocioMobile2() {
               data-node-id="156132d1"
             >
               <span
-                className="font-['Inter'] text-[13px] font-[500] leading-[19px] text-[#94a3b8]"
+                className="font-['Outfit'] text-[13px] font-[500] leading-[19px] text-[#94a3b8]"
                 data-node-id="a2844124"
               >
                 Vencimiento
               </span>
               <span
-                className="font-['Inter'] text-[14px] font-[600] leading-[21px] text-[#d97706]"
+                className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#d97706]"
                 data-node-id="5ca87a3d"
               >
                 15 Jul 2026
@@ -230,21 +230,21 @@ function FichaSocioMobile2() {
               data-node-id="03d092f8"
             >
               <span
-                className="font-['Inter'] text-[13px] font-[500] leading-[19px] text-[#94a3b8]"
+                className="font-['Outfit'] text-[13px] font-[500] leading-[19px] text-[#94a3b8]"
                 data-node-id="39dd75eb"
               >
                 Cuota mensual
               </span>
               <span
-                className="font-['Inter'] text-[14px] font-[600] leading-[21px] text-[#1e293b]"
+                className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#1e293b]"
                 data-node-id="4a37fb0c"
               >
-                $18.500
+                $40.000
               </span>
             </div>
           </div>
           <div
-            className="flex w-full flex-col items-start gap-4 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
+            className="flex w-full flex-col items-start gap-4 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
             data-node-id="5089599d"
           >
             <div
@@ -252,7 +252,7 @@ function FichaSocioMobile2() {
               data-node-id="b4689dc0"
             >
               <span
-                className="font-['Inter'] text-[15px] font-[600] leading-[22px] text-[#1e293b]"
+                className="font-['Outfit'] text-[15px] font-[600] leading-[22px] text-[#1e293b]"
                 data-node-id="7d82c31c"
               >
                 Health Score
@@ -262,7 +262,7 @@ function FichaSocioMobile2() {
                 data-node-id="9acd16a4"
               >
                 <span
-                  className="font-['Inter'] text-[18px] font-[700] leading-[24px] text-[#b91c1c]"
+                  className="font-['Outfit'] text-[18px] font-[700] leading-[24px] text-[#b91c1c]"
                   data-node-id="9a796607"
                 >
                   8/10
@@ -282,13 +282,13 @@ function FichaSocioMobile2() {
                   data-node-id="f27320d4"
                 >
                   <span
-                    className="font-['Inter'] text-[13px] font-[500] leading-[19px] text-[#475569]"
+                    className="font-['Outfit'] text-[13px] font-[500] leading-[19px] text-[#475569]"
                     data-node-id="5208d022"
                   >
                     Frecuencia de asistencia
                   </span>
                   <span
-                    className="font-['Inter'] text-[13px] font-[600] leading-[19px] text-[#ef4444]"
+                    className="font-['Outfit'] text-[13px] font-[600] leading-[19px] text-[#ef4444]"
                     data-node-id="19f5414a"
                   >
                     Bajo
@@ -313,13 +313,13 @@ function FichaSocioMobile2() {
                   data-node-id="b6f3a4ee"
                 >
                   <span
-                    className="font-['Inter'] text-[13px] font-[500] leading-[19px] text-[#475569]"
+                    className="font-['Outfit'] text-[13px] font-[500] leading-[19px] text-[#475569]"
                     data-node-id="eacc70f0"
                   >
                     Regularidad semanal
                   </span>
                   <span
-                    className="font-['Inter'] text-[13px] font-[600] leading-[19px] text-[#f59e0b]"
+                    className="font-['Outfit'] text-[13px] font-[600] leading-[19px] text-[#f59e0b]"
                     data-node-id="cce684da"
                   >
                     Medio
@@ -344,13 +344,13 @@ function FichaSocioMobile2() {
                   data-node-id="e1363d27"
                 >
                   <span
-                    className="font-['Inter'] text-[13px] font-[500] leading-[19px] text-[#475569]"
+                    className="font-['Outfit'] text-[13px] font-[500] leading-[19px] text-[#475569]"
                     data-node-id="6b6e642b"
                   >
                     Tendencia 30 días
                   </span>
                   <span
-                    className="font-['Inter'] text-[13px] font-[600] leading-[19px] text-[#ef4444]"
+                    className="font-['Outfit'] text-[13px] font-[600] leading-[19px] text-[#ef4444]"
                     data-node-id="4a61885d"
                   >
                     Negativa
@@ -375,13 +375,13 @@ function FichaSocioMobile2() {
                   data-node-id="5d9db157"
                 >
                   <span
-                    className="font-['Inter'] text-[13px] font-[500] leading-[19px] text-[#475569]"
+                    className="font-['Outfit'] text-[13px] font-[500] leading-[19px] text-[#475569]"
                     data-node-id="4df8960d"
                   >
                     Pagos al día
                   </span>
                   <span
-                    className="font-['Inter'] text-[13px] font-[600] leading-[19px] text-[#22c55e]"
+                    className="font-['Outfit'] text-[13px] font-[600] leading-[19px] text-[#22c55e]"
                     data-node-id="91c3aba8"
                   >
                     Sí
@@ -399,11 +399,11 @@ function FichaSocioMobile2() {
               </div>
             </div>
             <div
-              className="flex w-full items-start gap-2.5 rounded-[10px] bg-[#fff7ed] px-3.5 py-3.5"
+              className="flex w-full items-start gap-2.5 rounded-none bg-[#fff7ed] px-3.5 py-3.5"
               data-node-id="0876c196"
             >
               <svg
-                className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#d97706] h-4 w-4 flex-none mt-0.5"
+                className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#d97706] h-4 w-4 flex-none mt-0.5"
                 width="1em"
                 height="1em"
                 viewBox="0 0 24 24"
@@ -441,7 +441,7 @@ function FichaSocioMobile2() {
                 />
               </svg>
               <span
-                className="font-['Inter'] text-[13px] font-[400] leading-[20px] text-[#92400e]"
+                className="font-['Outfit'] text-[13px] font-[400] leading-[20px] text-[#92400e]"
                 data-node-id="3e2b4539"
               >
                 Martín redujo su frecuencia de 4x a 1x por semana. No asiste
@@ -450,7 +450,7 @@ function FichaSocioMobile2() {
             </div>
           </div>
           <div
-            className="flex w-full flex-col items-start gap-4 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
+            className="flex w-full flex-col items-start gap-4 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
             data-node-id="6bb26e9f"
           >
             <div
@@ -458,11 +458,11 @@ function FichaSocioMobile2() {
               data-node-id="11592eaf"
             >
               <div
-                className="flex h-9 w-9 flex-none items-center justify-center rounded-[8px] bg-[#f0fdf4]"
+                className="flex h-9 w-9 flex-none items-center justify-center rounded-none bg-[#f0fdf4]"
                 data-node-id="8558be81"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#22c55e] h-5 w-5"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#22c55e] h-5 w-5"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -480,18 +480,18 @@ function FichaSocioMobile2() {
                 </svg>
               </div>
               <span
-                className="font-['Inter'] text-[15px] font-[600] leading-[22px] text-[#1e293b]"
+                className="font-['Outfit'] text-[15px] font-[600] leading-[22px] text-[#1e293b]"
                 data-node-id="c445c92e"
               >
                 Asistente de Reactivación
               </span>
             </div>
             <div
-              className="flex w-full items-center gap-2 rounded-[8px] bg-[#eff6ff] px-3 py-2"
+              className="flex w-full items-center gap-2 rounded-none bg-[#f5f5f5] px-3 py-2"
               data-node-id="4470d027"
             >
               <svg
-                className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#3b82f6] h-4 w-4 flex-none"
+                className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#dc2626] h-4 w-4 flex-none"
                 width="1em"
                 height="1em"
                 viewBox="0 0 24 24"
@@ -508,25 +508,25 @@ function FichaSocioMobile2() {
                 />
               </svg>
               <span
-                className="font-['Inter'] text-[12px] font-[500] leading-[18px] text-[#1d4ed8]"
+                className="font-['Outfit'] text-[12px] font-[500] leading-[18px] text-[#b91c1c]"
                 data-node-id="c369d418"
               >
                 Mensaje sugerido por IA según el perfil
               </span>
             </div>
             <div
-              className="flex w-full flex-col items-start gap-2 rounded-[10px] border border-solid border-[#e2e8f0] bg-[#f8fafc] px-4 py-4"
+              className="flex w-full flex-col items-start gap-2 rounded-none border border-solid border-[#e2e8f0] bg-[#f8fafc] px-4 py-4"
               data-node-id="4ab78aee"
             >
               <span
-                className="font-['Inter'] text-[14px] font-[400] leading-[22px] text-[#334155]"
+                className="font-['Outfit'] text-[14px] font-[400] leading-[22px] text-[#334155]"
                 data-node-id="4dc5bb6a"
               >
                 ¡Hola Martín! Soy Laura de GymMaximum. Noté que no te vimos
                 hace 12 días y quería saber cómo estás.
               </span>
               <span
-                className="font-['Inter'] text-[14px] font-[400] leading-[22px] text-[#334155]"
+                className="font-['Outfit'] text-[14px] font-[400] leading-[22px] text-[#334155]"
                 data-node-id="dbd02111"
               >
                 Esta semana arrancamos un nuevo ciclo de clases funcionales con
@@ -534,11 +534,11 @@ function FichaSocioMobile2() {
               </span>
             </div>
             <div
-              className="flex w-full items-center justify-center gap-2.5 rounded-[10px] bg-[#22c55e] px-5 py-3"
+              className="flex w-full items-center justify-center gap-2.5 rounded-none bg-[#22c55e] px-5 py-3"
               data-node-id="7e8012bf"
             >
               <svg
-                className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#ffffff] h-5 w-5"
+                className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#ffffff] h-5 w-5"
                 width="1em"
                 height="1em"
                 viewBox="0 0 24 24"
@@ -551,18 +551,18 @@ function FichaSocioMobile2() {
                 />
               </svg>
               <span
-                className="font-['Inter'] text-[14px] font-[600] leading-[21px] text-[#ffffff]"
+                className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#ffffff]"
                 data-node-id="94c810db"
               >
                 Copiar y Enviar por WhatsApp
               </span>
             </div>
             <div
-              className="flex w-full items-center justify-center rounded-[10px] border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-2.5"
+              className="flex w-full items-center justify-center rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-2.5"
               data-node-id="81f1c7d3"
             >
               <span
-                className="font-['Inter'] text-[13px] font-[500] leading-[19px] text-[#475569]"
+                className="font-['Outfit'] text-[13px] font-[500] leading-[19px] text-[#475569]"
                 data-node-id="d6fbcf02"
               >
                 Regenerar mensaje
@@ -570,11 +570,11 @@ function FichaSocioMobile2() {
             </div>
           </div>
           <div
-            className="flex w-full flex-col items-start gap-4 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
+            className="flex w-full flex-col items-start gap-4 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
             data-node-id="e8b53799"
           >
             <span
-              className="font-['Inter'] text-[15px] font-[600] leading-[22px] text-[#1e293b]"
+              className="font-['Outfit'] text-[15px] font-[600] leading-[22px] text-[#1e293b]"
               data-node-id="72faa777"
             >
               Últimas Actividades
@@ -592,7 +592,7 @@ function FichaSocioMobile2() {
                   data-node-id="49ff3456"
                 >
                   <svg
-                    className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#ef4444] h-4 w-4"
+                    className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#ef4444] h-4 w-4"
                     width="1em"
                     height="1em"
                     viewBox="0 0 24 24"
@@ -635,20 +635,20 @@ function FichaSocioMobile2() {
                   data-node-id="2060f1d7"
                 >
                   <span
-                    className="font-['Inter'] text-[13px] font-[500] leading-[19px] text-[#1e293b]"
+                    className="font-['Outfit'] text-[13px] font-[500] leading-[19px] text-[#1e293b]"
                     data-node-id="f22dab40"
                   >
                     Sin check-in registrado
                   </span>
                   <span
-                    className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
+                    className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
                     data-node-id="5c4d83d6"
                   >
                     12 días sin actividad
                   </span>
                 </div>
                 <span
-                  className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
+                  className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
                   data-node-id="ebe2d8b3"
                 >
                   20 Jun
@@ -663,7 +663,7 @@ function FichaSocioMobile2() {
                   data-node-id="ca8cee57"
                 >
                   <svg
-                    className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#22c55e] h-4 w-4"
+                    className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#22c55e] h-4 w-4"
                     width="1em"
                     height="1em"
                     viewBox="0 0 24 24"
@@ -685,20 +685,20 @@ function FichaSocioMobile2() {
                   data-node-id="7012c998"
                 >
                   <span
-                    className="font-['Inter'] text-[13px] font-[500] leading-[19px] text-[#1e293b]"
+                    className="font-['Outfit'] text-[13px] font-[500] leading-[19px] text-[#1e293b]"
                     data-node-id="fc9bcfba"
                   >
                     Check-in Musculación
                   </span>
                   <span
-                    className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
+                    className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
                     data-node-id="478b66e3"
                   >
                     Ingreso a las 18:30
                   </span>
                 </div>
                 <span
-                  className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
+                  className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
                   data-node-id="aea9db8f"
                 >
                   20 Jun
@@ -713,7 +713,7 @@ function FichaSocioMobile2() {
                   data-node-id="ae4f7844"
                 >
                   <svg
-                    className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#22c55e] h-4 w-4"
+                    className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#22c55e] h-4 w-4"
                     width="1em"
                     height="1em"
                     viewBox="0 0 24 24"
@@ -735,20 +735,20 @@ function FichaSocioMobile2() {
                   data-node-id="d7e8895c"
                 >
                   <span
-                    className="font-['Inter'] text-[13px] font-[500] leading-[19px] text-[#1e293b]"
+                    className="font-['Outfit'] text-[13px] font-[500] leading-[19px] text-[#1e293b]"
                     data-node-id="9fd923bb"
                   >
                     Clase Funcional
                   </span>
                   <span
-                    className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
+                    className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
                     data-node-id="bc216551"
                   >
                     Asistencia confirmada
                   </span>
                 </div>
                 <span
-                  className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
+                  className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
                   data-node-id="ea1f0d72"
                 >
                   14 Jun
@@ -759,11 +759,11 @@ function FichaSocioMobile2() {
                 data-node-id="d35d54a8"
               >
                 <div
-                  className="flex h-8 w-8 flex-none items-center justify-center rounded-[9999px] bg-[#eff6ff]"
+                  className="flex h-8 w-8 flex-none items-center justify-center rounded-[9999px] bg-[#f5f5f5]"
                   data-node-id="9166135b"
                 >
                   <svg
-                    className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#3b82f6] h-4 w-4"
+                    className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#dc2626] h-4 w-4"
                     width="1em"
                     height="1em"
                     viewBox="0 0 24 24"
@@ -794,20 +794,20 @@ function FichaSocioMobile2() {
                   data-node-id="5afd0a82"
                 >
                   <span
-                    className="font-['Inter'] text-[13px] font-[500] leading-[19px] text-[#1e293b]"
+                    className="font-['Outfit'] text-[13px] font-[500] leading-[19px] text-[#1e293b]"
                     data-node-id="e6f4d5bf"
                   >
                     Pago cuota Junio
                   </span>
                   <span
-                    className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
+                    className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
                     data-node-id="843e7702"
                   >
                     Débito automático procesado
                   </span>
                 </div>
                 <span
-                  className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
+                  className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]"
                   data-node-id="d2612d5a"
                 >
                   1 Jun

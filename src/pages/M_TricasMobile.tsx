@@ -21,13 +21,13 @@ function M_TricasMobile() {
             data-node-id="47df1ee0"
           >
             <span
-              className="font-['Inter'] text-[22px] font-[700] leading-[28px] text-[#0f172a]"
+              className="font-['Outfit'] text-[22px] font-[700] leading-[28px] text-[#0f172a]"
               data-node-id="250ac177"
             >
               Métricas Avanzadas
             </span>
             <span
-              className="font-['Inter'] text-[13px] font-[400] leading-[19px] text-[#64748b]"
+              className="font-['Outfit'] text-[13px] font-[400] leading-[19px] text-[#64748b]"
               data-node-id="f5104cb3"
             >
               Análisis de rendimiento y actividad del gimnasio · Julio 2026
@@ -38,17 +38,17 @@ function M_TricasMobile() {
             data-node-id="851bfb2b"
           >
             <div
-              className="flex flex-col items-start gap-2 self-stretch rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4"
+              className="flex flex-col items-start gap-2 self-stretch rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4"
               data-node-id="809a7c28"
             >
               <span
-                className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
+                className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
                 data-node-id="987532c7"
               >
                 Check-ins totales
               </span>
               <span
-                className="font-['Inter'] text-[22px] font-[700] leading-[28px] text-[#0f172a]"
+                className="font-['Outfit'] text-[22px] font-[700] leading-[28px] text-[#0f172a]"
                 data-node-id="d77fa56d"
               >
                 12.480
@@ -58,7 +58,7 @@ function M_TricasMobile() {
                 data-node-id="d3f31f45"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#16a34a] h-3.5 w-3.5"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#16a34a] h-3.5 w-3.5"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -75,7 +75,7 @@ function M_TricasMobile() {
                   />
                 </svg>
                 <span
-                  className="font-['Inter'] text-[12px] font-[600] leading-[16px] text-[#16a34a]"
+                  className="font-['Outfit'] text-[12px] font-[600] leading-[16px] text-[#16a34a]"
                   data-node-id="80f3ef9e"
                 >
                   8.2%
@@ -83,17 +83,17 @@ function M_TricasMobile() {
               </div>
             </div>
             <div
-              className="flex flex-col items-start gap-2 self-stretch rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4"
+              className="flex flex-col items-start gap-2 self-stretch rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4"
               data-node-id="f13a3d09"
             >
               <span
-                className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
+                className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
                 data-node-id="0864b5aa"
               >
                 Retención promedio
               </span>
               <span
-                className="font-['Inter'] text-[22px] font-[700] leading-[28px] text-[#0f172a]"
+                className="font-['Outfit'] text-[22px] font-[700] leading-[28px] text-[#0f172a]"
                 data-node-id="a3c13ae3"
               >
                 86,5%
@@ -103,7 +103,7 @@ function M_TricasMobile() {
                 data-node-id="d2598dbe"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#dc2626] h-3.5 w-3.5"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#dc2626] h-3.5 w-3.5"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -120,7 +120,7 @@ function M_TricasMobile() {
                   />
                 </svg>
                 <span
-                  className="font-['Inter'] text-[12px] font-[600] leading-[16px] text-[#dc2626]"
+                  className="font-['Outfit'] text-[12px] font-[600] leading-[16px] text-[#dc2626]"
                   data-node-id="ea57bbf5"
                 >
                   2.1%
@@ -128,17 +128,17 @@ function M_TricasMobile() {
               </div>
             </div>
             <div
-              className="flex flex-col items-start gap-2 self-stretch rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4"
+              className="flex flex-col items-start gap-2 self-stretch rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4"
               data-node-id="341cf7bb"
             >
               <span
-                className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
+                className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
                 data-node-id="e2ae33c2"
               >
                 Ocupación pico
               </span>
               <span
-                className="font-['Inter'] text-[22px] font-[700] leading-[28px] text-[#0f172a]"
+                className="font-['Outfit'] text-[22px] font-[700] leading-[28px] text-[#0f172a]"
                 data-node-id="ed832cd0"
               >
                 78%
@@ -148,7 +148,7 @@ function M_TricasMobile() {
                 data-node-id="3ba2f063"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#16a34a] h-3.5 w-3.5"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#16a34a] h-3.5 w-3.5"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -165,7 +165,7 @@ function M_TricasMobile() {
                   />
                 </svg>
                 <span
-                  className="font-['Inter'] text-[12px] font-[600] leading-[16px] text-[#16a34a]"
+                  className="font-['Outfit'] text-[12px] font-[600] leading-[16px] text-[#16a34a]"
                   data-node-id="2dfddaec"
                 >
                   5.4%
@@ -173,17 +173,17 @@ function M_TricasMobile() {
               </div>
             </div>
             <div
-              className="flex flex-col items-start gap-2 self-stretch rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4"
+              className="flex flex-col items-start gap-2 self-stretch rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4"
               data-node-id="b40b11ae"
             >
               <span
-                className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
+                className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
                 data-node-id="e497bf71"
               >
                 Socios activos
               </span>
               <span
-                className="font-['Inter'] text-[22px] font-[700] leading-[28px] text-[#0f172a]"
+                className="font-['Outfit'] text-[22px] font-[700] leading-[28px] text-[#0f172a]"
                 data-node-id="3d62ec7f"
               >
                 1.024
@@ -193,7 +193,7 @@ function M_TricasMobile() {
                 data-node-id="9dd1e45c"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#16a34a] h-3.5 w-3.5"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#16a34a] h-3.5 w-3.5"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -210,7 +210,7 @@ function M_TricasMobile() {
                   />
                 </svg>
                 <span
-                  className="font-['Inter'] text-[12px] font-[600] leading-[16px] text-[#16a34a]"
+                  className="font-['Outfit'] text-[12px] font-[600] leading-[16px] text-[#16a34a]"
                   data-node-id="1404f5ad"
                 >
                   3.7%
@@ -219,7 +219,7 @@ function M_TricasMobile() {
             </div>
           </div>
           <div
-            className="flex w-full flex-col gap-5 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5 items-stretch"
+            className="flex w-full flex-col gap-5 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5 items-stretch"
             data-node-id="f220c9c2"
           >
             <div
@@ -227,13 +227,13 @@ function M_TricasMobile() {
               data-node-id="d491e80a"
             >
               <span
-                className="font-['Inter'] text-[15px] font-[600] leading-[22px] text-[#0f172a]"
+                className="font-['Outfit'] text-[15px] font-[600] leading-[22px] text-[#0f172a]"
                 data-node-id="d8699bc7"
               >
                 Mapa de calor semanal
               </span>
               <span
-                className="font-['Inter'] text-[12px] font-[400] leading-[16px] text-[#64748b]"
+                className="font-['Outfit'] text-[12px] font-[400] leading-[16px] text-[#64748b]"
                 data-node-id="fdd88cb6"
               >
                 Densidad de check-ins por franja horaria
@@ -252,37 +252,37 @@ function M_TricasMobile() {
                   data-node-id="b8ab37c3"
                 />
                 <span
-                  className="min-w-[36px] font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b] text-center flex-1"
+                  className="min-w-[36px] font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b] text-center flex-1"
                   data-node-id="7912819f"
                 >
                   Lun
                 </span>
                 <span
-                  className="min-w-[36px] font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b] text-center flex-1"
+                  className="min-w-[36px] font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b] text-center flex-1"
                   data-node-id="3b93cb6b"
                 >
                   Mar
                 </span>
                 <span
-                  className="min-w-[36px] font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b] text-center flex-1"
+                  className="min-w-[36px] font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b] text-center flex-1"
                   data-node-id="a1804d3e"
                 >
                   Mié
                 </span>
                 <span
-                  className="min-w-[36px] font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b] text-center flex-1"
+                  className="min-w-[36px] font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b] text-center flex-1"
                   data-node-id="bd3f37c1"
                 >
                   Jue
                 </span>
                 <span
-                  className="min-w-[36px] font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b] text-center flex-1"
+                  className="min-w-[36px] font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b] text-center flex-1"
                   data-node-id="430d1f38"
                 >
                   Vie
                 </span>
                 <span
-                  className="min-w-[36px] font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b] text-center flex-1"
+                  className="min-w-[36px] font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b] text-center flex-1"
                   data-node-id="88e4184d"
                 >
                   Sáb
@@ -293,33 +293,33 @@ function M_TricasMobile() {
                 data-node-id="10d0a836"
               >
                 <span
-                  className="w-12 flex-none font-['Inter'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
+                  className="w-12 flex-none font-['Outfit'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
                   data-node-id="769c2ca4"
                 >
                   08:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#dcfce7] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dcfce7] flex-1"
                   data-node-id="f69433a2"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#bbf7d0] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#bbf7d0] flex-1"
                   data-node-id="55ef0965"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#dcfce7] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dcfce7] flex-1"
                   data-node-id="1d207ca9"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#f0fdf4] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#f0fdf4] flex-1"
                   data-node-id="7d76ad6a"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#bbf7d0] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#bbf7d0] flex-1"
                   data-node-id="623354c0"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
                   data-node-id="1edbba7e"
                 />
               </div>
@@ -328,33 +328,33 @@ function M_TricasMobile() {
                 data-node-id="ff9ff9ae"
               >
                 <span
-                  className="w-12 flex-none font-['Inter'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
+                  className="w-12 flex-none font-['Outfit'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
                   data-node-id="10b122ab"
                 >
                   10:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
                   data-node-id="9ba147f7"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
                   data-node-id="664219c6"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#bbf7d0] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#bbf7d0] flex-1"
                   data-node-id="ec04ae55"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
                   data-node-id="4e318cad"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
                   data-node-id="ae4d647f"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
                   data-node-id="62d50e7e"
                 />
               </div>
@@ -363,33 +363,33 @@ function M_TricasMobile() {
                 data-node-id="873004bd"
               >
                 <span
-                  className="w-12 flex-none font-['Inter'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
+                  className="w-12 flex-none font-['Outfit'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
                   data-node-id="c05afb71"
                 >
                   12:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
                   data-node-id="4e9420bb"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
                   data-node-id="0ec1b4de"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
                   data-node-id="cf9cd13c"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
                   data-node-id="cfcf82a5"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
                   data-node-id="88c59018"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#16a34a] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#16a34a] flex-1"
                   data-node-id="6ced1066"
                 />
               </div>
@@ -398,33 +398,33 @@ function M_TricasMobile() {
                 data-node-id="87924a8b"
               >
                 <span
-                  className="w-12 flex-none font-['Inter'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
+                  className="w-12 flex-none font-['Outfit'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
                   data-node-id="d7d6d170"
                 >
                   14:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#bbf7d0] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#bbf7d0] flex-1"
                   data-node-id="b1f81ffa"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
                   data-node-id="a57b8a37"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#dcfce7] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dcfce7] flex-1"
                   data-node-id="d215dd4d"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#bbf7d0] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#bbf7d0] flex-1"
                   data-node-id="7fd8df8e"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
                   data-node-id="0eb2dd78"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
                   data-node-id="d1b34778"
                 />
               </div>
@@ -433,33 +433,33 @@ function M_TricasMobile() {
                 data-node-id="19ccedb6"
               >
                 <span
-                  className="w-12 flex-none font-['Inter'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
+                  className="w-12 flex-none font-['Outfit'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
                   data-node-id="326e3e47"
                 >
                   16:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
                   data-node-id="b6507dbc"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#16a34a] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#16a34a] flex-1"
                   data-node-id="5c49c85d"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
                   data-node-id="794792eb"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
                   data-node-id="b7e37fbc"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#16a34a] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#16a34a] flex-1"
                   data-node-id="b4720c59"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#15803d] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#15803d] flex-1"
                   data-node-id="c7bb6c6a"
                 />
               </div>
@@ -468,33 +468,33 @@ function M_TricasMobile() {
                 data-node-id="fef5d057"
               >
                 <span
-                  className="w-12 flex-none font-['Inter'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
+                  className="w-12 flex-none font-['Outfit'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
                   data-node-id="fd5d99a6"
                 >
                   18:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#16a34a] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#16a34a] flex-1"
                   data-node-id="eeba4629"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#15803d] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#15803d] flex-1"
                   data-node-id="f4fdf551"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
                   data-node-id="03e8f2a7"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#16a34a] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#16a34a] flex-1"
                   data-node-id="531487a7"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#15803d] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#15803d] flex-1"
                   data-node-id="7833633a"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#15803d] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#15803d] flex-1"
                   data-node-id="1ce40010"
                 />
               </div>
@@ -503,33 +503,33 @@ function M_TricasMobile() {
                 data-node-id="7ca4baa9"
               >
                 <span
-                  className="w-12 flex-none font-['Inter'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
+                  className="w-12 flex-none font-['Outfit'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
                   data-node-id="a34581f9"
                 >
                   20:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
                   data-node-id="0fb89ace"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
                   data-node-id="8c06cad5"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
                   data-node-id="c4d328b7"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
                   data-node-id="65baf0e7"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
                   data-node-id="cb44ec4f"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#16a34a] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#16a34a] flex-1"
                   data-node-id="cae7700d"
                 />
               </div>
@@ -538,40 +538,40 @@ function M_TricasMobile() {
                 data-node-id="adf623a3"
               >
                 <span
-                  className="w-12 flex-none font-['Inter'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
+                  className="w-12 flex-none font-['Outfit'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
                   data-node-id="ff90ae55"
                 >
                   22:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#f0fdf4] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#f0fdf4] flex-1"
                   data-node-id="0fdc1f30"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#dcfce7] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dcfce7] flex-1"
                   data-node-id="a257fd84"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#f0fdf4] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#f0fdf4] flex-1"
                   data-node-id="3b412cea"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#dcfce7] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dcfce7] flex-1"
                   data-node-id="76d8aee2"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#bbf7d0] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#bbf7d0] flex-1"
                   data-node-id="ebc9d233"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-[6px] bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
                   data-node-id="d21827de"
                 />
               </div>
             </div>
             <div className="flex items-center gap-2" data-node-id="bbfeeef6">
               <span
-                className="font-['Inter'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
+                className="font-['Outfit'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
                 data-node-id="148ecd34"
               >
                 Menos
@@ -597,7 +597,7 @@ function M_TricasMobile() {
                 data-node-id="aeafb366"
               />
               <span
-                className="font-['Inter'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
+                className="font-['Outfit'] text-[12px] font-[400] leading-[16px] text-[#94a3b8]"
                 data-node-id="a466fc1b"
               >
                 Más
@@ -605,7 +605,7 @@ function M_TricasMobile() {
             </div>
           </div>
           <div
-            className="flex w-full flex-col gap-5 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5 items-stretch"
+            className="flex w-full flex-col gap-5 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5 items-stretch"
             data-node-id="8a596b37"
           >
             <div
@@ -617,13 +617,13 @@ function M_TricasMobile() {
                 data-node-id="65ff8258"
               >
                 <span
-                  className="font-['Inter'] text-[15px] font-[600] leading-[22px] text-[#0f172a]"
+                  className="font-['Outfit'] text-[15px] font-[600] leading-[22px] text-[#0f172a]"
                   data-node-id="51003f47"
                 >
                   Tasa de retención mensual
                 </span>
                 <span
-                  className="font-['Inter'] text-[12px] font-[400] leading-[16px] text-[#64748b]"
+                  className="font-['Outfit'] text-[12px] font-[400] leading-[16px] text-[#64748b]"
                   data-node-id="ee4556a1"
                 >
                   Último semestre · umbral de alerta 85%
@@ -638,7 +638,7 @@ function M_TricasMobile() {
                   data-node-id="7ae1c5da"
                 />
                 <span
-                  className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#dc2626]"
+                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#dc2626]"
                   data-node-id="a0ea4b7e"
                 >
                   Alerta 85%
@@ -647,7 +647,7 @@ function M_TricasMobile() {
             </div>
             <div className="flex w-full items-start" data-node-id="7b75e486">
               <svg
-                className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#171717] h-auto w-full"
+                className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#171717] h-auto w-full"
                 width="1em"
                 height="1em"
                 viewBox="0 0 600 260"
@@ -778,11 +778,11 @@ function M_TricasMobile() {
               </svg>
             </div>
             <div
-              className="flex items-center gap-2 rounded-[8px] bg-[#fef2f2] px-3 py-2"
+              className="flex items-center gap-2 rounded-none bg-[#fef2f2] px-3 py-2"
               data-node-id="961fa17c"
             >
               <svg
-                className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#dc2626] h-4 w-4 flex-none"
+                className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#dc2626] h-4 w-4 flex-none"
                 width="1em"
                 height="1em"
                 viewBox="0 0 24 24"
@@ -817,7 +817,7 @@ function M_TricasMobile() {
                 />
               </svg>
               <span
-                className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#b91c1c]"
+                className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#b91c1c]"
                 data-node-id="63e8e53d"
               >
                 Abril y Mayo cayeron bajo el umbral de retención del 85%.

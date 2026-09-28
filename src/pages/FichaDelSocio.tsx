@@ -8,7 +8,7 @@ function FichaDelSocio() {
         <div className="flex w-full items-center justify-between border-b border-solid border-[#e2e8f0] bg-[#ffffff] px-8 py-4 mobile:px-4">
           <div className="flex items-center gap-3">
             <svg
-              className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#64748b] h-5 w-5 cursor-pointer"
+              className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#64748b] h-5 w-5 cursor-pointer"
               width="1em"
               height="1em"
               viewBox="0 0 24 24"
@@ -30,13 +30,13 @@ function FichaDelSocio() {
                 strokeLinejoin="round"
               />
             </svg>
-            <span className="font-['Inter'] text-[14px] font-[500] leading-[21px] text-[#64748b]">
+            <span className="font-['Outfit'] text-[14px] font-[500] leading-[21px] text-[#64748b]">
               Socios
             </span>
-            <span className="font-['Inter'] text-[14px] font-[400] leading-[21px] text-[#94a3b8]">
+            <span className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#94a3b8]">
               /
             </span>
-            <span className="font-['Inter'] text-[14px] font-[600] leading-[21px] text-[#1e293b]">
+            <span className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#1e293b]">
               Ficha del Socio
             </span>
           </div>
@@ -44,36 +44,36 @@ function FichaDelSocio() {
         <div className="flex w-full flex-col items-start gap-6 px-8 py-8 flex-1 mobile:px-4 mobile:py-6">
           <div className="flex w-full items-center gap-5 mobile:flex-col mobile:items-start">
             <div className="flex h-16 w-16 flex-none items-center justify-center rounded-[9999px] bg-[#f59e0b] min-w-[64px]">
-              <span className="font-['Inter'] text-[24px] font-[700] leading-[36px] text-[#ffffff]">
+              <span className="font-['Outfit'] text-[24px] font-[700] leading-[36px] text-[#ffffff]">
                 MC
               </span>
             </div>
             <div className="flex flex-col items-start gap-1 flex-1">
               <div className="flex items-center gap-3 mobile:flex-wrap">
-                <span className="font-['Inter'] text-[24px] font-[700] leading-[36px] text-[#1e293b] mobile:text-[20px] mobile:leading-[30px] mobile:tracking-normal">
+                <span className="font-['Outfit'] text-[24px] font-[700] leading-[36px] text-[#1e293b] mobile:text-[20px] mobile:leading-[30px] mobile:tracking-normal">
                   Martín Castillo
                 </span>
                 <div className="flex items-center justify-center rounded-[9999px] bg-[#fef3c7] px-3 py-0.5">
-                  <span className="font-['Inter'] text-[12px] font-[600] leading-[18px] text-[#d97706]">
+                  <span className="font-['Outfit'] text-[12px] font-[600] leading-[18px] text-[#d97706]">
                     En riesgo
                   </span>
                 </div>
               </div>
-              <span className="font-['Inter'] text-[14px] font-[400] leading-[21px] text-[#64748b]">
+              <span className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#64748b]">
                 Socio desde Enero 2024 · Plan Premium Mensual
               </span>
             </div>
           </div>
           <div className="flex w-full items-start gap-6 flex-1 mobile:flex-col">
             <div className="flex flex-col items-start gap-6 flex-1">
-              <div className="flex w-full flex-col items-start gap-4 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
-                <span className="font-['Inter'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
+              <div className="flex w-full flex-col items-start gap-4 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
+                <span className="font-['Outfit'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
                   Datos de Contacto
                 </span>
                 <div className="flex w-full flex-col items-start gap-3">
                   <div className="flex w-full items-center gap-3">
                     <svg
-                      className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#94a3b8] h-4 w-4"
+                      className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#94a3b8] h-4 w-4"
                       width="1em"
                       height="1em"
                       viewBox="0 0 24 24"
@@ -95,13 +95,13 @@ function FichaDelSocio() {
                         strokeLinejoin="round"
                       />
                     </svg>
-                    <span className="font-['Inter'] text-[14px] font-[400] leading-[21px] text-[#475569]">
+                    <span className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#475569]">
                       martin.castillo@email.com
                     </span>
                   </div>
                   <div className="flex w-full items-center gap-3">
                     <svg
-                      className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#94a3b8] h-4 w-4"
+                      className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#94a3b8] h-4 w-4"
                       width="1em"
                       height="1em"
                       viewBox="0 0 24 24"
@@ -115,13 +115,13 @@ function FichaDelSocio() {
                         strokeLinejoin="round"
                       />
                     </svg>
-                    <span className="font-['Inter'] text-[14px] font-[400] leading-[21px] text-[#475569]">
+                    <span className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#475569]">
                       +54 11 5678-9012
                     </span>
                   </div>
                   <div className="flex w-full items-center gap-3">
                     <svg
-                      className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#94a3b8] h-4 w-4"
+                      className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#94a3b8] h-4 w-4"
                       width="1em"
                       height="1em"
                       viewBox="0 0 24 24"
@@ -146,50 +146,50 @@ function FichaDelSocio() {
                         strokeLinejoin="round"
                       />
                     </svg>
-                    <span className="font-['Inter'] text-[14px] font-[400] leading-[21px] text-[#475569]">
+                    <span className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#475569]">
                       Av. Corrientes 1234, CABA
                     </span>
                   </div>
                 </div>
               </div>
-              <div className="flex w-full flex-col items-start gap-4 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
-                <span className="font-['Inter'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
+              <div className="flex w-full flex-col items-start gap-4 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
+                <span className="font-['Outfit'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
                   Membresía
                 </span>
                 <div className="flex w-full items-start gap-6 mobile:flex-col mobile:gap-4">
                   <div className="flex flex-col items-start gap-1 flex-1">
-                    <span className="font-['Inter'] text-[12px] font-[500] leading-[18px] text-[#94a3b8]">
+                    <span className="font-['Outfit'] text-[12px] font-[500] leading-[18px] text-[#94a3b8]">
                       TIPO DE PLAN
                     </span>
-                    <span className="font-['Inter'] text-[14px] font-[600] leading-[21px] text-[#1e293b]">
+                    <span className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#1e293b]">
                       Premium Mensual
                     </span>
                   </div>
                   <div className="flex flex-col items-start gap-1 flex-1">
-                    <span className="font-['Inter'] text-[12px] font-[500] leading-[18px] text-[#94a3b8]">
+                    <span className="font-['Outfit'] text-[12px] font-[500] leading-[18px] text-[#94a3b8]">
                       VENCIMIENTO
                     </span>
-                    <span className="font-['Inter'] text-[14px] font-[600] leading-[21px] text-[#1e293b]">
+                    <span className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#1e293b]">
                       15 Jul 2026
                     </span>
                   </div>
                   <div className="flex flex-col items-start gap-1 flex-1">
-                    <span className="font-['Inter'] text-[12px] font-[500] leading-[18px] text-[#94a3b8]">
+                    <span className="font-['Outfit'] text-[12px] font-[500] leading-[18px] text-[#94a3b8]">
                       CUOTA MENSUAL
                     </span>
-                    <span className="font-['Inter'] text-[14px] font-[600] leading-[21px] text-[#1e293b]">
-                      $18.500
+                    <span className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#1e293b]">
+                      $40.000
                     </span>
                   </div>
                 </div>
               </div>
-              <div className="flex w-full flex-col items-start gap-5 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
+              <div className="flex w-full flex-col items-start gap-5 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
                 <div className="flex w-full items-center justify-between">
-                  <span className="font-['Inter'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
+                  <span className="font-['Outfit'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
                     Health Score
                   </span>
                   <div className="flex items-center justify-center rounded-[9999px] bg-[#fee2e2] px-3 py-1">
-                    <span className="font-['Inter'] text-[20px] font-[700] leading-[30px] text-[#b91c1c]">
+                    <span className="font-['Outfit'] text-[20px] font-[700] leading-[30px] text-[#b91c1c]">
                       8/10
                     </span>
                   </div>
@@ -197,10 +197,10 @@ function FichaDelSocio() {
                 <div className="flex w-full flex-col items-start gap-3">
                   <div className="flex w-full flex-col items-start gap-1.5">
                     <div className="flex w-full items-center justify-between">
-                      <span className="font-['Inter'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
+                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
                         Frecuencia de asistencia
                       </span>
-                      <span className="font-['Inter'] text-[13px] font-[600] leading-[19.5px] text-[#ef4444]">
+                      <span className="font-['Outfit'] text-[13px] font-[600] leading-[19.5px] text-[#ef4444]">
                         Bajo
                       </span>
                     </div>
@@ -210,10 +210,10 @@ function FichaDelSocio() {
                   </div>
                   <div className="flex w-full flex-col items-start gap-1.5">
                     <div className="flex w-full items-center justify-between">
-                      <span className="font-['Inter'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
+                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
                         Regularidad semanal
                       </span>
-                      <span className="font-['Inter'] text-[13px] font-[600] leading-[19.5px] text-[#f59e0b]">
+                      <span className="font-['Outfit'] text-[13px] font-[600] leading-[19.5px] text-[#f59e0b]">
                         Medio
                       </span>
                     </div>
@@ -223,10 +223,10 @@ function FichaDelSocio() {
                   </div>
                   <div className="flex w-full flex-col items-start gap-1.5">
                     <div className="flex w-full items-center justify-between">
-                      <span className="font-['Inter'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
+                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
                         Tendencia últimos 30 días
                       </span>
-                      <span className="font-['Inter'] text-[13px] font-[600] leading-[19.5px] text-[#ef4444]">
+                      <span className="font-['Outfit'] text-[13px] font-[600] leading-[19.5px] text-[#ef4444]">
                         Negativa
                       </span>
                     </div>
@@ -236,10 +236,10 @@ function FichaDelSocio() {
                   </div>
                   <div className="flex w-full flex-col items-start gap-1.5">
                     <div className="flex w-full items-center justify-between">
-                      <span className="font-['Inter'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
+                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
                         Pagos al día
                       </span>
-                      <span className="font-['Inter'] text-[13px] font-[600] leading-[19.5px] text-[#22c55e]">
+                      <span className="font-['Outfit'] text-[13px] font-[600] leading-[19.5px] text-[#22c55e]">
                         Sí
                       </span>
                     </div>
@@ -248,9 +248,9 @@ function FichaDelSocio() {
                     </div>
                   </div>
                 </div>
-                <div className="flex w-full items-start gap-2.5 rounded-[8px] bg-[#fff7ed] px-3.5 py-3.5">
+                <div className="flex w-full items-start gap-2.5 rounded-none bg-[#fff7ed] px-3.5 py-3.5">
                   <svg
-                    className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#d97706] h-4 w-4 min-w-[16px] mt-0.5"
+                    className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#d97706] h-4 w-4 min-w-[16px] mt-0.5"
                     width="1em"
                     height="1em"
                     viewBox="0 0 24 24"
@@ -283,19 +283,18 @@ function FichaDelSocio() {
                       strokeLinejoin="round"
                     />
                   </svg>
-                  <span className="font-['Inter'] text-[13px] font-[400] leading-[20px] text-[#92400e]">
+                  <span className="font-['Outfit'] text-[13px] font-[400] leading-[20px] text-[#92400e]">
                     Martín redujo su frecuencia de 4x/semana a 1x en los últimos
-                    30 días. No asiste hace 12 días. Alto riesgo de abandono si
-                    no se actúa.
+                    30 días. No asiste hace 12 días.
                   </span>
                 </div>
                 <div className="flex w-full flex-col items-start gap-3">
-                  <span className="font-['Inter'] text-[13px] font-[600] leading-[19.5px] text-[#475569]">
+                  <span className="font-['Outfit'] text-[13px] font-[600] leading-[19.5px] text-[#475569]">
                     Check-ins últimos 3 meses
                   </span>
                   <div className="flex w-full items-end">
                     <svg
-                      className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#171717] w-full h-[100px]"
+                      className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#171717] w-full h-[100px]"
                       width="1em"
                       height="1em"
                       viewBox="0 0 320 100"
@@ -430,13 +429,13 @@ function FichaDelSocio() {
                     </svg>
                   </div>
                   <div className="flex w-full items-center justify-between">
-                    <span className="font-['Inter'] text-[11px] font-[400] leading-[16.5px] text-[#94a3b8]">
+                    <span className="font-['Outfit'] text-[11px] font-[400] leading-[16.5px] text-[#94a3b8]">
                       Abril
                     </span>
-                    <span className="font-['Inter'] text-[11px] font-[400] leading-[16.5px] text-[#94a3b8]">
+                    <span className="font-['Outfit'] text-[11px] font-[400] leading-[16.5px] text-[#94a3b8]">
                       Mayo
                     </span>
-                    <span className="font-['Inter'] text-[11px] font-[400] leading-[16.5px] text-[#94a3b8]">
+                    <span className="font-['Outfit'] text-[11px] font-[400] leading-[16.5px] text-[#94a3b8]">
                       Junio
                     </span>
                   </div>
@@ -444,11 +443,11 @@ function FichaDelSocio() {
               </div>
             </div>
             <div className="flex flex-col items-start gap-6 flex-1">
-              <div className="flex w-full flex-col items-start gap-5 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
+              <div className="flex w-full flex-col items-start gap-5 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
                 <div className="flex w-full items-center gap-3">
-                  <div className="flex h-9 w-9 flex-none items-center justify-center rounded-[8px] bg-[#f0fdf4]">
+                  <div className="flex h-9 w-9 flex-none items-center justify-center rounded-none bg-[#f0fdf4]">
                     <svg
-                      className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#22c55e] h-5 w-5"
+                      className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#22c55e] h-5 w-5"
                       width="1em"
                       height="1em"
                       viewBox="0 0 24 24"
@@ -463,13 +462,13 @@ function FichaDelSocio() {
                       />
                     </svg>
                   </div>
-                  <span className="font-['Inter'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
+                  <span className="font-['Outfit'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
                     Asistente de Reactivación
                   </span>
                 </div>
-                <div className="flex w-full items-center gap-2 rounded-[8px] bg-[#eff6ff] px-3 py-2">
+                <div className="flex w-full items-center gap-2 rounded-none bg-[#f5f5f5] px-3 py-2">
                   <svg
-                    className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#3b82f6] h-4 w-4"
+                    className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#dc2626] h-4 w-4"
                     width="1em"
                     height="1em"
                     viewBox="0 0 24 24"
@@ -483,59 +482,37 @@ function FichaDelSocio() {
                       strokeLinejoin="round"
                     />
                   </svg>
-                  <span className="font-['Inter'] text-[13px] font-[500] leading-[19.5px] text-[#1d4ed8]">
+                  <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#b91c1c]">
                     Mensaje sugerido por IA basado en el perfil del socio
                   </span>
                 </div>
                 <div className="flex w-full flex-col items-start gap-3">
-                  <span className="font-['Inter'] text-[13px] font-[600] leading-[19.5px] text-[#475569]">
+                  <span className="font-['Outfit'] text-[13px] font-[600] leading-[19.5px] text-[#475569]">
                     Borrador del mensaje
                   </span>
-                  <div className="flex w-full flex-col items-start rounded-[10px] border border-solid border-[#e2e8f0] bg-[#f8fafc] px-4 py-4">
-                    <span className="font-['Inter'] text-[14px] font-[400] leading-[24px] text-[#334155]">
+                  <div className="flex w-full flex-col items-start rounded-none border border-solid border-[#e2e8f0] bg-[#f8fafc] px-4 py-4">
+                    <span className="font-['Outfit'] text-[14px] font-[400] leading-[24px] text-[#334155]">
                       ¡Hola Martín! Soy Laura del equipo de GymMaximum. Noté
                       que no te vimos por acá hace 12 días y quería saber
                       cómo estás.
                     </span>
-                    <span className="font-['Inter'] text-[14px] font-[400] leading-[24px] text-[#334155] mt-3">
+                    <span className="font-['Outfit'] text-[14px] font-[400] leading-[24px] text-[#334155] mt-3">
                       Sé que a veces cuesta retomar la rutina, así que te cuento
                       que esta semana arrancamos un nuevo ciclo de clases
                       funcionales en horarios más flexibles. ¿Te gustaría
                       reservar un lugar?
                     </span>
-                    <span className="font-['Inter'] text-[14px] font-[400] leading-[24px] text-[#334155] mt-3">
+                    <span className="font-['Outfit'] text-[14px] font-[400] leading-[24px] text-[#334155] mt-3">
                       Si necesitás adaptar tu plan o tenés alguna consulta,
                       escribime y lo vemos juntos. Te esperamos!
                     </span>
                   </div>
                 </div>
-                <div className="flex w-full items-start gap-4 mobile:flex-col">
-                  <div className="flex flex-col items-start gap-1.5 flex-1">
-                    <span className="font-['Inter'] text-[12px] font-[500] leading-[18px] text-[#94a3b8]">
-                      TONO
-                    </span>
-                    <div className="flex items-center gap-2 rounded-[8px] border border-solid border-[#e2e8f0] bg-[#ffffff] px-3 py-2">
-                      <span className="font-['Inter'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
-                        Cercano y motivador
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex flex-col items-start gap-1.5 flex-1">
-                    <span className="font-['Inter'] text-[12px] font-[500] leading-[18px] text-[#94a3b8]">
-                      CANAL
-                    </span>
-                    <div className="flex items-center gap-2 rounded-[8px] border border-solid border-[#e2e8f0] bg-[#ffffff] px-3 py-2">
-                      <span className="font-['Inter'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
-                        WhatsApp
-                      </span>
-                    </div>
-                  </div>
-                </div>
                 <div className="flex w-full flex-col items-start gap-3">
-                  <div className="flex w-full items-center justify-center rounded-[10px] bg-[#22c55e] px-5 py-3 cursor-pointer hover:bg-[#16A34A]">
+                  <div className="flex w-full items-center justify-center rounded-none bg-[#22c55e] px-5 py-3 cursor-pointer hover:bg-[#16A34A]">
                     <div className="flex items-center gap-2.5">
                       <svg
-                        className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#ffffff] h-5 w-5"
+                        className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#ffffff] h-5 w-5"
                         width="1em"
                         height="1em"
                         viewBox="0 0 24 24"
@@ -545,34 +522,34 @@ function FichaDelSocio() {
                           fill="rgb(0 0 0)"
                         />
                       </svg>
-                      <span className="font-['Inter'] text-[14px] font-[600] leading-[21px] text-[#ffffff]">
+                      <span className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#ffffff]">
                         Copiar y Enviar por WhatsApp
                       </span>
                     </div>
                   </div>
                   <div className="flex w-full items-center gap-3 mobile:flex-col">
-                    <div className="flex items-center justify-center rounded-[10px] border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-2.5 flex-1 cursor-pointer hover:bg-[#F8FAFC] mobile:w-full mobile:flex-none">
-                      <span className="font-['Inter'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
+                    <div className="flex items-center justify-center rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-2.5 flex-1 cursor-pointer hover:bg-[#F8FAFC] mobile:w-full mobile:flex-none">
+                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
                         Regenerar mensaje
                       </span>
                     </div>
-                    <div className="flex items-center justify-center rounded-[10px] border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-2.5 flex-1 cursor-pointer hover:bg-[#F8FAFC] mobile:w-full mobile:flex-none">
-                      <span className="font-['Inter'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
+                    <div className="flex items-center justify-center rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-2.5 flex-1 cursor-pointer hover:bg-[#F8FAFC] mobile:w-full mobile:flex-none">
+                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
                         Editar manualmente
                       </span>
                     </div>
                   </div>
                 </div>
               </div>
-              <div className="flex w-full flex-col items-start gap-4 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
-                <span className="font-['Inter'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
+              <div className="flex w-full flex-col items-start gap-4 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
+                <span className="font-['Outfit'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
                   Últimas Actividades
                 </span>
                 <div className="flex w-full flex-col items-start">
                   <div className="flex w-full items-start gap-3 border-b border-solid border-[#f1f5f9] py-3">
                     <div className="flex h-8 w-8 flex-none items-center justify-center rounded-[9999px] bg-[#fef2f2] min-w-[32px]">
                       <svg
-                        className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#ef4444] h-4 w-4"
+                        className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#ef4444] h-4 w-4"
                         width="1em"
                         height="1em"
                         viewBox="0 0 24 24"
@@ -607,21 +584,21 @@ function FichaDelSocio() {
                       </svg>
                     </div>
                     <div className="flex flex-col items-start gap-0.5 flex-1">
-                      <span className="font-['Inter'] text-[13px] font-[500] leading-[19.5px] text-[#1e293b]">
+                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#1e293b]">
                         Sin check-in registrado
                       </span>
-                      <span className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
+                      <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
                         Últimos 12 días sin actividad
                       </span>
                     </div>
-                    <span className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
+                    <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
                       20 Jun
                     </span>
                   </div>
                   <div className="flex w-full items-start gap-3 border-b border-solid border-[#f1f5f9] py-3">
                     <div className="flex h-8 w-8 flex-none items-center justify-center rounded-[9999px] bg-[#f0fdf4] min-w-[32px]">
                       <svg
-                        className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#22c55e] h-4 w-4"
+                        className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#22c55e] h-4 w-4"
                         width="1em"
                         height="1em"
                         viewBox="0 0 24 24"
@@ -637,21 +614,21 @@ function FichaDelSocio() {
                       </svg>
                     </div>
                     <div className="flex flex-col items-start gap-0.5 flex-1">
-                      <span className="font-['Inter'] text-[13px] font-[500] leading-[19.5px] text-[#1e293b]">
+                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#1e293b]">
                         Check-in Musculación
                       </span>
-                      <span className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
+                      <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
                         Ingreso a las 18:30
                       </span>
                     </div>
-                    <span className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
+                    <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
                       20 Jun
                     </span>
                   </div>
                   <div className="flex w-full items-start gap-3 border-b border-solid border-[#f1f5f9] py-3">
                     <div className="flex h-8 w-8 flex-none items-center justify-center rounded-[9999px] bg-[#f0fdf4] min-w-[32px]">
                       <svg
-                        className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#22c55e] h-4 w-4"
+                        className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#22c55e] h-4 w-4"
                         width="1em"
                         height="1em"
                         viewBox="0 0 24 24"
@@ -667,21 +644,21 @@ function FichaDelSocio() {
                       </svg>
                     </div>
                     <div className="flex flex-col items-start gap-0.5 flex-1">
-                      <span className="font-['Inter'] text-[13px] font-[500] leading-[19.5px] text-[#1e293b]">
+                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#1e293b]">
                         Clase Funcional
                       </span>
-                      <span className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
+                      <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
                         Asistencia confirmada
                       </span>
                     </div>
-                    <span className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
+                    <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
                       14 Jun
                     </span>
                   </div>
                   <div className="flex w-full items-start gap-3 py-3">
-                    <div className="flex h-8 w-8 flex-none items-center justify-center rounded-[9999px] bg-[#eff6ff] min-w-[32px]">
+                    <div className="flex h-8 w-8 flex-none items-center justify-center rounded-[9999px] bg-[#f5f5f5] min-w-[32px]">
                       <svg
-                        className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#3b82f6] h-4 w-4"
+                        className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#dc2626] h-4 w-4"
                         width="1em"
                         height="1em"
                         viewBox="0 0 24 24"
@@ -705,14 +682,14 @@ function FichaDelSocio() {
                       </svg>
                     </div>
                     <div className="flex flex-col items-start gap-0.5 flex-1">
-                      <span className="font-['Inter'] text-[13px] font-[500] leading-[19.5px] text-[#1e293b]">
+                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#1e293b]">
                         Pago cuota Junio
                       </span>
-                      <span className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
+                      <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
                         Débito automático procesado
                       </span>
                     </div>
-                    <span className="font-['Inter'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
+                    <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
                       1 Jun
                     </span>
                   </div>

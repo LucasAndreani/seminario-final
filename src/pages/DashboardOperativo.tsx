@@ -20,13 +20,13 @@ function DashboardOperativo() {
             data-node-id="73aece58"
           >
             <span
-              className="font-['Inter'] text-[24px] font-[700] leading-[32px] text-[#0f172a] mobile:text-[20px] mobile:leading-[28px] mobile:tracking-normal"
+              className="font-['Outfit'] text-[24px] font-[700] leading-[32px] text-[#0f172a] mobile:text-[20px] mobile:leading-[28px] mobile:tracking-normal"
               data-node-id="4b136af3"
             >
               Dashboard Operativo
             </span>
             <span
-              className="font-['Inter'] text-[14px] font-[500] leading-[20px] text-[#64748b]"
+              className="font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#64748b]"
               data-node-id="6cbbdf26"
             >
               Resumen general · Julio 2026
@@ -34,11 +34,11 @@ function DashboardOperativo() {
           </div>
           <div className="flex items-center gap-3" data-node-id="15dc1b11">
             <div
-              className="flex items-center gap-2 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-3 py-2"
+              className="flex items-center gap-2 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-3 py-2"
               data-node-id="f08caa11"
             >
               <svg
-                className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#171717] h-4 w-4"
+                className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#171717] h-4 w-4"
                 width="1em"
                 height="1em"
                 viewBox="0 0 24 24"
@@ -67,18 +67,18 @@ function DashboardOperativo() {
                 />
               </svg>
               <span
-                className="font-['Inter'] text-[14px] font-[500] leading-[20px] text-[#334155]"
+                className="font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#334155]"
                 data-node-id="e5b16f37"
               >
                 Este mes
               </span>
             </div>
             <div
-              className="flex items-center gap-2 rounded-xl bg-[#2563eb] px-4 py-2"
+              className="flex items-center gap-2 rounded-none bg-[#0a0a0a] px-4 py-2 hover:bg-[#262626]"
               data-node-id="dafba6fe"
             >
               <svg
-                className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#171717] h-4 w-4"
+                className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#ffffff] h-4 w-4"
                 width="1em"
                 height="1em"
                 viewBox="0 0 24 24"
@@ -87,14 +87,14 @@ function DashboardOperativo() {
                 <path
                   d="M12 5v14m-7-7h14"
                   fill="none"
-                  stroke="rgb(255 255 255)"
+                  stroke="currentColor"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
               </svg>
               <span
-                className="font-['Inter'] text-[14px] font-[600] leading-[20px] text-[#ffffff]"
+                className="font-['Outfit'] text-[14px] font-[600] leading-[20px] text-[#ffffff]"
                 data-node-id="f8688f5d"
               >
                 Nuevo socio
@@ -107,7 +107,7 @@ function DashboardOperativo() {
           data-node-id="b05593cd"
         >
           <div
-            className="flex flex-col items-start gap-3 self-stretch rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
+            className="flex flex-col items-start gap-3 self-stretch rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
             data-node-id="d1c21670"
           >
             <div
@@ -115,17 +115,17 @@ function DashboardOperativo() {
               data-node-id="637bfe8b"
             >
               <span
-                className="font-['Inter'] text-[14px] font-[500] leading-[20px] text-[#64748b]"
+                className="font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#64748b]"
                 data-node-id="10cfbbe5"
               >
                 Socios Activos
               </span>
               <div
-                className="flex h-9 w-9 flex-none items-center justify-center rounded-[8px] bg-[#eff6ff]"
+                className="flex h-9 w-9 flex-none items-center justify-center rounded-none bg-[#f5f5f5]"
                 data-node-id="bf75e2af"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#171717] h-5 w-5"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#171717] h-5 w-5"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -134,7 +134,7 @@ function DashboardOperativo() {
                   <path
                     d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"
                     fill="none"
-                    stroke="rgb(37 99 235)"
+                    stroke="rgb(220 38 38)"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -145,7 +145,7 @@ function DashboardOperativo() {
                     rx="4"
                     ry="4"
                     fill="none"
-                    stroke="rgb(37 99 235)"
+                    stroke="rgb(220 38 38)"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -153,7 +153,7 @@ function DashboardOperativo() {
                   <path
                     d="M23 21v-2a4 4 0 0 0-3-3.87m-4-12a4 4 0 0 1 0 7.75"
                     fill="none"
-                    stroke="rgb(37 99 235)"
+                    stroke="rgb(220 38 38)"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -162,20 +162,20 @@ function DashboardOperativo() {
               </div>
             </div>
             <span
-              className="font-['Inter'] text-[30px] font-[700] leading-[36px] text-[#2563eb]"
+              className="font-['Outfit'] text-[30px] font-[700] leading-[36px] text-[#0a0a0a]"
               data-node-id="9c8c7f26"
             >
               842
             </span>
             <span
-              className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#16a34a]"
+              className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#16a34a]"
               data-node-id="6c1b7513"
             >
               +4.2% vs mes anterior
             </span>
           </div>
           <div
-            className="flex flex-col items-start gap-3 self-stretch rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
+            className="flex flex-col items-start gap-3 self-stretch rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
             data-node-id="4f15833e"
           >
             <div
@@ -183,17 +183,17 @@ function DashboardOperativo() {
               data-node-id="1ac2f871"
             >
               <span
-                className="font-['Inter'] text-[14px] font-[500] leading-[20px] text-[#64748b]"
+                className="font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#64748b]"
                 data-node-id="2752cd0e"
               >
                 En Riesgo
               </span>
               <div
-                className="flex h-9 w-9 flex-none items-center justify-center rounded-[8px] bg-[#fffbeb]"
+                className="flex h-9 w-9 flex-none items-center justify-center rounded-none bg-[#fffbeb]"
                 data-node-id="199be371"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#171717] h-5 w-5"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#171717] h-5 w-5"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -219,20 +219,20 @@ function DashboardOperativo() {
               </div>
             </div>
             <span
-              className="font-['Inter'] text-[30px] font-[700] leading-[36px] text-[#d97706]"
+              className="font-['Outfit'] text-[30px] font-[700] leading-[36px] text-[#d97706]"
               data-node-id="e9f2cdab"
             >
               57
             </span>
             <span
-              className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
+              className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
               data-node-id="bb8f92a5"
             >
               Requieren seguimiento
             </span>
           </div>
           <div
-            className="flex flex-col items-start gap-3 self-stretch rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
+            className="flex flex-col items-start gap-3 self-stretch rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
             data-node-id="e3c8d048"
           >
             <div
@@ -240,17 +240,17 @@ function DashboardOperativo() {
               data-node-id="cc12ddb0"
             >
               <span
-                className="font-['Inter'] text-[14px] font-[500] leading-[20px] text-[#64748b]"
+                className="font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#64748b]"
                 data-node-id="e7e2d150"
               >
                 Inactivos
               </span>
               <div
-                className="flex h-9 w-9 flex-none items-center justify-center rounded-[8px] bg-[#f1f5f9]"
+                className="flex h-9 w-9 flex-none items-center justify-center rounded-none bg-[#f1f5f9]"
                 data-node-id="eeb735b5"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#171717] h-5 w-5"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#171717] h-5 w-5"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -287,20 +287,20 @@ function DashboardOperativo() {
               </div>
             </div>
             <span
-              className="font-['Inter'] text-[30px] font-[700] leading-[36px] text-[#475569]"
+              className="font-['Outfit'] text-[30px] font-[700] leading-[36px] text-[#475569]"
               data-node-id="20aab7ef"
             >
               128
             </span>
             <span
-              className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#dc2626]"
+              className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#dc2626]"
               data-node-id="45e0e8ec"
             >
               -1.8% vs mes anterior
             </span>
           </div>
           <div
-            className="flex flex-col items-start gap-3 self-stretch rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
+            className="flex flex-col items-start gap-3 self-stretch rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5"
             data-node-id="e1260202"
           >
             <div
@@ -308,17 +308,17 @@ function DashboardOperativo() {
               data-node-id="554699c9"
             >
               <span
-                className="font-['Inter'] text-[14px] font-[500] leading-[20px] text-[#64748b]"
+                className="font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#64748b]"
                 data-node-id="0717d586"
               >
                 Pagos Vencidos
               </span>
               <div
-                className="flex h-9 w-9 flex-none items-center justify-center rounded-[8px] bg-[#fef2f2]"
+                className="flex h-9 w-9 flex-none items-center justify-center rounded-none bg-[#fef2f2]"
                 data-node-id="1feabb10"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#171717] h-5 w-5"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#171717] h-5 w-5"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -349,29 +349,29 @@ function DashboardOperativo() {
               </div>
             </div>
             <span
-              className="font-['Inter'] text-[30px] font-[700] leading-[36px] text-[#dc2626]"
+              className="font-['Outfit'] text-[30px] font-[700] leading-[36px] text-[#dc2626]"
               data-node-id="75d39c97"
             >
               34
             </span>
             <span
-              className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#dc2626]"
+              className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#dc2626]"
               data-node-id="909afac2"
             >
-              $4.820 pendientes
+              $1.360.000 pendientes
             </span>
           </div>
         </div>
-        <div className="flex w-full flex-col items-start gap-3 self-stretch rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5">
+        <div className="flex w-full flex-col items-start gap-3 self-stretch rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-5 py-5">
           <div className="flex w-full items-center justify-between gap-4">
-            <span className="font-['Inter'] text-[14px] font-[500] leading-[20px] text-[#64748b]">
+            <span className="font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#64748b]">
               Retención Mensual
             </span>
-            <span className="font-['Inter'] text-[30px] font-[700] leading-[36px] text-[#0f172a]">
+            <span className="font-['Outfit'] text-[30px] font-[700] leading-[36px] text-[#0f172a]">
               86,5%
             </span>
           </div>
-          <span className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#dc2626]">
+          <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#dc2626]">
             -2,1% vs mes anterior
           </span>
         </div>
@@ -380,7 +380,7 @@ function DashboardOperativo() {
           data-node-id="6258266a"
         >
           <div
-            className="flex grow shrink-0 basis-0 flex-col items-start gap-6 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6"
+            className="flex grow shrink-0 basis-0 flex-col items-start gap-6 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6"
             data-node-id="a10f3cb9"
           >
             <div
@@ -392,23 +392,23 @@ function DashboardOperativo() {
                 data-node-id="297d0c29"
               >
                 <span
-                  className="font-['Inter'] text-[18px] font-[700] leading-[28px] text-[#0f172a]"
+                  className="font-['Outfit'] text-[18px] font-[700] leading-[28px] text-[#0f172a]"
                   data-node-id="9444946f"
                 >
                   Ingresos Proyectados del Mes
                 </span>
                 <span
-                  className="font-['Inter'] text-[14px] font-[500] leading-[20px] text-[#64748b]"
+                  className="font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#64748b]"
                   data-node-id="aa772f7c"
                 >
                   Meta de facturación · Julio 2026
                 </span>
               </div>
               <span
-                className="font-['Inter'] text-[24px] font-[700] leading-[32px] text-[#0f172a]"
+                className="font-['Outfit'] text-[24px] font-[700] leading-[32px] text-[#0f172a]"
                 data-node-id="98f08f6b"
               >
-                $62.400
+                $33.600.000
               </span>
             </div>
             <div
@@ -416,7 +416,7 @@ function DashboardOperativo() {
               data-node-id="804de9f4"
             >
               <div
-                className="flex h-8 w-full flex-none items-start overflow-hidden rounded-[8px] bg-[#f1f5f9]"
+                className="flex h-8 w-full flex-none items-start overflow-hidden rounded-none bg-[#f1f5f9]"
                 data-node-id="f13f5394"
               >
                 <div
@@ -424,7 +424,7 @@ function DashboardOperativo() {
                   data-node-id="b7d1d555"
                 >
                   <span
-                    className="font-['Inter'] text-[12px] font-[700] leading-[16px] text-[#ffffff]"
+                    className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#ffffff]"
                     data-node-id="0c4f0169"
                   >
                     68%
@@ -435,7 +435,7 @@ function DashboardOperativo() {
                   data-node-id="c226a00f"
                 >
                   <span
-                    className="font-['Inter'] text-[12px] font-[700] leading-[16px] text-[#166534]"
+                    className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#166534]"
                     data-node-id="758d9328"
                   >
                     32%
@@ -455,16 +455,16 @@ function DashboardOperativo() {
                     data-node-id="545e6908"
                   />
                   <span
-                    className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
+                    className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
                     data-node-id="f9d60892"
                   >
                     Cobrado
                   </span>
                   <span
-                    className="font-['Inter'] text-[12px] font-[700] leading-[16px] text-[#0f172a]"
+                    className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#0f172a]"
                     data-node-id="4b2c0d34"
                   >
-                    $42.432
+                    $22.848.000
                   </span>
                 </div>
                 <div
@@ -476,16 +476,16 @@ function DashboardOperativo() {
                     data-node-id="9799359a"
                   />
                   <span
-                    className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
+                    className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
                     data-node-id="29208195"
                   >
                     Pendiente
                   </span>
                   <span
-                    className="font-['Inter'] text-[12px] font-[700] leading-[16px] text-[#0f172a]"
+                    className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#0f172a]"
                     data-node-id="b833f8ca"
                   >
-                    $19.968
+                    $10.752.000
                   </span>
                 </div>
               </div>
@@ -499,16 +499,16 @@ function DashboardOperativo() {
                 data-node-id="a5334744"
               >
                 <span
-                  className="font-['Inter'] text-[14px] font-[500] leading-[20px] text-[#334155]"
+                  className="font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#334155]"
                   data-node-id="d9326627"
                 >
                   Membresías mensuales
                 </span>
                 <span
-                  className="font-['Inter'] text-[14px] font-[600] leading-[20px] text-[#0f172a]"
+                  className="font-['Outfit'] text-[14px] font-[600] leading-[20px] text-[#0f172a]"
                   data-node-id="2f68f70c"
                 >
-                  $38.500
+                  $24.000.000
                 </span>
               </div>
               <div
@@ -516,16 +516,16 @@ function DashboardOperativo() {
                 data-node-id="c8fe881d"
               >
                 <span
-                  className="font-['Inter'] text-[14px] font-[500] leading-[20px] text-[#334155]"
+                  className="font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#334155]"
                   data-node-id="685ebbc9"
                 >
                   Planes anuales
                 </span>
                 <span
-                  className="font-['Inter'] text-[14px] font-[600] leading-[20px] text-[#0f172a]"
+                  className="font-['Outfit'] text-[14px] font-[600] leading-[20px] text-[#0f172a]"
                   data-node-id="4da7840b"
                 >
-                  $15.900
+                  $6.400.000
                 </span>
               </div>
               <div
@@ -533,22 +533,22 @@ function DashboardOperativo() {
                 data-node-id="71b55a32"
               >
                 <span
-                  className="font-['Inter'] text-[14px] font-[500] leading-[20px] text-[#334155]"
+                  className="font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#334155]"
                   data-node-id="1f01457c"
                 >
                   Clases y personal training
                 </span>
                 <span
-                  className="font-['Inter'] text-[14px] font-[600] leading-[20px] text-[#0f172a]"
+                  className="font-['Outfit'] text-[14px] font-[600] leading-[20px] text-[#0f172a]"
                   data-node-id="cd5af0e6"
                 >
-                  $8.000
+                  $3.200.000
                 </span>
               </div>
             </div>
           </div>
           <div
-            className="flex w-96 flex-none flex-col items-start gap-4 rounded-xl border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6 mobile:w-full mobile:flex-none"
+            className="flex w-96 flex-none flex-col items-start gap-4 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6 mobile:w-full mobile:flex-none"
             data-node-id="03583cb9"
           >
             <div
@@ -556,7 +556,7 @@ function DashboardOperativo() {
               data-node-id="39f96efc"
             >
               <span
-                className="font-['Inter'] text-[18px] font-[700] leading-[28px] text-[#0f172a]"
+                className="font-['Outfit'] text-[18px] font-[700] leading-[28px] text-[#0f172a]"
                 data-node-id="309cc884"
               >
                 Alertas de Riesgo
@@ -566,7 +566,7 @@ function DashboardOperativo() {
                 data-node-id="e27c5292"
               >
                 <span
-                  className="font-['Inter'] text-[12px] font-[700] leading-[16px] text-[#dc2626]"
+                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#dc2626]"
                   data-node-id="f762a17c"
                 >
                   4 nuevas
@@ -574,7 +574,7 @@ function DashboardOperativo() {
               </div>
             </div>
             <div
-              className="flex w-full items-start gap-3 rounded-[8px] border border-solid border-[#f1f5f9] bg-[#fafafa] px-3 py-3"
+              className="flex w-full items-start gap-3 rounded-none border border-solid border-[#f1f5f9] bg-[#fafafa] px-3 py-3"
               data-node-id="ca2526d6"
             >
               <div
@@ -582,7 +582,7 @@ function DashboardOperativo() {
                 data-node-id="f74882bb"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#171717] h-4 w-4"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#171717] h-4 w-4"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -615,20 +615,20 @@ function DashboardOperativo() {
                   data-node-id="3b0d535d"
                 >
                   <span
-                    className="font-['Inter'] text-[14px] font-[600] leading-[20px] text-[#0f172a]"
+                    className="font-['Outfit'] text-[14px] font-[600] leading-[20px] text-[#0f172a]"
                     data-node-id="0f177080"
                   >
                     Lucía Fernández
                   </span>
                   <span
-                    className="font-['Inter'] text-[12px] font-[700] leading-[16px] text-[#dc2626]"
+                    className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#dc2626]"
                     data-node-id="66179f89"
                   >
                     Score 9/10
                   </span>
                 </div>
                 <span
-                  className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
+                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
                   data-node-id="0836be94"
                 >
                   Sin asistir hace 21 días
@@ -636,7 +636,7 @@ function DashboardOperativo() {
               </div>
             </div>
             <div
-              className="flex w-full items-start gap-3 rounded-[8px] border border-solid border-[#f1f5f9] bg-[#fafafa] px-3 py-3"
+              className="flex w-full items-start gap-3 rounded-none border border-solid border-[#f1f5f9] bg-[#fafafa] px-3 py-3"
               data-node-id="12f9da13"
             >
               <div
@@ -644,7 +644,7 @@ function DashboardOperativo() {
                 data-node-id="c5f8ea7a"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#171717] h-4 w-4"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#171717] h-4 w-4"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -677,20 +677,20 @@ function DashboardOperativo() {
                   data-node-id="f5db1ec2"
                 >
                   <span
-                    className="font-['Inter'] text-[14px] font-[600] leading-[20px] text-[#0f172a]"
+                    className="font-['Outfit'] text-[14px] font-[600] leading-[20px] text-[#0f172a]"
                     data-node-id="a17748ae"
                   >
                     Diego Morales
                   </span>
                   <span
-                    className="font-['Inter'] text-[12px] font-[700] leading-[16px] text-[#dc2626]"
+                    className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#dc2626]"
                     data-node-id="d66ecb65"
                   >
                     Score 7/10
                   </span>
                 </div>
                 <span
-                  className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
+                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
                   data-node-id="45d16f95"
                 >
                   Sin asistir hace 14 días
@@ -698,7 +698,7 @@ function DashboardOperativo() {
               </div>
             </div>
             <div
-              className="flex w-full items-start gap-3 rounded-[8px] border border-solid border-[#f1f5f9] bg-[#fafafa] px-3 py-3"
+              className="flex w-full items-start gap-3 rounded-none border border-solid border-[#f1f5f9] bg-[#fafafa] px-3 py-3"
               data-node-id="d057d435"
             >
               <div
@@ -706,7 +706,7 @@ function DashboardOperativo() {
                 data-node-id="6de355b1"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#171717] h-4 w-4"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#171717] h-4 w-4"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -739,20 +739,20 @@ function DashboardOperativo() {
                   data-node-id="eecfd65a"
                 >
                   <span
-                    className="font-['Inter'] text-[14px] font-[600] leading-[20px] text-[#0f172a]"
+                    className="font-['Outfit'] text-[14px] font-[600] leading-[20px] text-[#0f172a]"
                     data-node-id="2facab33"
                   >
                     Sofía Castro
                   </span>
                   <span
-                    className="font-['Inter'] text-[12px] font-[700] leading-[16px] text-[#d97706]"
+                    className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#d97706]"
                     data-node-id="bdd06de4"
                   >
                     Score 6/10
                   </span>
                 </div>
                 <span
-                  className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
+                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
                   data-node-id="2671441d"
                 >
                   Sin asistir hace 12 días
@@ -760,7 +760,7 @@ function DashboardOperativo() {
               </div>
             </div>
             <div
-              className="flex w-full items-start gap-3 rounded-[8px] border border-solid border-[#f1f5f9] bg-[#fafafa] px-3 py-3"
+              className="flex w-full items-start gap-3 rounded-none border border-solid border-[#f1f5f9] bg-[#fafafa] px-3 py-3"
               data-node-id="ab7f82bd"
             >
               <div
@@ -768,7 +768,7 @@ function DashboardOperativo() {
                 data-node-id="fa4df3a2"
               >
                 <svg
-                  className="font-['Inter'] text-[14px] font-[400] leading-[20px] text-[#171717] h-4 w-4"
+                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#171717] h-4 w-4"
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -801,20 +801,20 @@ function DashboardOperativo() {
                   data-node-id="b5782779"
                 >
                   <span
-                    className="font-['Inter'] text-[14px] font-[600] leading-[20px] text-[#0f172a]"
+                    className="font-['Outfit'] text-[14px] font-[600] leading-[20px] text-[#0f172a]"
                     data-node-id="773fd99c"
                   >
                     Andrés Ponce
                   </span>
                   <span
-                    className="font-['Inter'] text-[12px] font-[700] leading-[16px] text-[#dc2626]"
+                    className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#dc2626]"
                     data-node-id="0fb46828"
                   >
                     Score 8/10
                   </span>
                 </div>
                 <span
-                  className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
+                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
                   data-node-id="3c89e338"
                 >
                   Sin asistir hace 19 días
@@ -822,11 +822,11 @@ function DashboardOperativo() {
               </div>
             </div>
             <div
-              className="flex w-full items-center justify-center rounded-[8px] border border-solid border-[#e2e8f0] py-2.5"
+              className="flex w-full items-center justify-center rounded-none border border-solid border-[#e2e8f0] py-2.5"
               data-node-id="4ac5169f"
             >
               <span
-                className="font-['Inter'] text-[14px] font-[600] leading-[20px] text-[#2563eb]"
+                className="font-['Outfit'] text-[14px] font-[600] leading-[20px] text-[#dc2626]"
                 data-node-id="5ee60b42"
               >
                 Ver todas las alertas

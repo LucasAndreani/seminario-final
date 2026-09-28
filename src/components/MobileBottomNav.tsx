@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-type NavItem = "dashboard" | "socios" | "pagos" | "reportes" | "config";
+type NavItem = "dashboard" | "socios" | "asistencia" | "reportes" | "config";
 
 type MobileBottomNavProps = {
   activeItem: NavItem;
@@ -39,13 +39,13 @@ const navItems: {
     ),
   },
   {
-    id: "pagos",
-    label: "Pagos",
-    to: "/mobile/dashboard",
+    id: "asistencia",
+    label: "Asistencia",
+    to: "/mobile/asistencia",
     icon: (
       <>
-        <rect x="2" y="5" width="20" height="14" rx="2" ry="2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M2 10h20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <ellipse cx="12" cy="12" rx="10" ry="10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M12 6v6l4 2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </>
     ),
   },
@@ -85,7 +85,7 @@ export default function MobileBottomNav({ activeItem }: MobileBottomNavProps) {
             className="flex flex-col items-center gap-1 px-2 py-1"
           >
             <svg
-              className={`h-5 w-5 ${isActive ? "text-[#2563eb]" : "text-[#94a3b8]"}`}
+              className={`h-5 w-5 ${isActive ? "text-[#dc2626]" : "text-[#94a3b8]"}`}
               width="1em"
               height="1em"
               viewBox="0 0 24 24"
@@ -93,8 +93,8 @@ export default function MobileBottomNav({ activeItem }: MobileBottomNavProps) {
               {item.icon}
             </svg>
             <span
-              className={`font-['Inter'] text-[11px] leading-[14px] ${
-                isActive ? "font-[600] text-[#2563eb]" : "font-[500] text-[#94a3b8]"
+              className={`font-['Outfit'] text-[11px] leading-[14px] ${
+                isActive ? "font-[600] text-[#dc2626]" : "font-[500] text-[#94a3b8]"
               }`}
             >
               {item.label}

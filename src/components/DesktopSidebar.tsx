@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-type NavItem = "dashboard" | "socios" | "pagos" | "reportes" | "config";
+type NavItem = "dashboard" | "socios" | "asistencia" | "reportes" | "config";
 
 type DesktopSidebarProps = {
   activeItem: NavItem;
@@ -40,13 +40,13 @@ const navItems: {
     ),
   },
   {
-    id: "pagos",
-    label: "Pagos",
-    to: "/dashboard",
+    id: "asistencia",
+    label: "Asistencia",
+    to: "/asistencia",
     icon: (
       <>
-        <rect x="2" y="5" width="20" height="14" rx="2" ry="2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M2 10h20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <ellipse cx="12" cy="12" rx="10" ry="10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M12 6v6l4 2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </>
     ),
   },
@@ -76,15 +76,14 @@ const navItems: {
 
 export default function DesktopSidebar({ activeItem }: DesktopSidebarProps) {
   return (
-    <div className="flex w-64 flex-none flex-col items-start justify-between self-stretch bg-[#1e293b] px-4 py-6 mobile:hidden">
+    <div className="flex w-64 flex-none flex-col items-start justify-between self-stretch bg-[#0a0a0a] px-4 py-6 mobile:hidden">
       <div className="flex w-full flex-col items-start gap-8">
         <div className="flex w-full items-center gap-3 px-2">
-          <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[8px] bg-[#3b82f6]" />
           <div className="flex flex-col items-start">
-            <span className="font-['Inter'] text-[16px] font-[700] leading-[20px] text-[#ffffff]">
+            <span className="font-['Outfit'] text-[16px] font-[700] leading-[20px] text-[#ffffff]">
               GymMaximum
             </span>
-            <span className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#94a3b8]">
+            <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#a3a3a3]">
               Panel de gestión
             </span>
           </div>
@@ -96,12 +95,12 @@ export default function DesktopSidebar({ activeItem }: DesktopSidebarProps) {
               <Link
                 key={item.id}
                 to={item.to}
-                className={`flex w-full items-center gap-3 rounded-[8px] px-3 py-2.5 ${
-                  isActive ? "bg-[#3b82f6]" : ""
+                className={`flex w-full items-center gap-3 px-3 py-2.5 ${
+                  isActive ? "bg-[#dc2626]" : ""
                 }`}
               >
                 <svg
-                  className={`h-5 w-5 flex-none ${isActive ? "text-[#ffffff]" : "text-[#94a3b8]"}`}
+                  className={`h-5 w-5 flex-none ${isActive ? "text-[#ffffff]" : "text-[#a3a3a3]"}`}
                   width="1em"
                   height="1em"
                   viewBox="0 0 24 24"
@@ -109,10 +108,10 @@ export default function DesktopSidebar({ activeItem }: DesktopSidebarProps) {
                   {item.icon}
                 </svg>
                 <span
-                  className={`font-['Inter'] text-[14px] leading-[20px] ${
+                  className={`font-['Outfit'] text-[14px] leading-[20px] ${
                     isActive
                       ? "font-[600] text-[#ffffff]"
-                      : "font-[500] text-[#cbd5e1]"
+                      : "font-[500] text-[#a3a3a3]"
                   }`}
                 >
                   {item.label}
@@ -122,17 +121,17 @@ export default function DesktopSidebar({ activeItem }: DesktopSidebarProps) {
           })}
         </nav>
       </div>
-      <div className="flex w-full items-center gap-3 border-t border-solid border-[#334155] px-2 pt-4">
-        <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[9999px] bg-[#3b82f6]">
-          <span className="font-['Inter'] text-[14px] font-[700] leading-[20px] text-[#ffffff]">
+      <div className="flex w-full items-center gap-3 border-t border-solid border-[#262626] px-2 pt-4">
+        <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[9999px] bg-[#dc2626]">
+          <span className="font-['Outfit'] text-[14px] font-[700] leading-[20px] text-[#ffffff]">
             LA
           </span>
         </div>
         <div className="flex flex-col items-start">
-          <span className="font-['Inter'] text-[14px] font-[600] leading-[20px] text-[#ffffff]">
+          <span className="font-['Outfit'] text-[14px] font-[600] leading-[20px] text-[#ffffff]">
             Lucas Andreani
           </span>
-          <span className="font-['Inter'] text-[12px] font-[500] leading-[16px] text-[#94a3b8]">
+          <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#a3a3a3]">
             Administrador
           </span>
         </div>
