@@ -5,9 +5,9 @@ const diary = [
   { name: "Ana García", dni: "34.567.890", time: "19:42", area: "Musculación", status: "Activo" },
   { name: "Sofía Martínez", dni: "45.678.123", time: "19:15", area: "Funcional", status: "Activo" },
   { name: "Valentina Gómez", dni: "41.234.567", time: "18:58", area: "Musculación", status: "Activo" },
-  { name: "Lucía Fernández", dni: "40.987.654", time: "18:30", area: "Musculación", status: "En riesgo" },
-  { name: "Diego Torres", dni: "29.876.543", time: "18:12", area: "Spinning", status: "En riesgo" },
-  { name: "Martín López", dni: "33.456.789", time: "17:40", area: "Musculación", status: "Activo" },
+  { name: "Lucía Fernández", dni: "40.987.654", time: "18:30", area: "Musculación", status: "En Riesgo" },
+  { name: "Diego Torres", dni: "29.876.543", time: "18:12", area: "Spinning", status: "En Riesgo" },
+  { name: "Martín López", dni: "33.456.789", time: "17:40", area: "Musculación", status: "Inactivo" },
 ];
 
 function Asistencia() {
@@ -26,7 +26,7 @@ function Asistencia() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
+        <div className="flex flex-col gap-4">
           <span className="font-['Outfit'] text-[16px] font-[600] leading-[24px] text-[#0f172a]">
             Registrar ingreso
           </span>
@@ -49,7 +49,7 @@ function Asistencia() {
               </span>
             </div>
           </div>
-          <div className="flex items-center justify-between gap-4 border border-solid border-[#e2e8f0] bg-[#f8fafc] px-4 py-3 mobile:flex-col mobile:items-start">
+          <div className="flex items-center justify-between gap-4 py-3 mobile:flex-col mobile:items-start">
             <div className="flex flex-col items-start gap-0.5">
               <span className="font-['Outfit'] text-[14px] font-[600] leading-[20px] text-[#0f172a]">
                 Última coincidencia · Ana García
@@ -60,15 +60,15 @@ function Asistencia() {
             </div>
             <Link
               to="/socios/1"
-              className="font-['Outfit'] text-[13px] font-[600] leading-[18px] text-[#dc2626]"
+              className="font-['Outfit'] text-[13px] font-[600] leading-[18px] text-[#0a0a0a]"
             >
               Ver ficha
             </Link>
           </div>
         </div>
 
-        <div className="flex flex-col overflow-hidden rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] items-stretch">
-          <div className="flex items-center justify-between border-b border-solid border-[#e2e8f0] bg-[#f8fafc] px-5 py-3">
+        <div className="flex flex-col items-stretch">
+          <div className="flex items-center justify-between py-3">
             <span className="font-['Outfit'] text-[14px] font-[600] leading-[20px] text-[#0f172a]">
               Diario de hoy
             </span>
@@ -76,7 +76,7 @@ function Asistencia() {
               6 últimos ingresos
             </span>
           </div>
-          <div className="flex items-center gap-4 border-b border-solid border-[#e2e8f0] bg-[#f8fafc] px-5 py-3 mobile:hidden">
+          <div className="flex items-center gap-4 border-b border-solid border-[#e2e8f0] py-3 mobile:hidden">
             <span className="w-16 flex-none font-['Outfit'] text-[12px] font-[600] leading-[16px] tracking-wide text-[#64748b] uppercase">
               Hora
             </span>
@@ -96,7 +96,7 @@ function Asistencia() {
           {diary.map((row) => (
             <div
               key={`${row.dni}-${row.time}`}
-              className="flex items-center gap-4 border-b border-solid border-[#f1f5f9] px-5 py-3.5 hover:bg-[#F8FAFC] mobile:flex-col mobile:items-start"
+              className="flex items-center gap-4 border-b border-solid border-[#e2e8f0] py-3.5 hover:bg-[#F8FAFC] mobile:flex-col mobile:items-start"
             >
               <span className="w-16 flex-none font-['Outfit'] text-[14px] font-[600] leading-[20px] text-[#0f172a]">
                 {row.time}
@@ -110,21 +110,17 @@ function Asistencia() {
               <span className="w-36 flex-none font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#475569]">
                 {row.area}
               </span>
-              <div className="w-28 flex-none">
-                <div
-                  className={`inline-flex items-center rounded-[9999px] px-2.5 py-0.5 ${
-                    row.status === "Activo" ? "bg-[#dcfce7]" : "bg-[#fef3c7]"
-                  }`}
-                >
-                  <span
-                    className={`font-['Outfit'] text-[12px] font-[500] leading-[16px] ${
-                      row.status === "Activo" ? "text-[#15803d]" : "text-[#b45309]"
-                    }`}
-                  >
-                    {row.status}
-                  </span>
-                </div>
-              </div>
+              <span
+                className={`w-28 flex-none font-['Outfit'] text-[14px] font-[500] leading-[20px] ${
+                  row.status === "Activo"
+                    ? "text-[#15803d]"
+                    : row.status === "En Riesgo"
+                      ? "text-[#b45309]"
+                      : "text-[#475569]"
+                }`}
+              >
+                {row.status}
+              </span>
             </div>
           ))}
         </div>

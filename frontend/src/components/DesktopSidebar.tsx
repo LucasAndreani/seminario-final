@@ -15,7 +15,7 @@ const navItems: {
 }[] = [
   {
     id: "dashboard",
-    label: "Dashboard Operativo",
+    label: "Dashboard",
     to: "/dashboard",
     icon: (
       <>
@@ -52,7 +52,7 @@ const navItems: {
   },
   {
     id: "reportes",
-    label: "Reportes",
+    label: "Métricas",
     to: "/metricas",
     icon: (
       <>

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import DesktopSidebar from "../components/DesktopSidebar";
 
 function FichaDelSocio() {
@@ -7,29 +8,31 @@ function FichaDelSocio() {
       <div className="flex flex-col items-start self-stretch bg-[#f4f5f7] flex-1 overflow-auto">
         <div className="flex w-full items-center justify-between border-b border-solid border-[#e2e8f0] bg-[#ffffff] px-8 py-4 mobile:px-4">
           <div className="flex items-center gap-3">
-            <svg
-              className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#64748b] h-5 w-5 cursor-pointer"
-              width="1em"
-              height="1em"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M19 12 L5 12"
-                fill="none"
-                stroke="rgb(0 0 0)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M12 19 L5 12 L12 5"
-                fill="none"
-                stroke="rgb(0 0 0)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <Link to="/socios" className="flex items-center">
+              <svg
+                className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#64748b] h-5 w-5"
+                width="1em"
+                height="1em"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M19 12 L5 12"
+                  fill="none"
+                  stroke="rgb(0 0 0)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M12 19 L5 12 L12 5"
+                  fill="none"
+                  stroke="rgb(0 0 0)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
             <span className="font-['Outfit'] text-[14px] font-[500] leading-[21px] text-[#64748b]">
               Socios
             </span>
@@ -45,23 +48,33 @@ function FichaDelSocio() {
           <div className="flex w-full items-center gap-5 mobile:flex-col mobile:items-start">
             <div className="flex h-16 w-16 flex-none items-center justify-center rounded-[9999px] bg-[#f59e0b] min-w-[64px]">
               <span className="font-['Outfit'] text-[24px] font-[700] leading-[36px] text-[#ffffff]">
-                MC
+                JP
               </span>
             </div>
-            <div className="flex flex-col items-start gap-1 flex-1">
-              <div className="flex items-center gap-3 mobile:flex-wrap">
-                <span className="font-['Outfit'] text-[24px] font-[700] leading-[36px] text-[#1e293b] mobile:text-[20px] mobile:leading-[30px] mobile:tracking-normal">
-                  Martín Castillo
-                </span>
-                <div className="flex items-center justify-center rounded-[9999px] bg-[#fef3c7] px-3 py-0.5">
-                  <span className="font-['Outfit'] text-[12px] font-[600] leading-[18px] text-[#d97706]">
-                    En riesgo
+            <div className="flex min-w-0 flex-1 items-start justify-between gap-6 mobile:w-full">
+              <div className="flex flex-col items-start gap-1">
+                <div className="flex items-center gap-3 mobile:flex-wrap">
+                  <span className="font-['Outfit'] text-[24px] font-[700] leading-[36px] text-[#1e293b] mobile:text-[20px] mobile:leading-[30px] mobile:tracking-normal">
+                    Juan Pérez
                   </span>
+                  <div className="flex items-center justify-center rounded-[9999px] bg-[#fef3c7] px-3 py-0.5">
+                    <span className="font-['Outfit'] text-[12px] font-[600] leading-[18px] text-[#d97706]">
+                      En riesgo
+                    </span>
+                  </div>
                 </div>
+                <span className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#64748b]">
+                  Socio desde Enero 2024 · Plan Premium Mensual
+                </span>
               </div>
-              <span className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#64748b]">
-                Socio desde Enero 2024 · Plan Premium Mensual
-              </span>
+              <div className="flex flex-none flex-col items-end gap-0.5">
+                <span className="font-['Outfit'] text-[12px] font-[500] leading-[18px] text-[#94a3b8]">
+                  PAGOS AL DÍA
+                </span>
+                <span className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#15803d]">
+                  Sí
+                </span>
+              </div>
             </div>
           </div>
           <div className="flex w-full items-start gap-6 flex-1 mobile:flex-col">
@@ -96,7 +109,7 @@ function FichaDelSocio() {
                       />
                     </svg>
                     <span className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#475569]">
-                      martin.castillo@email.com
+                      juan.perez@email.com
                     </span>
                   </div>
                   <div className="flex w-full items-center gap-3">
@@ -181,6 +194,14 @@ function FichaDelSocio() {
                       $40.000
                     </span>
                   </div>
+                  <div className="flex flex-col items-start gap-1 flex-1">
+                    <span className="font-['Outfit'] text-[12px] font-[500] leading-[18px] text-[#94a3b8]">
+                      ÚLTIMO PAGO
+                    </span>
+                    <span className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#1e293b]">
+                      1 Jun 2026
+                    </span>
+                  </div>
                 </div>
               </div>
               <div className="flex w-full flex-col items-start gap-5 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
@@ -188,11 +209,9 @@ function FichaDelSocio() {
                   <span className="font-['Outfit'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
                     Health Score
                   </span>
-                  <div className="flex items-center justify-center rounded-[9999px] bg-[#fee2e2] px-3 py-1">
-                    <span className="font-['Outfit'] text-[20px] font-[700] leading-[30px] text-[#b91c1c]">
-                      8/10
-                    </span>
-                  </div>
+                  <span className="font-['Outfit'] text-[20px] font-[700] leading-[30px] text-[#b91c1c]">
+                    8/10
+                  </span>
                 </div>
                 <div className="flex w-full flex-col items-start gap-3">
                   <div className="flex w-full flex-col items-start gap-1.5">
@@ -234,19 +253,6 @@ function FichaDelSocio() {
                       <div className="flex h-2 items-start rounded-[9999px] bg-[#ef4444] w-[20%]" />
                     </div>
                   </div>
-                  <div className="flex w-full flex-col items-start gap-1.5">
-                    <div className="flex w-full items-center justify-between">
-                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
-                        Pagos al día
-                      </span>
-                      <span className="font-['Outfit'] text-[13px] font-[600] leading-[19.5px] text-[#22c55e]">
-                        Sí
-                      </span>
-                    </div>
-                    <div className="flex h-2 w-full flex-none items-start rounded-[9999px] bg-[#f1f5f9]">
-                      <div className="flex h-2 grow shrink-0 basis-0 items-start rounded-[9999px] bg-[#22c55e]" />
-                    </div>
-                  </div>
                 </div>
                 <div className="flex w-full items-start gap-2.5 rounded-none bg-[#fff7ed] px-3.5 py-3.5">
                   <svg
@@ -284,158 +290,60 @@ function FichaDelSocio() {
                     />
                   </svg>
                   <span className="font-['Outfit'] text-[13px] font-[400] leading-[20px] text-[#92400e]">
-                    Martín redujo su frecuencia de 4x/semana a 1x en los últimos
+                    Juan redujo su frecuencia de 4x/semana a 1x en los últimos
                     30 días. No asiste hace 12 días.
                   </span>
                 </div>
                 <div className="flex w-full flex-col items-start gap-3">
                   <span className="font-['Outfit'] text-[13px] font-[600] leading-[19.5px] text-[#475569]">
-                    Check-ins últimos 3 meses
+                    Check-ins por semana · últimos 3 meses
                   </span>
                   <div className="flex w-full items-end">
                     <svg
                       className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#171717] w-full h-[100px]"
                       width="1em"
                       height="1em"
-                      viewBox="0 0 320 100"
+                      viewBox="0 0 336 100"
                     >
+                      <path d="M0 25 L336 25" fill="none" stroke="rgb(241 245 249)" strokeWidth="1" />
+                      <path d="M0 50 L336 50" fill="none" stroke="rgb(241 245 249)" strokeWidth="1" />
+                      <path d="M0 75 L336 75" fill="none" stroke="rgb(241 245 249)" strokeWidth="1" />
+                      <path d="M112 8 L112 96" fill="none" stroke="rgb(226 232 240)" strokeWidth="1" />
+                      <path d="M224 8 L224 96" fill="none" stroke="rgb(226 232 240)" strokeWidth="1" />
                       <path
-                        d="M0 25 L320 25"
-                        fill="none"
-                        stroke="rgb(241 245 249)"
-                        strokeWidth="1"
-                        strokeLinecap="butt"
-                        strokeLinejoin="miter"
+                        d="M14 18 L42 18 L70 18 L98 35.5 L126 35.5 L154 53 L182 53 L210 70.5 L238 70.5 L266 70.5 L294 88 L322 88 L322 100 L14 100 Z"
+                        fill="rgb(185 28 28 / 0.08)"
                       />
                       <path
-                        d="M0 50 L320 50"
+                        d="M14 18 L42 18 L70 18 L98 35.5 L126 35.5 L154 53 L182 53 L210 70.5 L238 70.5 L266 70.5 L294 88 L322 88"
                         fill="none"
-                        stroke="rgb(241 245 249)"
-                        strokeWidth="1"
-                        strokeLinecap="butt"
-                        strokeLinejoin="miter"
-                      />
-                      <path
-                        d="M0 75 L320 75"
-                        fill="none"
-                        stroke="rgb(241 245 249)"
-                        strokeWidth="1"
-                        strokeLinecap="butt"
-                        strokeLinejoin="miter"
-                      />
-                      <path
-                        d="m0 20 26-2 27 4 27-7 27 10 26-5 27 15 27 10 26 10 27 10 27 10 26 7 27 6v12H0Z"
-                        fill="rgb(239 68 68 / 0.08)"
-                      />
-                      <path
-                        d="M0 20 L26 18 L53 22 L80 15 L107 25 L133 20 L160 35 L187 45 L213 55 L240 65 L267 75 L293 82 L320 88"
-                        fill="none"
-                        stroke="rgb(239 68 68)"
+                        stroke="rgb(185 28 28)"
                         strokeWidth="2.5"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       />
-                      <ellipse
-                        cx="0"
-                        cy="20"
-                        rx="3"
-                        ry="3"
-                        fill="rgb(239 68 68)"
-                      />
-                      <ellipse
-                        cx="26"
-                        cy="18"
-                        rx="3"
-                        ry="3"
-                        fill="rgb(239 68 68)"
-                      />
-                      <ellipse
-                        cx="53"
-                        cy="22"
-                        rx="3"
-                        ry="3"
-                        fill="rgb(239 68 68)"
-                      />
-                      <ellipse
-                        cx="80"
-                        cy="15"
-                        rx="3"
-                        ry="3"
-                        fill="rgb(239 68 68)"
-                      />
-                      <ellipse
-                        cx="107"
-                        cy="25"
-                        rx="3"
-                        ry="3"
-                        fill="rgb(239 68 68)"
-                      />
-                      <ellipse
-                        cx="133"
-                        cy="20"
-                        rx="3"
-                        ry="3"
-                        fill="rgb(245 158 11)"
-                      />
-                      <ellipse
-                        cx="160"
-                        cy="35"
-                        rx="3"
-                        ry="3"
-                        fill="rgb(245 158 11)"
-                      />
-                      <ellipse
-                        cx="187"
-                        cy="45"
-                        rx="3"
-                        ry="3"
-                        fill="rgb(245 158 11)"
-                      />
-                      <ellipse
-                        cx="213"
-                        cy="55"
-                        rx="3"
-                        ry="3"
-                        fill="rgb(239 68 68)"
-                      />
-                      <ellipse
-                        cx="240"
-                        cy="65"
-                        rx="3"
-                        ry="3"
-                        fill="rgb(239 68 68)"
-                      />
-                      <ellipse
-                        cx="267"
-                        cy="75"
-                        rx="3"
-                        ry="3"
-                        fill="rgb(239 68 68)"
-                      />
-                      <ellipse
-                        cx="293"
-                        cy="82"
-                        rx="3"
-                        ry="3"
-                        fill="rgb(239 68 68)"
-                      />
-                      <ellipse
-                        cx="320"
-                        cy="88"
-                        rx="3"
-                        ry="3"
-                        fill="rgb(239 68 68)"
-                      />
+                      <ellipse cx="14" cy="18" rx="3" ry="3" fill="rgb(21 128 61)" />
+                      <ellipse cx="42" cy="18" rx="3" ry="3" fill="rgb(21 128 61)" />
+                      <ellipse cx="70" cy="18" rx="3" ry="3" fill="rgb(21 128 61)" />
+                      <ellipse cx="98" cy="35.5" rx="3" ry="3" fill="rgb(180 83 9)" />
+                      <ellipse cx="126" cy="35.5" rx="3" ry="3" fill="rgb(180 83 9)" />
+                      <ellipse cx="154" cy="53" rx="3" ry="3" fill="rgb(180 83 9)" />
+                      <ellipse cx="182" cy="53" rx="3" ry="3" fill="rgb(180 83 9)" />
+                      <ellipse cx="210" cy="70.5" rx="3" ry="3" fill="rgb(185 28 28)" />
+                      <ellipse cx="238" cy="70.5" rx="3" ry="3" fill="rgb(185 28 28)" />
+                      <ellipse cx="266" cy="70.5" rx="3" ry="3" fill="rgb(185 28 28)" />
+                      <ellipse cx="294" cy="88" rx="3" ry="3" fill="rgb(185 28 28)" />
+                      <ellipse cx="322" cy="88" rx="3" ry="3" fill="rgb(185 28 28)" />
                     </svg>
                   </div>
-                  <div className="flex w-full items-center justify-between">
-                    <span className="font-['Outfit'] text-[11px] font-[400] leading-[16.5px] text-[#94a3b8]">
+                  <div className="grid w-full grid-cols-3">
+                    <span className="text-center font-['Outfit'] text-[11px] font-[400] leading-[16.5px] text-[#94a3b8]">
                       Abril
                     </span>
-                    <span className="font-['Outfit'] text-[11px] font-[400] leading-[16.5px] text-[#94a3b8]">
+                    <span className="text-center font-['Outfit'] text-[11px] font-[400] leading-[16.5px] text-[#94a3b8]">
                       Mayo
                     </span>
-                    <span className="font-['Outfit'] text-[11px] font-[400] leading-[16.5px] text-[#94a3b8]">
+                    <span className="text-center font-['Outfit'] text-[11px] font-[400] leading-[16.5px] text-[#94a3b8]">
                       Junio
                     </span>
                   </div>
@@ -492,7 +400,7 @@ function FichaDelSocio() {
                   </span>
                   <div className="flex w-full flex-col items-start rounded-none border border-solid border-[#e2e8f0] bg-[#f8fafc] px-4 py-4">
                     <span className="font-['Outfit'] text-[14px] font-[400] leading-[24px] text-[#334155]">
-                      ¡Hola Martín! Soy Laura del equipo de GymMaximum. Noté
+                      ¡Hola Juan! Soy Laura del equipo de GymMaximum. Noté
                       que no te vimos por acá hace 12 días y quería saber
                       cómo estás.
                     </span>
@@ -519,7 +427,7 @@ function FichaDelSocio() {
                       >
                         <path
                           d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"
-                          fill="rgb(0 0 0)"
+                          fill="rgb(255 255 255)"
                         />
                       </svg>
                       <span className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#ffffff]">
@@ -541,7 +449,7 @@ function FichaDelSocio() {
                   </div>
                 </div>
               </div>
-              <div className="flex w-full flex-col items-start gap-4 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
+              <div className="flex w-full flex-col items-start gap-4">
                 <span className="font-['Outfit'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
                   Últimas Actividades
                 </span>

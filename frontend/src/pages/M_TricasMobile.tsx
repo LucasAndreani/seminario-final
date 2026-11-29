@@ -24,7 +24,7 @@ function M_TricasMobile() {
               className="font-['Outfit'] text-[22px] font-[700] leading-[28px] text-[#0f172a]"
               data-node-id="250ac177"
             >
-              Métricas Avanzadas
+              Métricas
             </span>
             <span
               className="font-['Outfit'] text-[13px] font-[400] leading-[19px] text-[#64748b]"
@@ -33,189 +33,50 @@ function M_TricasMobile() {
               Análisis de rendimiento y actividad del gimnasio · Julio 2026
             </span>
           </div>
-          <div
-            className="w-full items-start gap-3 grid grid-cols-2"
-            data-node-id="851bfb2b"
-          >
-            <div
-              className="flex flex-col items-start gap-2 self-stretch rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4"
-              data-node-id="809a7c28"
-            >
-              <span
-                className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
-                data-node-id="987532c7"
-              >
-                Check-ins totales
+          <div className="grid w-full grid-cols-2 border-y border-solid border-[#e2e8f0] py-3">
+            <div className="flex flex-col items-start gap-0.5 border-b border-solid border-[#e2e8f0] pb-3 pr-4">
+              <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]">
+                Check-ins
               </span>
-              <span
-                className="font-['Outfit'] text-[22px] font-[700] leading-[28px] text-[#0f172a]"
-                data-node-id="d77fa56d"
-              >
+              <span className="font-['Outfit'] text-[22px] font-[700] leading-[28px] tracking-[-0.03em] text-[#0a0a0a]">
                 12.480
               </span>
-              <div
-                className="flex items-center gap-1 rounded-[9999px] bg-[#f0fdf4] px-2 py-0.5"
-                data-node-id="d3f31f45"
-              >
-                <svg
-                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#16a34a] h-3.5 w-3.5"
-                  width="1em"
-                  height="1em"
-                  viewBox="0 0 24 24"
-                  data-node-id="6b8f6b62"
-                >
-                  <path
-                    d="m18 15-6-6-6 6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeOpacity="1"
-                  />
-                </svg>
-                <span
-                  className="font-['Outfit'] text-[12px] font-[600] leading-[16px] text-[#16a34a]"
-                  data-node-id="80f3ef9e"
-                >
-                  8.2%
-                </span>
-              </div>
-            </div>
-            <div
-              className="flex flex-col items-start gap-2 self-stretch rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4"
-              data-node-id="f13a3d09"
-            >
-              <span
-                className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
-                data-node-id="0864b5aa"
-              >
-                Retención promedio
+              <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#737373]">
+                +8.2%
               </span>
-              <span
-                className="font-['Outfit'] text-[22px] font-[700] leading-[28px] text-[#0f172a]"
-                data-node-id="a3c13ae3"
-              >
+            </div>
+            <div className="flex flex-col items-start gap-0.5 border-b border-solid border-[#e2e8f0] pb-3 pl-4">
+              <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]">
+                Retención
+              </span>
+              <span className="font-['Outfit'] text-[22px] font-[700] leading-[28px] tracking-[-0.03em] text-[#0a0a0a]">
                 86,5%
               </span>
-              <div
-                className="flex items-center gap-1 rounded-[9999px] bg-[#fef2f2] px-2 py-0.5"
-                data-node-id="d2598dbe"
-              >
-                <svg
-                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#dc2626] h-3.5 w-3.5"
-                  width="1em"
-                  height="1em"
-                  viewBox="0 0 24 24"
-                  data-node-id="13bac04f"
-                >
-                  <path
-                    d="m6 9 6 6 6-6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeOpacity="1"
-                  />
-                </svg>
-                <span
-                  className="font-['Outfit'] text-[12px] font-[600] leading-[16px] text-[#dc2626]"
-                  data-node-id="ea57bbf5"
-                >
-                  2.1%
-                </span>
-              </div>
+              <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#dc2626]">
+                -2.1%
+              </span>
             </div>
-            <div
-              className="flex flex-col items-start gap-2 self-stretch rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4"
-              data-node-id="341cf7bb"
-            >
-              <span
-                className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
-                data-node-id="e2ae33c2"
-              >
+            <div className="flex flex-col items-start gap-0.5 pt-3 pr-4">
+              <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]">
                 Ocupación pico
               </span>
-              <span
-                className="font-['Outfit'] text-[22px] font-[700] leading-[28px] text-[#0f172a]"
-                data-node-id="ed832cd0"
-              >
+              <span className="font-['Outfit'] text-[22px] font-[700] leading-[28px] tracking-[-0.03em] text-[#0a0a0a]">
                 78%
               </span>
-              <div
-                className="flex items-center gap-1 rounded-[9999px] bg-[#f0fdf4] px-2 py-0.5"
-                data-node-id="3ba2f063"
-              >
-                <svg
-                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#16a34a] h-3.5 w-3.5"
-                  width="1em"
-                  height="1em"
-                  viewBox="0 0 24 24"
-                  data-node-id="c84ace6e"
-                >
-                  <path
-                    d="m18 15-6-6-6 6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeOpacity="1"
-                  />
-                </svg>
-                <span
-                  className="font-['Outfit'] text-[12px] font-[600] leading-[16px] text-[#16a34a]"
-                  data-node-id="2dfddaec"
-                >
-                  5.4%
-                </span>
-              </div>
+              <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#737373]">
+                +5.4%
+              </span>
             </div>
-            <div
-              className="flex flex-col items-start gap-2 self-stretch rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4"
-              data-node-id="b40b11ae"
-            >
-              <span
-                className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]"
-                data-node-id="e497bf71"
-              >
+            <div className="flex flex-col items-start gap-0.5 pt-3 pl-4">
+              <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]">
                 Socios activos
               </span>
-              <span
-                className="font-['Outfit'] text-[22px] font-[700] leading-[28px] text-[#0f172a]"
-                data-node-id="3d62ec7f"
-              >
+              <span className="font-['Outfit'] text-[22px] font-[700] leading-[28px] tracking-[-0.03em] text-[#0a0a0a]">
                 1.024
               </span>
-              <div
-                className="flex items-center gap-1 rounded-[9999px] bg-[#f0fdf4] px-2 py-0.5"
-                data-node-id="9dd1e45c"
-              >
-                <svg
-                  className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#16a34a] h-3.5 w-3.5"
-                  width="1em"
-                  height="1em"
-                  viewBox="0 0 24 24"
-                  data-node-id="44253b15"
-                >
-                  <path
-                    d="m18 15-6-6-6 6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeOpacity="1"
-                  />
-                </svg>
-                <span
-                  className="font-['Outfit'] text-[12px] font-[600] leading-[16px] text-[#16a34a]"
-                  data-node-id="1404f5ad"
-                >
-                  3.7%
-                </span>
-              </div>
+              <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#737373]">
+                +3.7%
+              </span>
             </div>
           </div>
           <div
@@ -299,27 +160,27 @@ function M_TricasMobile() {
                   08:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dcfce7] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#fecaca] flex-1"
                   data-node-id="f69433a2"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#bbf7d0] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#fca5a5] flex-1"
                   data-node-id="55ef0965"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dcfce7] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#fecaca] flex-1"
                   data-node-id="1d207ca9"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#f0fdf4] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#fee2e2] flex-1"
                   data-node-id="7d76ad6a"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#bbf7d0] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#fca5a5] flex-1"
                   data-node-id="623354c0"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#f87171] flex-1"
                   data-node-id="1edbba7e"
                 />
               </div>
@@ -334,27 +195,27 @@ function M_TricasMobile() {
                   10:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#f87171] flex-1"
                   data-node-id="9ba147f7"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#ef4444] flex-1"
                   data-node-id="664219c6"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#bbf7d0] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#fca5a5] flex-1"
                   data-node-id="ec04ae55"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#f87171] flex-1"
                   data-node-id="4e318cad"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#ef4444] flex-1"
                   data-node-id="ae4d647f"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dc2626] flex-1"
                   data-node-id="62d50e7e"
                 />
               </div>
@@ -369,27 +230,27 @@ function M_TricasMobile() {
                   12:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#ef4444] flex-1"
                   data-node-id="4e9420bb"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dc2626] flex-1"
                   data-node-id="0ec1b4de"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#f87171] flex-1"
                   data-node-id="cf9cd13c"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#ef4444] flex-1"
                   data-node-id="cfcf82a5"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dc2626] flex-1"
                   data-node-id="88c59018"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#16a34a] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#b91c1c] flex-1"
                   data-node-id="6ced1066"
                 />
               </div>
@@ -404,27 +265,27 @@ function M_TricasMobile() {
                   14:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#bbf7d0] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#fca5a5] flex-1"
                   data-node-id="b1f81ffa"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#f87171] flex-1"
                   data-node-id="a57b8a37"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dcfce7] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#fecaca] flex-1"
                   data-node-id="d215dd4d"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#bbf7d0] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#fca5a5] flex-1"
                   data-node-id="7fd8df8e"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#f87171] flex-1"
                   data-node-id="0eb2dd78"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#ef4444] flex-1"
                   data-node-id="d1b34778"
                 />
               </div>
@@ -439,27 +300,27 @@ function M_TricasMobile() {
                   16:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dc2626] flex-1"
                   data-node-id="b6507dbc"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#16a34a] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#b91c1c] flex-1"
                   data-node-id="5c49c85d"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#ef4444] flex-1"
                   data-node-id="794792eb"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dc2626] flex-1"
                   data-node-id="b7e37fbc"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#16a34a] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#b91c1c] flex-1"
                   data-node-id="b4720c59"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#15803d] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#7f1d1d] flex-1"
                   data-node-id="c7bb6c6a"
                 />
               </div>
@@ -474,27 +335,27 @@ function M_TricasMobile() {
                   18:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#16a34a] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#b91c1c] flex-1"
                   data-node-id="eeba4629"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#15803d] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#7f1d1d] flex-1"
                   data-node-id="f4fdf551"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dc2626] flex-1"
                   data-node-id="03e8f2a7"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#16a34a] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#b91c1c] flex-1"
                   data-node-id="531487a7"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#15803d] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#7f1d1d] flex-1"
                   data-node-id="7833633a"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#15803d] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#7f1d1d] flex-1"
                   data-node-id="1ce40010"
                 />
               </div>
@@ -509,27 +370,27 @@ function M_TricasMobile() {
                   20:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#ef4444] flex-1"
                   data-node-id="0fb89ace"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dc2626] flex-1"
                   data-node-id="8c06cad5"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#f87171] flex-1"
                   data-node-id="c4d328b7"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#4ade80] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#ef4444] flex-1"
                   data-node-id="65baf0e7"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#22c55e] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dc2626] flex-1"
                   data-node-id="cb44ec4f"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#16a34a] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#b91c1c] flex-1"
                   data-node-id="cae7700d"
                 />
               </div>
@@ -544,27 +405,27 @@ function M_TricasMobile() {
                   22:00
                 </span>
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#f0fdf4] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#fee2e2] flex-1"
                   data-node-id="0fdc1f30"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dcfce7] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#fecaca] flex-1"
                   data-node-id="a257fd84"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#f0fdf4] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#fee2e2] flex-1"
                   data-node-id="3b412cea"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#dcfce7] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#fecaca] flex-1"
                   data-node-id="76d8aee2"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#bbf7d0] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#fca5a5] flex-1"
                   data-node-id="ebc9d233"
                 />
                 <div
-                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#86efac] flex-1"
+                  className="flex h-7 min-w-[36px] items-start rounded-none bg-[#f87171] flex-1"
                   data-node-id="d21827de"
                 />
               </div>
@@ -577,23 +438,23 @@ function M_TricasMobile() {
                 Menos
               </span>
               <div
-                className="flex h-3 w-3 flex-none items-start rounded-[2px] bg-[#f0fdf4]"
+                className="flex h-3 w-3 flex-none items-start rounded-[2px] bg-[#fee2e2]"
                 data-node-id="163606d6"
               />
               <div
-                className="flex h-3 w-3 flex-none items-start rounded-[2px] bg-[#bbf7d0]"
+                className="flex h-3 w-3 flex-none items-start rounded-[2px] bg-[#fca5a5]"
                 data-node-id="e8b7776f"
               />
               <div
-                className="flex h-3 w-3 flex-none items-start rounded-[2px] bg-[#4ade80]"
+                className="flex h-3 w-3 flex-none items-start rounded-[2px] bg-[#ef4444]"
                 data-node-id="1803d671"
               />
               <div
-                className="flex h-3 w-3 flex-none items-start rounded-[2px] bg-[#16a34a]"
+                className="flex h-3 w-3 flex-none items-start rounded-[2px] bg-[#b91c1c]"
                 data-node-id="1045aa1f"
               />
               <div
-                className="flex h-3 w-3 flex-none items-start rounded-[2px] bg-[#15803d]"
+                className="flex h-3 w-3 flex-none items-start rounded-[2px] bg-[#7f1d1d]"
                 data-node-id="aeafb366"
               />
               <span
@@ -704,7 +565,7 @@ function M_TricasMobile() {
                 <path
                   d="M50 86.7 154 120l104 33.3 104 33.4 104-83.4 104-50"
                   fill="none"
-                  stroke="rgb(59 130 246)"
+                  stroke="rgb(10 10 10)"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -714,7 +575,7 @@ function M_TricasMobile() {
                   cy="86.7"
                   rx="5"
                   ry="5"
-                  fill="rgb(59 130 246)"
+                  fill="rgb(10 10 10)"
                   stroke="rgb(255 255 255)"
                   strokeWidth="2"
                   strokeLinecap="butt"
@@ -725,7 +586,7 @@ function M_TricasMobile() {
                   cy="120"
                   rx="5"
                   ry="5"
-                  fill="rgb(59 130 246)"
+                  fill="rgb(10 10 10)"
                   stroke="rgb(255 255 255)"
                   strokeWidth="2"
                   strokeLinecap="butt"
@@ -758,7 +619,7 @@ function M_TricasMobile() {
                   cy="103.3"
                   rx="5"
                   ry="5"
-                  fill="rgb(59 130 246)"
+                  fill="rgb(10 10 10)"
                   stroke="rgb(255 255 255)"
                   strokeWidth="2"
                   strokeLinecap="butt"
@@ -769,7 +630,7 @@ function M_TricasMobile() {
                   cy="53.3"
                   rx="5"
                   ry="5"
-                  fill="rgb(59 130 246)"
+                  fill="rgb(10 10 10)"
                   stroke="rgb(255 255 255)"
                   strokeWidth="2"
                   strokeLinecap="butt"

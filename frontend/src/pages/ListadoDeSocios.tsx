@@ -159,11 +159,11 @@ function ListadoDeSocios() {
           </div>
         </div>
         <div
-          className="flex flex-col overflow-hidden rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] shadow-[0px_1px_2px_0px_#0000000d] items-stretch"
+          className="flex flex-col overflow-hidden items-stretch"
           data-node-id="66e81f8e"
         >
           <div
-            className="flex items-center gap-4 border-b border-solid border-[#e2e8f0] bg-[#f8fafc] px-5 py-3"
+            className="flex items-center gap-4 border-b border-solid border-[#e2e8f0] px-5 py-3"
             data-node-id="c5df96d2"
           >
             <span
@@ -243,22 +243,12 @@ function ListadoDeSocios() {
             >
               34.567.890
             </span>
-            <div
-              className="flex w-28 flex-none items-start"
-              data-node-id="5b8c5b1c"
+            <span
+              className="w-28 flex-none font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#15803d]"
+              data-node-id="f374cbad"
             >
-              <div
-                className="items-center self-stretch rounded-[9999px] bg-[#dcfce7] px-2.5 py-0.5 inline-flex"
-                data-node-id="85d1c225"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#15803d]"
-                  data-node-id="f374cbad"
-                >
-                  Activo
-                </span>
-              </div>
-            </div>
+              Activo
+            </span>
             <span
               className="w-36 flex-none font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#475569] mobile:hidden"
               data-node-id="4661cb2f"
@@ -271,22 +261,12 @@ function ListadoDeSocios() {
             >
               15 Ago 2026
             </span>
-            <div
-              className="flex w-20 flex-none items-center justify-end gap-2"
-              data-node-id="01cd624a"
+            <span
+              className="w-20 flex-none font-['Outfit'] text-[14px] font-[700] leading-[20px] text-right text-[#15803d]"
+              data-node-id="f363846b"
             >
-              <div
-                className="flex h-7 px-1.5 min-w-[38px] flex-none items-center justify-center rounded-[9999px] bg-[#dcfce7]"
-                data-node-id="7c884fa1"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#15803d]"
-                  data-node-id="f363846b"
-                >
-                  3/10
-                </span>
-              </div>
-            </div>
+              3/10
+            </span>
             <Link
               to="/asistencia"
               className="group flex h-8 w-24 flex-none items-center justify-center border border-solid border-[#e2e8f0] bg-[#ffffff] hover:border-[#0a0a0a] hover:bg-[#0a0a0a] mobile:hidden"
@@ -333,22 +313,12 @@ function ListadoDeSocios() {
             >
               28.123.456
             </span>
-            <div
-              className="flex w-28 flex-none items-start"
-              data-node-id="cd290b74"
+            <span
+              className="w-28 flex-none font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#b45309]"
+              data-node-id="763fb875"
             >
-              <div
-                className="items-center self-stretch rounded-[9999px] bg-[#fef3c7] px-2.5 py-0.5 inline-flex"
-                data-node-id="7dfdadf1"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#b45309]"
-                  data-node-id="763fb875"
-                >
-                  En Riesgo
-                </span>
-              </div>
-            </div>
+              En Riesgo
+            </span>
             <span
               className="w-36 flex-none font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#475569] mobile:hidden"
               data-node-id="195cef8a"
@@ -361,22 +331,12 @@ function ListadoDeSocios() {
             >
               05 Jul 2026
             </span>
-            <div
-              className="flex w-20 flex-none items-center justify-end gap-2"
-              data-node-id="1e58bae7"
+            <span
+              className="w-20 flex-none font-['Outfit'] text-[14px] font-[700] leading-[20px] text-right text-[#b91c1c]"
+              data-node-id="e3c28791"
             >
-              <div
-                className="flex h-7 px-1.5 min-w-[38px] flex-none items-center justify-center rounded-[9999px] bg-[#fee2e2]"
-                data-node-id="11ae2e6d"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#b91c1c]"
-                  data-node-id="e3c28791"
-                >
-                  8/10
-                </span>
-              </div>
-            </div>
+              8/10
+            </span>
             <Link
               to="/asistencia"
               className="group flex h-8 w-24 flex-none items-center justify-center border border-solid border-[#e2e8f0] bg-[#ffffff] hover:border-[#0a0a0a] hover:bg-[#0a0a0a] mobile:hidden"
@@ -423,22 +383,12 @@ function ListadoDeSocios() {
             >
               40.987.654
             </span>
-            <div
-              className="flex w-28 flex-none items-start"
-              data-node-id="1d674127"
+            <span
+              className="w-28 flex-none font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#15803d]"
+              data-node-id="9d3c06e9"
             >
-              <div
-                className="items-center self-stretch rounded-[9999px] bg-[#dcfce7] px-2.5 py-0.5 inline-flex"
-                data-node-id="4fd3e20d"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#15803d]"
-                  data-node-id="9d3c06e9"
-                >
-                  Activo
-                </span>
-              </div>
-            </div>
+              Activo
+            </span>
             <span
               className="w-36 flex-none font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#475569] mobile:hidden"
               data-node-id="19196e5b"
@@ -451,22 +401,12 @@ function ListadoDeSocios() {
             >
               22 Ago 2026
             </span>
-            <div
-              className="flex w-20 flex-none items-center justify-end gap-2"
-              data-node-id="6f248c1c"
+            <span
+              className="w-20 flex-none font-['Outfit'] text-[14px] font-[700] leading-[20px] text-right text-[#b45309]"
+              data-node-id="907fd38b"
             >
-              <div
-                className="flex h-7 px-1.5 min-w-[38px] flex-none items-center justify-center rounded-[9999px] bg-[#fef3c7]"
-                data-node-id="60fc5d8c"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#b45309]"
-                  data-node-id="907fd38b"
-                >
-                  5/10
-                </span>
-              </div>
-            </div>
+              5/10
+            </span>
             <Link
               to="/asistencia"
               className="group flex h-8 w-24 flex-none items-center justify-center border border-solid border-[#e2e8f0] bg-[#ffffff] hover:border-[#0a0a0a] hover:bg-[#0a0a0a] mobile:hidden"
@@ -513,22 +453,12 @@ function ListadoDeSocios() {
             >
               33.456.789
             </span>
-            <div
-              className="flex w-28 flex-none items-start"
-              data-node-id="b67dde40"
+            <span
+              className="w-28 flex-none font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#475569]"
+              data-node-id="c7495a52"
             >
-              <div
-                className="items-center self-stretch rounded-[9999px] bg-[#f1f5f9] px-2.5 py-0.5 inline-flex"
-                data-node-id="f4e75e99"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#475569]"
-                  data-node-id="c7495a52"
-                >
-                  Inactivo
-                </span>
-              </div>
-            </div>
+              Inactivo
+            </span>
             <span
               className="w-36 flex-none font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#475569] mobile:hidden"
               data-node-id="c3cfb261"
@@ -541,22 +471,12 @@ function ListadoDeSocios() {
             >
               Vencido
             </span>
-            <div
-              className="flex w-20 flex-none items-center justify-end gap-2"
-              data-node-id="290bf06b"
+            <span
+              className="w-20 flex-none font-['Outfit'] text-[14px] font-[700] leading-[20px] text-right text-[#b91c1c]"
+              data-node-id="497bf8b4"
             >
-              <div
-                className="flex h-7 px-1.5 min-w-[38px] flex-none items-center justify-center rounded-[9999px] bg-[#fee2e2]"
-                data-node-id="8fe289a3"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#b91c1c]"
-                  data-node-id="497bf8b4"
-                >
-                  9/10
-                </span>
-              </div>
-            </div>
+              9/10
+            </span>
             <Link
               to="/asistencia"
               className="group flex h-8 w-24 flex-none items-center justify-center border border-solid border-[#e2e8f0] bg-[#ffffff] hover:border-[#0a0a0a] hover:bg-[#0a0a0a] mobile:hidden"
@@ -603,22 +523,12 @@ function ListadoDeSocios() {
             >
               45.678.123
             </span>
-            <div
-              className="flex w-28 flex-none items-start"
-              data-node-id="c1418fd4"
+            <span
+              className="w-28 flex-none font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#15803d]"
+              data-node-id="b6be8c2e"
             >
-              <div
-                className="items-center self-stretch rounded-[9999px] bg-[#dcfce7] px-2.5 py-0.5 inline-flex"
-                data-node-id="8db8f00e"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#15803d]"
-                  data-node-id="b6be8c2e"
-                >
-                  Activo
-                </span>
-              </div>
-            </div>
+              Activo
+            </span>
             <span
               className="w-36 flex-none font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#475569] mobile:hidden"
               data-node-id="ebef339c"
@@ -631,22 +541,12 @@ function ListadoDeSocios() {
             >
               01 Sep 2026
             </span>
-            <div
-              className="flex w-20 flex-none items-center justify-end gap-2"
-              data-node-id="975e15ad"
+            <span
+              className="w-20 flex-none font-['Outfit'] text-[14px] font-[700] leading-[20px] text-right text-[#15803d]"
+              data-node-id="5b3456e2"
             >
-              <div
-                className="flex h-7 px-1.5 min-w-[38px] flex-none items-center justify-center rounded-[9999px] bg-[#dcfce7]"
-                data-node-id="a043a353"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#15803d]"
-                  data-node-id="5b3456e2"
-                >
-                  2/10
-                </span>
-              </div>
-            </div>
+              2/10
+            </span>
             <Link
               to="/asistencia"
               className="group flex h-8 w-24 flex-none items-center justify-center border border-solid border-[#e2e8f0] bg-[#ffffff] hover:border-[#0a0a0a] hover:bg-[#0a0a0a] mobile:hidden"
@@ -693,22 +593,12 @@ function ListadoDeSocios() {
             >
               29.876.543
             </span>
-            <div
-              className="flex w-28 flex-none items-start"
-              data-node-id="ce5bad75"
+            <span
+              className="w-28 flex-none font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#b45309]"
+              data-node-id="55455ca4"
             >
-              <div
-                className="items-center self-stretch rounded-[9999px] bg-[#fef3c7] px-2.5 py-0.5 inline-flex"
-                data-node-id="74231d9e"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#b45309]"
-                  data-node-id="55455ca4"
-                >
-                  En Riesgo
-                </span>
-              </div>
-            </div>
+              En Riesgo
+            </span>
             <span
               className="w-36 flex-none font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#475569] mobile:hidden"
               data-node-id="b57a0b7d"
@@ -721,22 +611,12 @@ function ListadoDeSocios() {
             >
               10 Jul 2026
             </span>
-            <div
-              className="flex w-20 flex-none items-center justify-end gap-2"
-              data-node-id="599ce3d8"
+            <span
+              className="w-20 flex-none font-['Outfit'] text-[14px] font-[700] leading-[20px] text-right text-[#b45309]"
+              data-node-id="e82e375d"
             >
-              <div
-                className="flex h-7 px-1.5 min-w-[38px] flex-none items-center justify-center rounded-[9999px] bg-[#fef3c7]"
-                data-node-id="f9afc437"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#b45309]"
-                  data-node-id="e82e375d"
-                >
-                  6/10
-                </span>
-              </div>
-            </div>
+              6/10
+            </span>
             <Link
               to="/asistencia"
               className="group flex h-8 w-24 flex-none items-center justify-center border border-solid border-[#e2e8f0] bg-[#ffffff] hover:border-[#0a0a0a] hover:bg-[#0a0a0a] mobile:hidden"
@@ -783,22 +663,12 @@ function ListadoDeSocios() {
             >
               41.234.567
             </span>
-            <div
-              className="flex w-28 flex-none items-start"
-              data-node-id="3505cc2b"
+            <span
+              className="w-28 flex-none font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#15803d]"
+              data-node-id="81040ce3"
             >
-              <div
-                className="items-center self-stretch rounded-[9999px] bg-[#dcfce7] px-2.5 py-0.5 inline-flex"
-                data-node-id="b4e545ff"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#15803d]"
-                  data-node-id="81040ce3"
-                >
-                  Activo
-                </span>
-              </div>
-            </div>
+              Activo
+            </span>
             <span
               className="w-36 flex-none font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#475569] mobile:hidden"
               data-node-id="4f9d3a8f"
@@ -811,22 +681,12 @@ function ListadoDeSocios() {
             >
               28 Ago 2026
             </span>
-            <div
-              className="flex w-20 flex-none items-center justify-end gap-2"
-              data-node-id="485d3c05"
+            <span
+              className="w-20 flex-none font-['Outfit'] text-[14px] font-[700] leading-[20px] text-right text-[#15803d]"
+              data-node-id="db6f9e7f"
             >
-              <div
-                className="flex h-7 px-1.5 min-w-[38px] flex-none items-center justify-center rounded-[9999px] bg-[#dcfce7]"
-                data-node-id="9afb8e77"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#15803d]"
-                  data-node-id="db6f9e7f"
-                >
-                  4/10
-                </span>
-              </div>
-            </div>
+              4/10
+            </span>
             <Link
               to="/asistencia"
               className="group flex h-8 w-24 flex-none items-center justify-center border border-solid border-[#e2e8f0] bg-[#ffffff] hover:border-[#0a0a0a] hover:bg-[#0a0a0a] mobile:hidden"
@@ -873,22 +733,12 @@ function ListadoDeSocios() {
             >
               30.111.222
             </span>
-            <div
-              className="flex w-28 flex-none items-start"
-              data-node-id="6535122d"
+            <span
+              className="w-28 flex-none font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#475569]"
+              data-node-id="aa8939c7"
             >
-              <div
-                className="items-center self-stretch rounded-[9999px] bg-[#f1f5f9] px-2.5 py-0.5 inline-flex"
-                data-node-id="a7c004a8"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#475569]"
-                  data-node-id="aa8939c7"
-                >
-                  Inactivo
-                </span>
-              </div>
-            </div>
+              Inactivo
+            </span>
             <span
               className="w-36 flex-none font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#475569] mobile:hidden"
               data-node-id="6a85f825"
@@ -901,22 +751,12 @@ function ListadoDeSocios() {
             >
               Vencido
             </span>
-            <div
-              className="flex w-20 flex-none items-center justify-end gap-2"
-              data-node-id="31986a82"
+            <span
+              className="w-20 flex-none font-['Outfit'] text-[14px] font-[700] leading-[20px] text-right text-[#b91c1c]"
+              data-node-id="564fced0"
             >
-              <div
-                className="flex h-7 px-1.5 min-w-[38px] flex-none items-center justify-center rounded-[9999px] bg-[#fee2e2]"
-                data-node-id="7e6b0497"
-              >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#b91c1c]"
-                  data-node-id="564fced0"
-                >
-                  10/10
-                </span>
-              </div>
-            </div>
+              10/10
+            </span>
             <Link
               to="/asistencia"
               className="group flex h-8 w-24 flex-none items-center justify-center border border-solid border-[#e2e8f0] bg-[#ffffff] hover:border-[#0a0a0a] hover:bg-[#0a0a0a] mobile:hidden"

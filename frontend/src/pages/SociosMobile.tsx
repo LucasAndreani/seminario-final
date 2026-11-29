@@ -123,7 +123,7 @@ function SociosMobile() {
             </div>
           </div>
           <div
-            className="flex w-full flex-col gap-3 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4 items-stretch"
+            className="flex w-full flex-col gap-3 border-b border-solid border-[#e2e8f0] py-4 items-stretch"
             data-node-id="d2c4524e"
           >
             <div
@@ -165,33 +165,23 @@ function SociosMobile() {
                   </span>
                 </div>
               </div>
-              <div
-                className="flex h-8 px-2 min-w-[42px] flex-none items-center justify-center rounded-[9999px] bg-[#dcfce7]"
-                data-node-id="9cd91064"
+              <span
+                className="font-['Outfit'] text-[14px] font-[700] leading-[20px] text-[#15803d]"
+                data-node-id="b46ab6a9"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#15803d]"
-                  data-node-id="b46ab6a9"
-                >
-                  3/10
-                </span>
-              </div>
+                3/10
+              </span>
             </div>
             <div
               className="flex w-full items-center justify-between border-t border-solid border-[#f1f5f9] pt-3"
               data-node-id="4f32b711"
             >
-              <div
-                className="flex items-center rounded-[9999px] bg-[#dcfce7] px-2.5 py-0.5"
-                data-node-id="9bb72efa"
+              <span
+                className="font-['Outfit'] text-[13px] font-[500] leading-[18px] text-[#15803d]"
+                data-node-id="9f056411"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#15803d]"
-                  data-node-id="9f056411"
-                >
-                  Activo
-                </span>
-              </div>
+                Activo
+              </span>
               <div className="flex flex-col items-end" data-node-id="4fec410f">
                 <span
                   className="font-['Outfit'] text-[11px] font-[400] leading-[15px] text-[#94a3b8]"
@@ -209,7 +199,7 @@ function SociosMobile() {
             </div>
           </div>
           <div
-            className="flex w-full flex-col gap-3 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4 items-stretch"
+            className="flex w-full flex-col gap-3 border-b border-solid border-[#e2e8f0] py-4 items-stretch"
             data-node-id="35b12c0a"
           >
             <div
@@ -218,7 +208,7 @@ function SociosMobile() {
             >
               <div className="flex items-center gap-3" data-node-id="1d91e5e8">
                 <div
-                  className="flex h-11 w-11 flex-none items-center justify-center rounded-[9999px] bg-[#fef3c7]"
+                  className="flex h-11 w-11 flex-none items-center justify-center rounded-[9999px] bg-[#f5f5f5]"
                   data-node-id="9dcbb3f2"
                 >
                   <span
@@ -251,33 +241,23 @@ function SociosMobile() {
                   </span>
                 </div>
               </div>
-              <div
-                className="flex h-8 px-2 min-w-[42px] flex-none items-center justify-center rounded-[9999px] bg-[#fee2e2]"
-                data-node-id="7b87e43a"
+              <span
+                className="font-['Outfit'] text-[14px] font-[700] leading-[20px] text-[#b91c1c]"
+                data-node-id="9e32c424"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#b91c1c]"
-                  data-node-id="9e32c424"
-                >
-                  8/10
-                </span>
-              </div>
+                8/10
+              </span>
             </div>
             <div
               className="flex w-full items-center justify-between border-t border-solid border-[#f1f5f9] pt-3"
               data-node-id="d508c6d9"
             >
-              <div
-                className="flex items-center rounded-[9999px] bg-[#fef3c7] px-2.5 py-0.5"
-                data-node-id="49eb414f"
+              <span
+                className="font-['Outfit'] text-[13px] font-[500] leading-[18px] text-[#b45309]"
+                data-node-id="99b10355"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#b45309]"
-                  data-node-id="99b10355"
-                >
-                  En Riesgo
-                </span>
-              </div>
+                En Riesgo
+              </span>
               <div className="flex flex-col items-end" data-node-id="ace6a3ea">
                 <span
                   className="font-['Outfit'] text-[11px] font-[400] leading-[15px] text-[#94a3b8]"
@@ -295,7 +275,7 @@ function SociosMobile() {
             </div>
           </div>
           <div
-            className="flex w-full flex-col gap-3 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4 items-stretch"
+            className="flex w-full flex-col gap-3 border-b border-solid border-[#e2e8f0] py-4 items-stretch"
             data-node-id="59054a38"
           >
             <div
@@ -337,33 +317,23 @@ function SociosMobile() {
                   </span>
                 </div>
               </div>
-              <div
-                className="flex h-8 px-2 min-w-[42px] flex-none items-center justify-center rounded-[9999px] bg-[#fef3c7]"
-                data-node-id="c64f38f2"
+              <span
+                className="font-['Outfit'] text-[14px] font-[700] leading-[20px] text-[#b45309]"
+                data-node-id="362e3079"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#b45309]"
-                  data-node-id="362e3079"
-                >
-                  5/10
-                </span>
-              </div>
+                5/10
+              </span>
             </div>
             <div
               className="flex w-full items-center justify-between border-t border-solid border-[#f1f5f9] pt-3"
               data-node-id="d478eb89"
             >
-              <div
-                className="flex items-center rounded-[9999px] bg-[#dcfce7] px-2.5 py-0.5"
-                data-node-id="eb1436ae"
+              <span
+                className="font-['Outfit'] text-[13px] font-[500] leading-[18px] text-[#15803d]"
+                data-node-id="a56acaf1"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#15803d]"
-                  data-node-id="a56acaf1"
-                >
-                  Activo
-                </span>
-              </div>
+                Activo
+              </span>
               <div className="flex flex-col items-end" data-node-id="8101e3db">
                 <span
                   className="font-['Outfit'] text-[11px] font-[400] leading-[15px] text-[#94a3b8]"
@@ -381,7 +351,7 @@ function SociosMobile() {
             </div>
           </div>
           <div
-            className="flex w-full flex-col gap-3 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4 items-stretch"
+            className="flex w-full flex-col gap-3 border-b border-solid border-[#e2e8f0] py-4 items-stretch"
             data-node-id="785655ff"
           >
             <div
@@ -390,7 +360,7 @@ function SociosMobile() {
             >
               <div className="flex items-center gap-3" data-node-id="34446456">
                 <div
-                  className="flex h-11 w-11 flex-none items-center justify-center rounded-[9999px] bg-[#f1f5f9]"
+                  className="flex h-11 w-11 flex-none items-center justify-center rounded-[9999px] bg-[#f5f5f5]"
                   data-node-id="e32b4a5d"
                 >
                   <span
@@ -423,33 +393,23 @@ function SociosMobile() {
                   </span>
                 </div>
               </div>
-              <div
-                className="flex h-8 px-2 min-w-[42px] flex-none items-center justify-center rounded-[9999px] bg-[#fee2e2]"
-                data-node-id="72192e03"
+              <span
+                className="font-['Outfit'] text-[14px] font-[700] leading-[20px] text-[#b91c1c]"
+                data-node-id="00460e5e"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#b91c1c]"
-                  data-node-id="00460e5e"
-                >
-                  9/10
-                </span>
-              </div>
+                9/10
+              </span>
             </div>
             <div
               className="flex w-full items-center justify-between border-t border-solid border-[#f1f5f9] pt-3"
               data-node-id="93dae6ec"
             >
-              <div
-                className="flex items-center rounded-[9999px] bg-[#f1f5f9] px-2.5 py-0.5"
-                data-node-id="045b495e"
+              <span
+                className="font-['Outfit'] text-[13px] font-[500] leading-[18px] text-[#475569]"
+                data-node-id="f6f6eefb"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#475569]"
-                  data-node-id="f6f6eefb"
-                >
-                  Inactivo
-                </span>
-              </div>
+                Inactivo
+              </span>
               <div className="flex flex-col items-end" data-node-id="1c6e8395">
                 <span
                   className="font-['Outfit'] text-[11px] font-[400] leading-[15px] text-[#94a3b8]"
@@ -467,7 +427,7 @@ function SociosMobile() {
             </div>
           </div>
           <div
-            className="flex w-full flex-col gap-3 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4 items-stretch"
+            className="flex w-full flex-col gap-3 border-b border-solid border-[#e2e8f0] py-4 items-stretch"
             data-node-id="cb502b19"
           >
             <div
@@ -509,33 +469,23 @@ function SociosMobile() {
                   </span>
                 </div>
               </div>
-              <div
-                className="flex h-8 px-2 min-w-[42px] flex-none items-center justify-center rounded-[9999px] bg-[#dcfce7]"
-                data-node-id="0d11bf0d"
+              <span
+                className="font-['Outfit'] text-[14px] font-[700] leading-[20px] text-[#15803d]"
+                data-node-id="6cd9cbd4"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#15803d]"
-                  data-node-id="6cd9cbd4"
-                >
-                  2/10
-                </span>
-              </div>
+                2/10
+              </span>
             </div>
             <div
               className="flex w-full items-center justify-between border-t border-solid border-[#f1f5f9] pt-3"
               data-node-id="cd0317a7"
             >
-              <div
-                className="flex items-center rounded-[9999px] bg-[#dcfce7] px-2.5 py-0.5"
-                data-node-id="9b5155e9"
+              <span
+                className="font-['Outfit'] text-[13px] font-[500] leading-[18px] text-[#15803d]"
+                data-node-id="6b08d374"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#15803d]"
-                  data-node-id="6b08d374"
-                >
-                  Activo
-                </span>
-              </div>
+                Activo
+              </span>
               <div className="flex flex-col items-end" data-node-id="8f078f30">
                 <span
                   className="font-['Outfit'] text-[11px] font-[400] leading-[15px] text-[#94a3b8]"
@@ -553,7 +503,7 @@ function SociosMobile() {
             </div>
           </div>
           <div
-            className="flex w-full flex-col gap-3 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4 items-stretch"
+            className="flex w-full flex-col gap-3 border-b border-solid border-[#e2e8f0] py-4 items-stretch"
             data-node-id="26886468"
           >
             <div
@@ -562,7 +512,7 @@ function SociosMobile() {
             >
               <div className="flex items-center gap-3" data-node-id="5bf2d9b0">
                 <div
-                  className="flex h-11 w-11 flex-none items-center justify-center rounded-[9999px] bg-[#fef3c7]"
+                  className="flex h-11 w-11 flex-none items-center justify-center rounded-[9999px] bg-[#f5f5f5]"
                   data-node-id="a651fe7f"
                 >
                   <span
@@ -595,33 +545,23 @@ function SociosMobile() {
                   </span>
                 </div>
               </div>
-              <div
-                className="flex h-8 px-2 min-w-[42px] flex-none items-center justify-center rounded-[9999px] bg-[#fef3c7]"
-                data-node-id="772a464a"
+              <span
+                className="font-['Outfit'] text-[14px] font-[700] leading-[20px] text-[#b45309]"
+                data-node-id="8663c67b"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#b45309]"
-                  data-node-id="8663c67b"
-                >
-                  6/10
-                </span>
-              </div>
+                6/10
+              </span>
             </div>
             <div
               className="flex w-full items-center justify-between border-t border-solid border-[#f1f5f9] pt-3"
               data-node-id="db318321"
             >
-              <div
-                className="flex items-center rounded-[9999px] bg-[#fef3c7] px-2.5 py-0.5"
-                data-node-id="de7e10a3"
+              <span
+                className="font-['Outfit'] text-[13px] font-[500] leading-[18px] text-[#b45309]"
+                data-node-id="d536c695"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#b45309]"
-                  data-node-id="d536c695"
-                >
-                  En Riesgo
-                </span>
-              </div>
+                En Riesgo
+              </span>
               <div className="flex flex-col items-end" data-node-id="8b33bab9">
                 <span
                   className="font-['Outfit'] text-[11px] font-[400] leading-[15px] text-[#94a3b8]"
@@ -639,7 +579,7 @@ function SociosMobile() {
             </div>
           </div>
           <div
-            className="flex w-full flex-col gap-3 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4 items-stretch"
+            className="flex w-full flex-col gap-3 border-b border-solid border-[#e2e8f0] py-4 items-stretch"
             data-node-id="29c4f2b8"
           >
             <div
@@ -681,33 +621,23 @@ function SociosMobile() {
                   </span>
                 </div>
               </div>
-              <div
-                className="flex h-8 px-2 min-w-[42px] flex-none items-center justify-center rounded-[9999px] bg-[#dcfce7]"
-                data-node-id="3d95d528"
+              <span
+                className="font-['Outfit'] text-[14px] font-[700] leading-[20px] text-[#15803d]"
+                data-node-id="a3fc85a9"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#15803d]"
-                  data-node-id="a3fc85a9"
-                >
-                  4/10
-                </span>
-              </div>
+                4/10
+              </span>
             </div>
             <div
               className="flex w-full items-center justify-between border-t border-solid border-[#f1f5f9] pt-3"
               data-node-id="6ddd5aec"
             >
-              <div
-                className="flex items-center rounded-[9999px] bg-[#dcfce7] px-2.5 py-0.5"
-                data-node-id="903b3023"
+              <span
+                className="font-['Outfit'] text-[13px] font-[500] leading-[18px] text-[#15803d]"
+                data-node-id="9933b503"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#15803d]"
-                  data-node-id="9933b503"
-                >
-                  Activo
-                </span>
-              </div>
+                Activo
+              </span>
               <div className="flex flex-col items-end" data-node-id="998926b2">
                 <span
                   className="font-['Outfit'] text-[11px] font-[400] leading-[15px] text-[#94a3b8]"
@@ -725,7 +655,7 @@ function SociosMobile() {
             </div>
           </div>
           <div
-            className="flex w-full flex-col gap-3 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-4 items-stretch"
+            className="flex w-full flex-col gap-3 border-b border-solid border-[#e2e8f0] py-4 items-stretch"
             data-node-id="2c69d4c6"
           >
             <div
@@ -734,7 +664,7 @@ function SociosMobile() {
             >
               <div className="flex items-center gap-3" data-node-id="28e0c758">
                 <div
-                  className="flex h-11 w-11 flex-none items-center justify-center rounded-[9999px] bg-[#f1f5f9]"
+                  className="flex h-11 w-11 flex-none items-center justify-center rounded-[9999px] bg-[#f5f5f5]"
                   data-node-id="36ef168f"
                 >
                   <span
@@ -767,33 +697,23 @@ function SociosMobile() {
                   </span>
                 </div>
               </div>
-              <div
-                className="flex h-8 px-2 min-w-[42px] flex-none items-center justify-center rounded-[9999px] bg-[#fee2e2]"
-                data-node-id="ecb2c9dc"
+              <span
+                className="font-['Outfit'] text-[14px] font-[700] leading-[20px] text-[#b91c1c]"
+                data-node-id="0e291bef"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[700] leading-[16px] text-[#b91c1c]"
-                  data-node-id="0e291bef"
-                >
-                  10/10
-                </span>
-              </div>
+                10/10
+              </span>
             </div>
             <div
               className="flex w-full items-center justify-between border-t border-solid border-[#f1f5f9] pt-3"
               data-node-id="5d2dab41"
             >
-              <div
-                className="flex items-center rounded-[9999px] bg-[#f1f5f9] px-2.5 py-0.5"
-                data-node-id="1bcab099"
+              <span
+                className="font-['Outfit'] text-[13px] font-[500] leading-[18px] text-[#475569]"
+                data-node-id="095ee180"
               >
-                <span
-                  className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#475569]"
-                  data-node-id="095ee180"
-                >
-                  Inactivo
-                </span>
-              </div>
+                Inactivo
+              </span>
               <div className="flex flex-col items-end" data-node-id="ddbbedc3">
                 <span
                   className="font-['Outfit'] text-[11px] font-[400] leading-[15px] text-[#94a3b8]"

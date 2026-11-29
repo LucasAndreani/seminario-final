@@ -51,7 +51,7 @@ const navItems: {
   },
   {
     id: "reportes",
-    label: "Reportes",
+    label: "Métricas",
     to: "/mobile/metricas",
     icon: (
       <>
