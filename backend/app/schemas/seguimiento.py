@@ -12,6 +12,14 @@ class UmbralOut(BaseModel):
     dias: int
 
 
+class CapacidadIn(BaseModel):
+    personas: int = Field(ge=1, le=5000)
+
+
+class CapacidadOut(BaseModel):
+    personas: int
+
+
 class FactorOut(BaseModel):
     factor: str
     aporte: Decimal

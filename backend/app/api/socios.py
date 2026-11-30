@@ -1,5 +1,3 @@
-from datetime import date
-
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
@@ -13,7 +11,7 @@ from app.schemas.socios import (
     TipoMembresiaCreate,
     TipoMembresiaOut,
 )
-from app.services.scores import asegurar_scores, dias_sin_asistir, mapa_ultimas
+from app.services.scores import asegurar_scores, dias_sin_asistir, estado_cuenta, mapa_ultimas
 from app.services.socios import (
     ContactoRequerido,
     DniDuplicado,
@@ -33,15 +31,7 @@ from app.services.socios import (
 router = APIRouter(tags=["socios"])
 
 
-def _cuenta(vencimiento: date | None) -> str:
-    if vencimiento is None:
-        return "Sin pagos"
-    if vencimiento < date.today():
-        return "Vencido"
-    return "Al día"
-
-
-def _socio_out(socio: Socio, vencimiento: date | None, score, ultima) -> SocioOut:
+def _socio_out(socio: Socio, vencimiento, score, ultima) -> SocioOut:
     return SocioOut(
         id=socio.id,
         nombre=socio.nombre,
@@ -55,7 +45,7 @@ def _socio_out(socio: Socio, vencimiento: date | None, score, ultima) -> SocioOu
         tipo_membresia_nombre=socio.tipo_membresia.nombre,
         importe_mensual=socio.tipo_membresia.importe_mensual,
         fecha_vencimiento=vencimiento,
-        estado_cuenta=_cuenta(vencimiento),
+        estado_cuenta=estado_cuenta(vencimiento),
         score=None if score is None else score.valor,
         categoria_riesgo=None if score is None else score.categoria,
         tendencia=None if score is None else score.tendencia,

@@ -1,16 +1,14 @@
-from datetime import date
-
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
 
 from app.models import Pago
 from app.schemas.pagos import PagoCreate, PagoOut
-from app.services.socios import PeriodoInvalido, _membresia_del_gimnasio, obtener_socio
+from app.services.socios import PeriodoInvalido, _hoy, _membresia_del_gimnasio, obtener_socio
 
 
 def _estado_cuenta(db: Session, socio_id: int) -> str:
     vencimiento = db.scalar(select(func.max(Pago.fecha_vencimiento)).where(Pago.socio_id == socio_id))
-    if vencimiento is None or vencimiento < date.today():
+    if vencimiento is None or vencimiento < _hoy():
         return "Vencido"
     return "Al día"
 

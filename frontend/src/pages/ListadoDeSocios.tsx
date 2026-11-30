@@ -1,16 +1,16 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { actividadDe, api, claseActividad, clasePago, descargar, fecha, leerSesion, pagoDe, pesos, type Socio, type TipoMembresia } from "../api";
+import { actividadDe, api, claseActividad, clasePago, descargar, fecha, hoyIso, leerSesion, pagoDe, pesos, type Socio, type TipoMembresia } from "../api";
 import DesktopSidebar from "../components/DesktopSidebar";
 
-const filtros = ["Todos", "Activos", "Vencidos", "Inactivos", "En riesgo"] as const;
+const filtros = ["Todos", "Al día", "Vencidos", "Inactivos", "En riesgo"] as const;
 type Filtro = (typeof filtros)[number];
 
 function filtroDe(params: URLSearchParams): Filtro {
   if (params.get("segmento") === "En riesgo") return "En riesgo";
   if (params.get("estado") === "Inactivo") return "Inactivos";
   if (params.get("estado") === "Vencido") return "Vencidos";
-  if (params.get("estado") === "Activo") return "Activos";
+  if (params.get("estado") === "Activo") return "Al día";
   return "Todos";
 }
 
@@ -47,7 +47,7 @@ export default function ListadoDeSocios() {
   }, [filtro]);
 
   function elegir(item: Filtro) {
-    if (item === "Activos") setParams({ estado: "Activo" });
+    if (item === "Al día") setParams({ estado: "Activo" });
     else if (item === "Vencidos") setParams({ estado: "Vencido" });
     else if (item === "Inactivos") setParams({ estado: "Inactivo" });
     else if (item === "En riesgo") setParams({ segmento: "En riesgo" });
@@ -68,7 +68,7 @@ export default function ListadoDeSocios() {
   const visibles = socios.filter((socio) => {
     const texto = `${socio.nombre} ${socio.apellido} ${socio.dni}`.toLowerCase();
     if (busqueda && !texto.includes(busqueda.trim().toLowerCase())) return false;
-    if (filtro === "Activos") return socio.estado === "Activo";
+    if (filtro === "Al día") return socio.estado === "Activo";
     if (filtro === "Vencidos") return socio.estado === "Vencido";
     if (filtro === "Inactivos") return socio.estado === "Inactivo";
     if (filtro === "En riesgo") return socio.categoria_riesgo === "En riesgo";
@@ -250,7 +250,7 @@ function AltaSocio({
   const [telefono, setTelefono] = useState("");
   const [email, setEmail] = useState("");
   const [tipoId, setTipoId] = useState("");
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyIso();
   const [importe, setImporte] = useState("");
   const [fechaPago, setFechaPago] = useState(hoy);
   const [desde, setDesde] = useState(hoy);
@@ -300,7 +300,7 @@ function AltaSocio({
       {tipos.length === 0 ? (
         <form onSubmit={crearPlan} className="flex flex-col gap-3">
           <span className="font-['Outfit'] text-[16px] font-[600] text-[#0f172a]">
-            Primero cargá un tipo de membresía
+            Primero cargá un plan
           </span>
           <div className="grid grid-cols-2 gap-3 mobile:grid-cols-1">
             <input value={planNombre} onChange={(event) => setPlanNombre(event.target.value)} placeholder="Nombre del plan" className={campo} />

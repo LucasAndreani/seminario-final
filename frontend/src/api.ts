@@ -70,7 +70,6 @@ export type Dashboard = {
   activos_variacion: number | null;
   en_riesgo: number;
   inactivos: number;
-  inactivos_variacion: number | null;
   vencidos: number;
   monto_vencido: string;
   ingresos: {
@@ -104,8 +103,10 @@ export type Metricas = {
   retencion_total: number | null;
   retencion_variacion: number | null;
   retencion_comparaciones: ComparacionRetencion[];
-  alerta_retencion: string | null;
   ocupacion_pico: number | null;
+  ocupacion_cantidad: number | null;
+  ocupacion_capacidad: number;
+  ocupacion_cuando: string | null;
   ocupacion_variacion: number | null;
   socios_activos: number;
   socios_variacion: number | null;
@@ -298,11 +299,14 @@ export function textoPago(pago: {
   return `Pagado el ${fecha(pago.fecha_pago)}${plan}, cubre del ${fecha(pago.periodo_desde)} al ${fecha(pago.periodo_hasta)}`;
 }
 
+export function hoyIso() {
+  const hoy = new Date();
+  return `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+}
+
 export function vigente(valor: string | null) {
   if (!valor) return false;
-  const hoy = new Date();
-  const iso = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
-  return valor >= iso;
+  return valor >= hoyIso();
 }
 
 export function pagoDe(estadoCuenta: string) {
@@ -350,7 +354,7 @@ export function tasa(valor: number | null) {
 }
 
 export function cambio(valor: number | null, referencia = "mes anterior") {
-  if (valor === null) return `sin ${referencia}`;
+  if (valor === null) return "sin datos para comparar";
   const signo = valor > 0 ? "+" : "";
   return `${signo}${valor.toLocaleString("es-AR", { maximumFractionDigits: 1 })}% vs ${referencia}`;
 }
@@ -401,12 +405,7 @@ export function fechaHora(valor: string | null) {
 }
 
 export function textoAsistencia(dias: number, ultima: string | null) {
-  if (ultima) {
-    const hoy = new Date();
-    const iso = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
-    if (ultima.slice(0, 10) === iso) return "Asistió hoy";
-    return `Sin asistir hace ${dias} días`;
-  }
-  if (dias === 0) return "Sin ingresos";
-  return `Sin ingresos desde el alta, hace ${dias} días`;
+  if (!ultima) return "Todavía no vino";
+  if (ultima.slice(0, 10) === hoyIso()) return "Vino hoy";
+  return dias === 1 ? "Hace 1 día que no viene" : `Hace ${dias} días que no viene`;
 }

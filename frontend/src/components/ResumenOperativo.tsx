@@ -2,16 +2,9 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, cambio, deSocios, detalleRetencion, entero, pesos, tasa, type Dashboard } from "../api";
 
-function tono(valor: number | null, alzaEsMala = false) {
+function tono(valor: number | null) {
   if (valor === null || valor === 0) return "text-[#737373]";
-  const mala = alzaEsMala ? valor > 0 : valor < 0;
-  return mala ? "text-[#dc2626]" : "text-[#15803d]";
-}
-
-function colorScore(score: number) {
-  if (score >= 7) return "text-[#b91c1c]";
-  if (score >= 6) return "text-[#b45309]";
-  return "text-[#15803d]";
+  return valor < 0 ? "text-[#dc2626]" : "text-[#15803d]";
 }
 
 export default function ResumenOperativo({
@@ -47,10 +40,11 @@ export default function ResumenOperativo({
     datos.ingresos.socios_cobrados === 1
       ? "1 socio pagó"
       : `${entero(datos.ingresos.socios_cobrados)} socios pagaron`;
-  const deben =
-    datos.ingresos.socios_pendientes === 1
-      ? "1 socio debe"
-      : `${entero(datos.ingresos.socios_pendientes)} socios deben`;
+  const porVencer = Math.max(0, datos.ingresos.socios_pendientes - datos.vencidos);
+  const porCobrar = [
+    `${entero(datos.vencidos)} ${datos.vencidos === 1 ? "vencido" : "vencidos"}`,
+    `${entero(porVencer)} ${porVencer === 1 ? "vence" : "vencen"} este mes`,
+  ].join(" · ");
 
   return (
     <div className="flex w-full flex-col gap-6">
@@ -66,7 +60,7 @@ export default function ResumenOperativo({
         <div className={`flex items-center gap-6 ${compact ? "w-full justify-between" : ""}`}>
           <div className="flex flex-col items-end gap-1">
             <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]">Retención</span>
-            <span className="font-['Outfit'] text-[11px] font-[500] leading-[14px] text-[#94a3b8]">de los que ya estaban</span>
+            <span className="font-['Outfit'] text-[11px] font-[500] leading-[14px] text-[#94a3b8]">de los que estaban al día al empezar el mes</span>
             <div className="flex items-baseline gap-2">
               <span className="font-['Outfit'] text-[18px] font-[700] leading-[24px] text-[#0f172a]">
                 {tasa(datos.retencion)}
@@ -98,10 +92,10 @@ export default function ResumenOperativo({
       </div>
 
       <div className={`grid w-full border-y border-solid border-[#e2e8f0] py-4 ${compact ? "grid-cols-2" : "grid-cols-4 mobile:grid-cols-2"}`}>
-        <Indicador to={`${rutaListado}?estado=Activo`} etiqueta="Activos" valor={entero(datos.activos)} detalle={cambio(datos.activos_variacion)} tonoDetalle={tono(datos.activos_variacion)} />
+        <Indicador to={`${rutaListado}?estado=Activo`} etiqueta="Al día" valor={entero(datos.activos)} detalle={cambio(datos.activos_variacion, "fin del mes anterior")} tonoDetalle={tono(datos.activos_variacion)} />
         <Indicador to={`${rutaListado}?segmento=En%20riesgo`} etiqueta="En riesgo" valor={entero(datos.en_riesgo)} detalle="Requieren seguimiento" borde />
-        <Indicador to={`${rutaListado}?estado=Inactivo`} etiqueta="Inactivos" valor={entero(datos.inactivos)} detalle={cambio(datos.inactivos_variacion)} tonoDetalle={tono(datos.inactivos_variacion, true)} borde valorClase="text-[#475569]" />
-        <Indicador to={`${rutaListado}?estado=Vencido`} etiqueta="Vencidos" valor={entero(datos.vencidos)} detalle={`${pesos(datos.monto_vencido)} pendientes`} tonoDetalle="text-[#dc2626]" borde valorClase="text-[#dc2626]" />
+        <Indicador to={`${rutaListado}?estado=Inactivo`} etiqueta="Inactivos" valor={entero(datos.inactivos)} detalle="Dejaron de venir" borde valorClase="text-[#475569]" />
+        <Indicador to={`${rutaListado}?estado=Vencido`} etiqueta="Vencidos" valor={entero(datos.vencidos)} detalle={`Siguen viniendo · ${pesos(datos.monto_vencido)} pendientes`} tonoDetalle="text-[#dc2626]" borde valorClase="text-[#dc2626]" />
       </div>
 
       <div className={`flex w-full items-start gap-6 ${compact ? "flex-col" : "mobile:flex-col"}`}>
@@ -127,7 +121,7 @@ export default function ResumenOperativo({
               <div className="h-full bg-[#15803d]" style={{ width: `${Math.min(100, datos.ingresos.porcentaje)}%` }} />
             </div>
             <Fila monto={pesos(datos.ingresos.cobrado)} titulo="Cobrado" detalle={cobraron} />
-            <Fila monto={pesos(datos.ingresos.pendiente)} titulo="Pendiente" detalle={deben} />
+            <Fila monto={pesos(datos.ingresos.pendiente)} titulo="Por cobrar" detalle={porCobrar} />
           </div>
           <div className="flex w-full flex-col gap-3 border-t border-solid border-[#e2e8f0] pt-5">
             {datos.ingresos.por_plan.length === 0 ? (
@@ -165,7 +159,7 @@ export default function ResumenOperativo({
                   <span className="font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">{alerta.nombre}</span>
                   <span className="font-['Outfit'] text-[12px] text-[#64748b]">{alerta.detalle}</span>
                 </div>
-                <span className={`w-12 flex-none text-right font-['Outfit'] text-[14px] font-[700] tabular-nums ${colorScore(alerta.score)}`}>
+                <span className="w-12 flex-none text-right font-['Outfit'] text-[14px] font-[700] tabular-nums text-[#dc2626]">
                   {alerta.score}/10
                 </span>
               </Link>

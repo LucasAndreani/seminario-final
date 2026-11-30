@@ -12,6 +12,7 @@ export default function FichaSocioMobile2() {
   const [error, setError] = useState("");
   const [avisoAsistencia, setAvisoAsistencia] = useState("");
   const [marcaScore, setMarcaScore] = useState(0);
+  const [todas, setTodas] = useState(false);
 
   function cargarFicha() {
     return Promise.all([api<Socio>(`/socios/${id}`), api<Pago[]>(`/socios/${id}/pagos`)]).then(([ficha, historial]) => {
@@ -84,12 +85,21 @@ export default function FichaSocioMobile2() {
             {asistencias.length === 0 ? (
               <span className="font-['Outfit'] text-[13px] text-[#64748b]">Todavía no hay ingresos.</span>
             ) : (
-              asistencias.map((ingreso) => (
+              (todas ? asistencias : asistencias.slice(0, 10)).map((ingreso) => (
                 <span key={ingreso.id} className="font-['Outfit'] text-[13px] text-[#334155]">
                   {fecha(ingreso.fecha)} {ingreso.hora}
                 </span>
               ))
             )}
+            {asistencias.length > 10 ? (
+              <button
+                type="button"
+                onClick={() => setTodas((valor) => !valor)}
+                className="h-10 w-fit border border-solid border-[#0a0a0a] px-4 font-['Outfit'] text-[13px] font-[600]"
+              >
+                {todas ? "Ver las últimas 10" : `Ver las ${asistencias.length} asistencias`}
+              </button>
+            ) : null}
           </Bloque>
           <Bloque titulo="Pagos">
             {pagos.length === 0 ? (

@@ -145,8 +145,8 @@ export default function RegistroAsistencia({
           <span className="w-16 flex-none font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">Hora</span>
           <span className="flex-1 font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">Socio</span>
           <span className="w-28 flex-none font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">DNI</span>
-          <span className="w-36 flex-none font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">Área</span>
-          <span className="w-40 flex-none font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">Pago</span>
+          <span className="w-36 flex-none font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">Plan</span>
+          <span className="w-40 flex-none font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">Pago · Actividad</span>
         </div>
         {diario && diario.ingresos.length === 0 ? (
           <span className="py-4 font-['Outfit'] text-[14px] text-[#64748b]">Todavía no hay ingresos hoy.</span>

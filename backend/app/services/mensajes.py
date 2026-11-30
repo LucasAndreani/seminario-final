@@ -1,3 +1,4 @@
+import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -9,6 +10,10 @@ from app.models.enums import CategoriaRiesgo
 
 
 ZONA = ZoneInfo("America/Argentina/Buenos_Aires")
+PLANTILLA = re.compile(
+    r"^Hola [^,]+, en Gym Maximum (?:hace \d+ días? que no venís|hoy todavía no registramos tu ingreso)\."
+    r"(?: Venía .+\.)? Te esperamos para retomar tu rutina\.$"
+)
 
 
 class MensajeNoDisponible(Exception):
@@ -18,6 +23,8 @@ class MensajeNoDisponible(Exception):
 def texto_sugerido(nombre: str, dias: int) -> str:
     if dias == 0:
         situacion = "hoy todavía no registramos tu ingreso"
+    elif dias == 1:
+        situacion = "hace 1 día que no venís"
     else:
         situacion = f"hace {dias} días que no venís"
     return f"Hola {nombre}, en Gym Maximum {situacion}. Te esperamos para retomar tu rutina."
@@ -59,6 +66,21 @@ def ultimo_mensaje(db: Session, socio_id: int) -> MensajeReactivacion | None:
         .where(MensajeReactivacion.socio_id == socio_id)
         .order_by(MensajeReactivacion.fecha_generacion.desc(), MensajeReactivacion.id.desc())
     )
+
+
+def mensaje_vigente(db: Session, socio: Socio) -> MensajeReactivacion | None:
+    from app.services.scores import dias_sin_asistir, hoy
+
+    mensaje = ultimo_mensaje(db, socio.id)
+    if mensaje is None or not PLANTILLA.match(mensaje.texto):
+        return mensaje
+    ultima = db.scalar(select(func.max(Asistencia.fecha_hora)).where(Asistencia.socio_id == socio.id))
+    texto = texto_sugerido(socio.nombre, dias_sin_asistir(socio.fecha_alta, ultima, hoy()))
+    if mensaje.texto != texto:
+        mensaje.texto = texto
+        db.commit()
+        db.refresh(mensaje)
+    return mensaje
 
 
 def regenerar_mensaje(db: Session, gimnasio_id: int, socio_id: int) -> MensajeReactivacion:

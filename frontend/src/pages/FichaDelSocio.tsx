@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { actividadDe, api, claseActividad, fecha, fechaHora, pagoDe, pastillaPago, pesos, textoPago, vigente, type Asistencia, type Pago, type Socio, type TipoMembresia } from "../api";
+import { actividadDe, api, claseActividad, fecha, fechaHora, hoyIso, pagoDe, pastillaPago, pesos, textoPago, vigente, type Asistencia, type Pago, type Socio, type TipoMembresia } from "../api";
 import DesktopSidebar from "../components/DesktopSidebar";
 import SeguimientoSocio from "../components/SeguimientoSocio";
 
@@ -16,6 +16,9 @@ export default function FichaDelSocio() {
   const [error, setError] = useState("");
   const [editando, setEditando] = useState(false);
   const [avisoAsistencia, setAvisoAsistencia] = useState("");
+  const [avisoEdicion, setAvisoEdicion] = useState("");
+  const [avisoPago, setAvisoPago] = useState("");
+  const [todas, setTodas] = useState(false);
   const [marcaScore, setMarcaScore] = useState(0);
 
   async function cargar() {
@@ -112,11 +115,13 @@ export default function FichaDelSocio() {
                 <EditarSocio
                   socio={socio}
                   onGuardar={async (datos) => {
+                    setAvisoEdicion("");
                     await api(`/socios/${socio.id}`, { method: "PATCH", body: JSON.stringify(datos) });
                     setEditando(false);
+                    setMarcaScore((valor) => valor + 1);
                     await cargar();
                   }}
-                  onError={setError}
+                  onError={setAvisoEdicion}
                 />
               ) : (
                 <button
@@ -127,6 +132,7 @@ export default function FichaDelSocio() {
                   Modificar datos
                 </button>
               )}
+              {avisoEdicion ? <span className="font-['Outfit'] text-[14px] text-[#b91c1c]">{avisoEdicion}</span> : null}
             </Tarjeta>
 
             <Tarjeta titulo="Pagos">
@@ -134,11 +140,14 @@ export default function FichaDelSocio() {
                 tipos={tipos}
                 planId={socio.tipo_membresia_id}
                 onCrear={async (datos) => {
+                  setAvisoPago("");
                   await api(`/socios/${socio.id}/pagos`, { method: "POST", body: JSON.stringify(datos) });
+                  setMarcaScore((valor) => valor + 1);
                   await cargar();
                 }}
-                onError={setError}
+                onError={setAvisoPago}
               />
+              {avisoPago ? <span className="font-['Outfit'] text-[14px] text-[#b91c1c]">{avisoPago}</span> : null}
               {pagos.length === 0 ? (
                 <span className="font-['Outfit'] text-[14px] text-[#64748b]">Todavía no hay pagos.</span>
               ) : (
@@ -202,12 +211,21 @@ export default function FichaDelSocio() {
                 {asistencias.length === 0 ? (
                   <span className="font-['Outfit'] text-[14px] text-[#64748b]">Todavía no hay ingresos.</span>
                 ) : (
-                  asistencias.map((ingreso) => (
+                  (todas ? asistencias : asistencias.slice(0, 10)).map((ingreso) => (
                     <span key={ingreso.id} className="font-['Outfit'] text-[14px] text-[#475569]">
                       {fecha(ingreso.fecha)} {ingreso.hora}
                     </span>
                   ))
                 )}
+                {asistencias.length > 10 ? (
+                  <button
+                    type="button"
+                    onClick={() => setTodas((valor) => !valor)}
+                    className="h-10 w-fit border border-solid border-[#0a0a0a] px-4 font-['Outfit'] text-[14px] font-[600]"
+                  >
+                    {todas ? "Ver las últimas 10" : `Ver las ${asistencias.length} asistencias`}
+                  </button>
+                ) : null}
               </Tarjeta>
             </div>
           </div>
@@ -249,7 +267,6 @@ function EditarSocio({
   const [dni, setDni] = useState(socio.dni);
   const [telefono, setTelefono] = useState(socio.telefono ?? "");
   const [email, setEmail] = useState(socio.email ?? "");
-  const [estado, setEstado] = useState(socio.estado);
 
   async function guardar(event: FormEvent) {
     event.preventDefault();
@@ -260,7 +277,6 @@ function EditarSocio({
         dni,
         telefono,
         email,
-        estado,
       });
     } catch (caught) {
       onError(caught instanceof Error ? caught.message : "No se pudo guardar");
@@ -274,11 +290,6 @@ function EditarSocio({
       <input value={dni} onChange={(event) => setDni(event.target.value)} className={campo} />
       <input value={telefono} onChange={(event) => setTelefono(event.target.value)} placeholder="Teléfono" className={campo} />
       <input value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Email" className={campo} />
-      <select value={estado} onChange={(event) => setEstado(event.target.value)} className={campo}>
-        <option value="Activo">Activo</option>
-        <option value="Vencido">Vencido</option>
-        <option value="Inactivo">Inactivo</option>
-      </select>
       <button type="submit" className="h-10 bg-[#0a0a0a] font-['Outfit'] text-[14px] font-[600] text-white">
         Guardar cambios
       </button>
@@ -306,7 +317,7 @@ function NuevoPago({
   onCrear: (datos: Record<string, string | number>) => Promise<void>;
   onError: (mensaje: string) => void;
 }) {
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyIso();
   const inicial = tipos.find((tipo) => tipo.id === planId) ?? tipos[0];
   const [tipoId, setTipoId] = useState(inicial ? String(inicial.id) : "");
   const [importe, setImporte] = useState(inicial ? String(Number(inicial.importe_mensual)) : "");

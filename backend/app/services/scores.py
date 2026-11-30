@@ -12,6 +12,8 @@ from app.models.enums import CategoriaRiesgo, EstadoSocio, TendenciaAsistencia
 
 ZONA = ZoneInfo("America/Argentina/Buenos_Aires")
 CLAVE_UMBRAL = "dias_inactividad"
+CLAVE_CAPACIDAD = "capacidad"
+CAPACIDAD_INICIAL = 50
 
 
 def ahora() -> datetime:
@@ -172,9 +174,7 @@ def _construir(
     if socio.estado == EstadoSocio.INACTIVO.value:
         valor = 10
         categoria = CategoriaRiesgo.INACTIVO.value
-    elif socio.estado == EstadoSocio.VENCIDO.value:
-        categoria = CategoriaRiesgo.ACTIVO.value
-    elif dias >= umbral or valor >= 6:
+    elif valor >= 6:
         categoria = CategoriaRiesgo.EN_RIESGO.value
     else:
         categoria = CategoriaRiesgo.ACTIVO.value
@@ -282,6 +282,41 @@ def recalcular_socio(db: Session, gimnasio_id: int, socio_id: int) -> None:
     db.flush()
     sincronizar_mensaje(db, socio, nuevo, anterior, asistencias)
     db.commit()
+
+
+def _capacidad(db: Session, gimnasio_id: int) -> int:
+    fila = db.scalar(
+        select(Configuracion).where(
+            Configuracion.gimnasio_id == gimnasio_id,
+            Configuracion.clave == CLAVE_CAPACIDAD,
+        )
+    )
+    if fila is None:
+        fila = Configuracion(gimnasio_id=gimnasio_id, clave=CLAVE_CAPACIDAD, valor=str(CAPACIDAD_INICIAL))
+        db.add(fila)
+        db.flush()
+    try:
+        return max(1, int(fila.valor))
+    except ValueError:
+        return CAPACIDAD_INICIAL
+
+
+def guardar_capacidad(db: Session, gimnasio_id: int, personas: int) -> int:
+    if personas < 1:
+        raise ValueError
+    fila = db.scalar(
+        select(Configuracion).where(
+            Configuracion.gimnasio_id == gimnasio_id,
+            Configuracion.clave == CLAVE_CAPACIDAD,
+        )
+    )
+    if fila is None:
+        fila = Configuracion(gimnasio_id=gimnasio_id, clave=CLAVE_CAPACIDAD, valor=str(personas))
+        db.add(fila)
+    else:
+        fila.valor = str(personas)
+    db.commit()
+    return personas
 
 
 def guardar_umbral(db: Session, gimnasio_id: int, dias: int) -> int:

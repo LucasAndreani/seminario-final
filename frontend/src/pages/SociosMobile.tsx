@@ -3,14 +3,14 @@ import { Link, useSearchParams } from "react-router-dom";
 import { actividadDe, api, claseActividad, clasePago, fecha, pagoDe, type Socio } from "../api";
 import MarcoMobile from "../components/MarcoMobile";
 
-const filtros = ["Todos", "Activos", "Vencidos", "Inactivos", "En riesgo"] as const;
+const filtros = ["Todos", "Al día", "Vencidos", "Inactivos", "En riesgo"] as const;
 type Filtro = (typeof filtros)[number];
 
 function filtroDe(params: URLSearchParams): Filtro {
   if (params.get("segmento") === "En riesgo") return "En riesgo";
   if (params.get("estado") === "Inactivo") return "Inactivos";
   if (params.get("estado") === "Vencido") return "Vencidos";
-  if (params.get("estado") === "Activo") return "Activos";
+  if (params.get("estado") === "Activo") return "Al día";
   return "Todos";
 }
 
@@ -31,7 +31,7 @@ export default function SociosMobile() {
   const visibles = socios.filter((socio) => {
     const texto = `${socio.nombre} ${socio.apellido} ${socio.dni}`.toLowerCase();
     if (busqueda && !texto.includes(busqueda.trim().toLowerCase())) return false;
-    if (filtro === "Activos") return socio.estado === "Activo";
+    if (filtro === "Al día") return socio.estado === "Activo";
     if (filtro === "Vencidos") return socio.estado === "Vencido";
     if (filtro === "Inactivos") return socio.estado === "Inactivo";
     if (filtro === "En riesgo") return socio.categoria_riesgo === "En riesgo";
@@ -43,7 +43,7 @@ export default function SociosMobile() {
   });
 
   function elegir(item: Filtro) {
-    if (item === "Activos") setParams({ estado: "Activo" });
+    if (item === "Al día") setParams({ estado: "Activo" });
     else if (item === "Vencidos") setParams({ estado: "Vencido" });
     else if (item === "Inactivos") setParams({ estado: "Inactivo" });
     else if (item === "En riesgo") setParams({ segmento: "En riesgo" });

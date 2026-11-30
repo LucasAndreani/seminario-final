@@ -17,6 +17,8 @@ from app.schemas.seguimiento import (
     MensajeEdit,
     MensajeOut,
     ScoreDetalleOut,
+    CapacidadIn,
+    CapacidadOut,
     UmbralIn,
     UmbralOut,
 )
@@ -24,12 +26,12 @@ from app.services.mensajes import (
     MensajeNoDisponible,
     editar_mensaje,
     listar_contactos,
+    mensaje_vigente,
     regenerar_mensaje,
     registrar_contacto,
-    ultimo_mensaje,
 )
 from app.services.panel import filas_en_riesgo
-from app.services.scores import _umbral, asegurar_scores, guardar_umbral
+from app.services.scores import _capacidad, _umbral, asegurar_scores, guardar_capacidad, guardar_umbral
 from app.services.socios import SocioNoEncontrado, obtener_socio
 
 router = APIRouter(tags=["seguimiento"])
@@ -64,6 +66,25 @@ def actualizar_umbral(
     usuario: Usuario = Depends(require_admin),
 ) -> UmbralOut:
     return UmbralOut(dias=guardar_umbral(db, usuario.gimnasio_id, datos.dias))
+
+
+@router.get("/configuracion/capacidad", response_model=CapacidadOut)
+def leer_capacidad(
+    db: Session = Depends(get_db),
+    usuario: Usuario = Depends(require_staff),
+) -> CapacidadOut:
+    personas = _capacidad(db, usuario.gimnasio_id)
+    db.commit()
+    return CapacidadOut(personas=personas)
+
+
+@router.put("/configuracion/capacidad", response_model=CapacidadOut)
+def actualizar_capacidad(
+    datos: CapacidadIn,
+    db: Session = Depends(get_db),
+    usuario: Usuario = Depends(require_admin),
+) -> CapacidadOut:
+    return CapacidadOut(personas=guardar_capacidad(db, usuario.gimnasio_id, datos.personas))
 
 
 @router.get("/socios/en-riesgo/export")
@@ -112,17 +133,17 @@ def score_socio(
     usuario: Usuario = Depends(require_staff),
 ) -> ScoreDetalleOut:
     try:
-        obtener_socio(db, usuario.gimnasio_id, socio_id)
+        socio = obtener_socio(db, usuario.gimnasio_id, socio_id)
     except SocioNoEncontrado as error:
         raise HTTPException(status_code=404, detail="El socio no existe") from error
     asegurar_scores(db, usuario.gimnasio_id)
+    mensaje = mensaje_vigente(db, socio)
     score = db.scalar(
         select(ScoreRiesgo)
         .where(ScoreRiesgo.socio_id == socio_id)
         .options(selectinload(ScoreRiesgo.factores))
         .order_by(ScoreRiesgo.fecha_calculo.desc(), ScoreRiesgo.id.desc())
     )
-    mensaje = ultimo_mensaje(db, socio_id)
     if score is None:
         return ScoreDetalleOut(valor=None, categoria=None, tendencia=None, factores=[], mensaje=None)
     return ScoreDetalleOut(

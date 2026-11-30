@@ -5,13 +5,20 @@ import MarcoMobile from "../components/MarcoMobile";
 
 function Formulario() {
   const [dias, setDias] = useState("");
+  const [personas, setPersonas] = useState("");
   const [aviso, setAviso] = useState("");
   const [error, setError] = useState("");
   const admin = leerSesion()?.rol === "administrador";
 
   useEffect(() => {
-    api<{ dias: number }>("/configuracion/umbral")
-      .then((datos) => setDias(String(datos.dias)))
+    Promise.all([
+      api<{ dias: number }>("/configuracion/umbral"),
+      api<{ personas: number }>("/configuracion/capacidad"),
+    ])
+      .then(([umbral, capacidad]) => {
+        setDias(String(umbral.dias));
+        setPersonas(String(capacidad.personas));
+      })
       .catch((caught) => setError(caught instanceof Error ? caught.message : "Error"));
   }, []);
 
@@ -20,12 +27,17 @@ function Formulario() {
     setAviso("");
     setError("");
     try {
-      const datos = await api<{ dias: number }>("/configuracion/umbral", {
+      const umbral = await api<{ dias: number }>("/configuracion/umbral", {
         method: "PUT",
         body: JSON.stringify({ dias: Number(dias) }),
       });
-      setDias(String(datos.dias));
-      setAviso("El umbral quedó guardado y los scores se recalcularon.");
+      const capacidad = await api<{ personas: number }>("/configuracion/capacidad", {
+        method: "PUT",
+        body: JSON.stringify({ personas: Number(personas) }),
+      });
+      setDias(String(umbral.dias));
+      setPersonas(String(capacidad.personas));
+      setAviso("Quedó guardado. Los días sin asistir recalcularon los scores.");
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "No se pudo guardar");
     }
@@ -36,14 +48,26 @@ function Formulario() {
       <div className="flex flex-col gap-1">
         <span className="font-['Outfit'] text-[24px] font-[700] text-[#0f172a] mobile:text-[20px]">Configuración</span>
         <span className="font-['Outfit'] text-[14px] text-[#64748b]">
-          Días sin asistir a partir de los cuales un socio pasa a En riesgo.
+          Días sin asistir para pasar a En riesgo, y cuántas personas entran a la vez.
         </span>
       </div>
       <label className="flex flex-col gap-2">
-        <span className="font-['Outfit'] text-[12px] font-[600] uppercase text-[#64748b]">Umbral de inactividad</span>
+        <span className="font-['Outfit'] text-[12px] font-[600] uppercase text-[#64748b]">Días sin asistir</span>
+        <span className="font-['Outfit'] text-[13px] text-[#64748b]">A partir de esta cantidad, un socio pasa a En riesgo.</span>
         <input
           value={dias}
           onChange={(event) => setDias(event.target.value)}
+          inputMode="numeric"
+          disabled={!admin}
+          className="h-10 w-40 border border-solid border-[#e2e8f0] px-3 font-['Outfit'] text-[14px] text-[#0f172a] outline-none disabled:bg-[#f8fafc]"
+        />
+      </label>
+      <label className="flex flex-col gap-2">
+        <span className="font-['Outfit'] text-[12px] font-[600] uppercase text-[#64748b]">Capacidad</span>
+        <span className="font-['Outfit'] text-[13px] text-[#64748b]">Personas que entran a la vez. Ese número es el 100% de la ocupación pico.</span>
+        <input
+          value={personas}
+          onChange={(event) => setPersonas(event.target.value)}
           inputMode="numeric"
           disabled={!admin}
           className="h-10 w-40 border border-solid border-[#e2e8f0] px-3 font-['Outfit'] text-[14px] text-[#0f172a] outline-none disabled:bg-[#f8fafc]"

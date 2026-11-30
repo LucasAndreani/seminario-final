@@ -104,7 +104,7 @@ def crear_socio(db: Session, gimnasio_id: int, usuario_id: int, datos: SocioCrea
         dni=datos.dni,
         telefono=datos.telefono,
         email=datos.email,
-        fecha_alta=date.today(),
+        fecha_alta=_hoy(),
         estado=EstadoSocio.ACTIVO.value if datos.periodo_hasta >= _hoy() else EstadoSocio.INACTIVO.value,
     )
     db.add(socio)

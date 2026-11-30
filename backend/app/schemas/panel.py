@@ -34,8 +34,8 @@ class ComparacionRetencionOut(BaseModel):
     referencia: str
     base: float | None
     variacion: float | None
-    socios: float | None
-    total: float | None
+    socios: int | None
+    total: int | None
 
 
 class DashboardOut(BaseModel):
@@ -49,7 +49,6 @@ class DashboardOut(BaseModel):
     activos_variacion: float | None
     en_riesgo: int
     inactivos: int
-    inactivos_variacion: float | None
     vencidos: int
     monto_vencido: Decimal
     ingresos: IngresosOut
@@ -73,8 +72,10 @@ class MetricasOut(BaseModel):
     retencion_total: int | None
     retencion_variacion: float | None
     retencion_comparaciones: list[ComparacionRetencionOut]
-    alerta_retencion: str | None
     ocupacion_pico: float | None
+    ocupacion_cantidad: int | None
+    ocupacion_capacidad: int
+    ocupacion_cuando: str | None
     ocupacion_variacion: float | None
     socios_activos: int
     socios_variacion: float | None

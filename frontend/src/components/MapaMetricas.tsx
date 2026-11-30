@@ -68,8 +68,8 @@ export default function MapaMetricas({ compact = false }: { compact?: boolean })
       <div className={`grid w-full border-y border-solid border-[#e2e8f0] py-4 ${compact ? "grid-cols-2" : "grid-cols-4 mobile:grid-cols-2"}`}>
         <Indicador etiqueta="Check-ins" valor={entero(datos.checkins)} detalle={cambio(datos.checkins_variacion, referencia)} tonoDetalle={tono(datos.checkins_variacion)} />
         <Indicador etiqueta="Retención" valor={tasa(datos.retencion)} detalle={[cuenta, detalleRetencion(comparacion)].filter(Boolean).join(" · ")} tonoDetalle={tono(comparacion?.variacion ?? null)} borde />
-        <Indicador etiqueta="Ocupación pico" valor={tasa(datos.ocupacion_pico)} detalle={cambio(datos.ocupacion_variacion, referencia)} tonoDetalle={tono(datos.ocupacion_variacion)} borde />
-        <Indicador etiqueta="Socios activos" valor={entero(datos.socios_activos)} detalle={cambio(datos.socios_variacion)} tonoDetalle={tono(datos.socios_variacion)} borde />
+        <Indicador etiqueta="Ocupación pico" valor={tasa(datos.ocupacion_pico)} detalle={detalleOcupacion(datos, referencia)} tonoDetalle={tono(datos.ocupacion_variacion)} borde />
+        <Indicador etiqueta="Socios al día" valor={entero(datos.socios_activos)} detalle={cambio(datos.socios_variacion, "fin del mes anterior")} tonoDetalle={tono(datos.socios_variacion)} borde />
       </div>
       <div className={`grid w-full items-start gap-6 ${compact ? "grid-cols-1" : "grid-cols-2 mobile:grid-cols-1"}`}>
         <div className="flex flex-col gap-5 border border-solid border-[#e2e8f0] bg-white px-6 py-6">
@@ -132,7 +132,7 @@ export default function MapaMetricas({ compact = false }: { compact?: boolean })
             <div className="flex flex-col items-start gap-1">
               <span className="font-['Outfit'] text-[16px] font-[600] text-[#0f172a]">Tasa de retención mensual</span>
               <span className="font-['Outfit'] text-[12px] text-[#64748b]">
-                El 100% de cada mes son los socios que ya estaban al empezar ese mes. El porcentaje es cuántos de esos siguen al día.
+                El 100% de cada mes son los socios que estaban al día cuando empezó ese mes. El porcentaje es cuántos de esos siguen al día.
               </span>
             </div>
           </div>
@@ -150,7 +150,7 @@ export default function MapaMetricas({ compact = false }: { compact?: boolean })
           </div>
           {conDatos ? <Grafico puntos={puntos} /> : (
             <span className="font-['Outfit'] text-[14px] text-[#64748b]">
-              La retención aparece cuando ya había socios al empezar el mes.
+              La retención aparece cuando ya había socios al día al empezar el mes.
             </span>
           )}
           {lectura ? (
@@ -162,6 +162,11 @@ export default function MapaMetricas({ compact = false }: { compact?: boolean })
       </div>
     </div>
   );
+}
+
+function detalleOcupacion(datos: Metricas, referencia: string) {
+  if (datos.ocupacion_cantidad === null || datos.ocupacion_cuando === null) return "sin check-ins en el período";
+  return `${entero(datos.ocupacion_cantidad)} de ${entero(datos.ocupacion_capacidad)} · ${datos.ocupacion_cuando} · ${cambio(datos.ocupacion_variacion, referencia)}`;
 }
 
 function Indicador({
