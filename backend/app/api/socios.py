@@ -18,6 +18,8 @@ from app.services.socios import (
     ContactoRequerido,
     DniDuplicado,
     MembresiaInvalida,
+    MembresiaSinPago,
+    PeriodoInvalido,
     SocioNoEncontrado,
     actualizar_socio,
     crear_socio,
@@ -93,13 +95,17 @@ def listado_tipos_membresia(
 
 def _error_de_socio(error: Exception) -> HTTPException:
     if isinstance(error, MembresiaInvalida):
-        return HTTPException(status_code=400, detail="El tipo de membresía no es válido")
+        return HTTPException(status_code=400, detail="El plan no es válido")
     if isinstance(error, DniDuplicado):
         return HTTPException(status_code=409, detail="El DNI ya está registrado")
     if isinstance(error, SocioNoEncontrado):
         return HTTPException(status_code=404, detail="El socio no existe")
     if isinstance(error, ContactoRequerido):
         return HTTPException(status_code=422, detail="Indicá un teléfono o un email")
+    if isinstance(error, MembresiaSinPago):
+        return HTTPException(status_code=422, detail="La membresía está activa mientras el pago la cubre")
+    if isinstance(error, PeriodoInvalido):
+        return HTTPException(status_code=422, detail="Una clase cubre un solo día")
     raise error
 
 
@@ -110,8 +116,8 @@ def alta_socio(
     usuario: Usuario = Depends(require_staff),
 ) -> SocioOut:
     try:
-        socio = crear_socio(db, usuario.gimnasio_id, body)
-    except (MembresiaInvalida, DniDuplicado) as error:
+        socio = crear_socio(db, usuario.gimnasio_id, usuario.id, body)
+    except (MembresiaInvalida, DniDuplicado, PeriodoInvalido) as error:
         raise _error_de_socio(error) from error
     return _socios_out(db, [socio])[0]
 
@@ -146,6 +152,6 @@ def modificar_socio(
 ) -> SocioOut:
     try:
         socio = actualizar_socio(db, usuario.gimnasio_id, socio_id, body)
-    except (MembresiaInvalida, DniDuplicado, SocioNoEncontrado, ContactoRequerido) as error:
+    except (MembresiaInvalida, DniDuplicado, SocioNoEncontrado, ContactoRequerido, MembresiaSinPago) as error:
         raise _error_de_socio(error) from error
     return _socios_out(db, [socio])[0]

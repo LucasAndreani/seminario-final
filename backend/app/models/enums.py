@@ -9,6 +9,7 @@ class Rol(str, enum.Enum):
 
 class EstadoSocio(str, enum.Enum):
     ACTIVO = "Activo"
+    VENCIDO = "Vencido"
     INACTIVO = "Inactivo"
 
 

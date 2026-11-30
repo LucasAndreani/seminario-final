@@ -24,6 +24,14 @@ class ContactoRequerido(Exception):
     pass
 
 
+class MembresiaSinPago(Exception):
+    pass
+
+
+class PeriodoInvalido(Exception):
+    pass
+
+
 def crear_tipo_membresia(
     db: Session, gimnasio_id: int, datos: TipoMembresiaCreate
 ) -> TipoMembresia:
@@ -31,6 +39,7 @@ def crear_tipo_membresia(
         gimnasio_id=gimnasio_id,
         nombre=datos.nombre,
         importe_mensual=datos.importe_mensual,
+        por_clase=False,
         activa=True,
     )
     db.add(tipo)
@@ -81,8 +90,10 @@ def obtener_socio(db: Session, gimnasio_id: int, socio_id: int) -> Socio:
     return socio
 
 
-def crear_socio(db: Session, gimnasio_id: int, datos: SocioCreate) -> Socio:
+def crear_socio(db: Session, gimnasio_id: int, usuario_id: int, datos: SocioCreate) -> Socio:
     tipo = _membresia_del_gimnasio(db, gimnasio_id, datos.tipo_membresia_id, solo_activa=True)
+    if tipo.por_clase and datos.periodo_hasta != datos.periodo_desde:
+        raise PeriodoInvalido
     if _dni_en_uso(db, gimnasio_id, datos.dni):
         raise DniDuplicado
     socio = Socio(
@@ -94,10 +105,26 @@ def crear_socio(db: Session, gimnasio_id: int, datos: SocioCreate) -> Socio:
         telefono=datos.telefono,
         email=datos.email,
         fecha_alta=date.today(),
-        estado=EstadoSocio.ACTIVO.value,
+        estado=EstadoSocio.ACTIVO.value if datos.periodo_hasta >= _hoy() else EstadoSocio.INACTIVO.value,
     )
     db.add(socio)
+    db.flush()
+    db.add(
+        Pago(
+            socio_id=socio.id,
+            registrado_por=usuario_id,
+            importe=datos.importe,
+            fecha_pago=datos.fecha_pago,
+            periodo_desde=datos.periodo_desde,
+            periodo_hasta=datos.periodo_hasta,
+            fecha_vencimiento=datos.periodo_hasta,
+            tipo_membresia_id=tipo.id,
+        )
+    )
     db.commit()
+    from app.services.scores import recalcular_socio
+
+    recalcular_socio(db, gimnasio_id, socio.id)
     return obtener_socio(db, gimnasio_id, socio.id)
 
 
@@ -115,6 +142,9 @@ def actualizar_socio(db: Session, gimnasio_id: int, socio_id: int, datos: SocioU
     for campo in ("nombre", "apellido", "dni", "telefono", "email", "estado"):
         if campo in cambios:
             setattr(socio, campo, cambios[campo])
+    if socio.estado == EstadoSocio.ACTIVO.value and not _vigente(db, socio.id):
+        db.rollback()
+        raise MembresiaSinPago
     if not socio.telefono and not socio.email:
         db.rollback()
         raise ContactoRequerido
@@ -123,6 +153,17 @@ def actualizar_socio(db: Session, gimnasio_id: int, socio_id: int, datos: SocioU
 
     recalcular_socio(db, gimnasio_id, socio.id)
     return obtener_socio(db, gimnasio_id, socio.id)
+
+
+def _hoy():
+    from app.services.scores import hoy
+
+    return hoy()
+
+
+def _vigente(db: Session, socio_id: int) -> bool:
+    vencimiento = db.scalar(select(func.max(Pago.fecha_vencimiento)).where(Pago.socio_id == socio_id))
+    return vencimiento is not None and vencimiento >= _hoy()
 
 
 def mapa_vencimientos(db: Session, socio_ids: list[int]) -> dict[int, date]:

@@ -22,8 +22,10 @@ async def _recalcular_periodico() -> None:
 
 @asynccontextmanager
 async def vida(_app: FastAPI):
+    from app.services.esquema import asegurar_esquema
     from app.services.scores import recalcular_gimnasios
 
+    await asyncio.to_thread(asegurar_esquema)
     await asyncio.to_thread(recalcular_gimnasios, forzar=True)
     tarea = asyncio.create_task(_recalcular_periodico())
     yield

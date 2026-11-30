@@ -28,10 +28,23 @@ class AlertaOut(BaseModel):
     score: int
 
 
+class ComparacionRetencionOut(BaseModel):
+    clave: str
+    etiqueta: str
+    referencia: str
+    base: float | None
+    variacion: float | None
+    socios: float | None
+    total: float | None
+
+
 class DashboardOut(BaseModel):
     periodo: str
     retencion: float | None
+    retencion_socios: int | None
+    retencion_total: int | None
     retencion_variacion: float | None
+    retencion_comparaciones: list[ComparacionRetencionOut]
     activos: int
     activos_variacion: float | None
     en_riesgo: int
@@ -56,7 +69,10 @@ class MetricasOut(BaseModel):
     checkins: int
     checkins_variacion: float | None
     retencion: float | None
+    retencion_socios: int | None
+    retencion_total: int | None
     retencion_variacion: float | None
+    retencion_comparaciones: list[ComparacionRetencionOut]
     alerta_retencion: str | None
     ocupacion_pico: float | None
     ocupacion_variacion: float | None

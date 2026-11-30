@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api, cambio, entero, pesos, tasa, type Dashboard } from "../api";
+import { api, cambio, deSocios, detalleRetencion, entero, pesos, tasa, type Dashboard } from "../api";
 
 function tono(valor: number | null, alzaEsMala = false) {
   if (valor === null || valor === 0) return "text-[#737373]";
@@ -19,16 +19,15 @@ export default function ResumenOperativo({
   rutaSocio = (id: number) => `/socios/${id}`,
   rutaAlta = "/socios",
   rutaListado = "/socios",
-  rutaVencimientos = "/vencimientos",
 }: {
   compact?: boolean;
   rutaSocio?: (id: number) => string;
   rutaAlta?: string;
   rutaListado?: string;
-  rutaVencimientos?: string;
 }) {
   const [datos, setDatos] = useState<Dashboard | null>(null);
   const [error, setError] = useState("");
+  const [comparar, setComparar] = useState("mes");
 
   useEffect(() => {
     api<Dashboard>("/dashboard")
@@ -43,6 +42,7 @@ export default function ResumenOperativo({
     return <span className="font-['Outfit'] text-[14px] text-[#b91c1c]">{error}</span>;
   }
 
+  const comparacion = datos.retencion_comparaciones.find((item) => item.clave === comparar) ?? datos.retencion_comparaciones[0];
   const cobraron =
     datos.ingresos.socios_cobrados === 1
       ? "1 socio pagó"
@@ -64,15 +64,31 @@ export default function ResumenOperativo({
           </span>
         </div>
         <div className={`flex items-center gap-6 ${compact ? "w-full justify-between" : ""}`}>
-          <div className="flex flex-col items-end gap-0.5">
+          <div className="flex flex-col items-end gap-1">
             <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]">Retención</span>
+            <span className="font-['Outfit'] text-[11px] font-[500] leading-[14px] text-[#94a3b8]">de los que ya estaban</span>
             <div className="flex items-baseline gap-2">
               <span className="font-['Outfit'] text-[18px] font-[700] leading-[24px] text-[#0f172a]">
                 {tasa(datos.retencion)}
               </span>
-              <span className={`font-['Outfit'] text-[12px] font-[500] leading-[16px] ${tono(datos.retencion_variacion)}`}>
-                {cambio(datos.retencion_variacion)}
+              <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#334155]">
+                {deSocios(datos.retencion_socios, datos.retencion_total)}
               </span>
+            </div>
+            <span className={`max-w-xs text-right font-['Outfit'] text-[12px] font-[500] leading-[16px] ${tono(comparacion?.variacion ?? null)}`}>
+              {detalleRetencion(comparacion)}
+            </span>
+            <div className="flex flex-wrap justify-end gap-1">
+              {datos.retencion_comparaciones.map((opcion) => (
+                <button
+                  key={opcion.clave}
+                  type="button"
+                  onClick={() => setComparar(opcion.clave)}
+                  className={`h-7 px-2 font-['Outfit'] text-[11px] font-[600] ${comparar === opcion.clave ? "bg-[#0a0a0a] text-white" : "border border-solid border-[#e2e8f0] bg-white text-[#334155]"}`}
+                >
+                  {opcion.etiqueta}
+                </button>
+              ))}
             </div>
           </div>
           <Link to={rutaAlta} className="flex items-center gap-2 bg-[#0a0a0a] px-4 py-2 hover:bg-[#262626]">
@@ -85,7 +101,7 @@ export default function ResumenOperativo({
         <Indicador to={`${rutaListado}?estado=Activo`} etiqueta="Activos" valor={entero(datos.activos)} detalle={cambio(datos.activos_variacion)} tonoDetalle={tono(datos.activos_variacion)} />
         <Indicador to={`${rutaListado}?segmento=En%20riesgo`} etiqueta="En riesgo" valor={entero(datos.en_riesgo)} detalle="Requieren seguimiento" borde />
         <Indicador to={`${rutaListado}?estado=Inactivo`} etiqueta="Inactivos" valor={entero(datos.inactivos)} detalle={cambio(datos.inactivos_variacion)} tonoDetalle={tono(datos.inactivos_variacion, true)} borde valorClase="text-[#475569]" />
-        <Indicador to={rutaVencimientos} etiqueta="Vencidos" valor={entero(datos.vencidos)} detalle={`${pesos(datos.monto_vencido)} pendientes`} tonoDetalle="text-[#dc2626]" borde valorClase="text-[#dc2626]" />
+        <Indicador to={`${rutaListado}?estado=Vencido`} etiqueta="Vencidos" valor={entero(datos.vencidos)} detalle={`${pesos(datos.monto_vencido)} pendientes`} tonoDetalle="text-[#dc2626]" borde valorClase="text-[#dc2626]" />
       </div>
 
       <div className={`flex w-full items-start gap-6 ${compact ? "flex-col" : "mobile:flex-col"}`}>
@@ -96,7 +112,7 @@ export default function ResumenOperativo({
                 Ingresos proyectados del mes
               </span>
               <span className="font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#64748b]">
-                Cuotas que vencen este mes o ya vencieron, según la renovación de los últimos 3 meses
+                Membresías que vencen este mes o ya vencieron, según la renovación de los últimos 3 meses
               </span>
             </div>
             <span className="font-['Outfit'] text-[24px] font-[700] leading-[32px] text-[#0f172a]">

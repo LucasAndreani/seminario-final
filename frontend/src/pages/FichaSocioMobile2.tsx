@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { api, fecha, pesos, textoAsistencia, type Asistencia, type Pago, type Socio } from "../api";
+import { actividadDe, api, claseActividad, clasePago, fecha, fechaHora, pagoDe, pesos, textoPago, vigente, type Asistencia, type Pago, type Socio } from "../api";
 import MarcoMobile from "../components/MarcoMobile";
 import SeguimientoSocio from "../components/SeguimientoSocio";
 
@@ -10,27 +10,25 @@ export default function FichaSocioMobile2() {
   const [pagos, setPagos] = useState<Pago[]>([]);
   const [asistencias, setAsistencias] = useState<Asistencia[]>([]);
   const [error, setError] = useState("");
-  const [desde, setDesde] = useState("");
-  const [hasta, setHasta] = useState("");
+  const [avisoAsistencia, setAvisoAsistencia] = useState("");
+  const [marcaScore, setMarcaScore] = useState(0);
+
+  function cargarFicha() {
+    return Promise.all([api<Socio>(`/socios/${id}`), api<Pago[]>(`/socios/${id}/pagos`)]).then(([ficha, historial]) => {
+      setSocio(ficha);
+      setPagos(historial);
+    });
+  }
 
   useEffect(() => {
-    Promise.all([api<Socio>(`/socios/${id}`), api<Pago[]>(`/socios/${id}/pagos`)])
-      .then(([ficha, historial]) => {
-        setSocio(ficha);
-        setPagos(historial);
-      })
-      .catch((caught) => setError(caught instanceof Error ? caught.message : "Error"));
+    cargarFicha().catch((caught) => setError(caught instanceof Error ? caught.message : "Error"));
   }, [id]);
 
   useEffect(() => {
-    const query = new URLSearchParams();
-    if (desde) query.set("desde", desde);
-    if (hasta) query.set("hasta", hasta);
-    const suffix = query.toString() ? `?${query}` : "";
-    api<Asistencia[]>(`/socios/${id}/asistencias${suffix}`)
+    api<Asistencia[]>(`/socios/${id}/asistencias`)
       .then(setAsistencias)
       .catch((caught) => setError(caught instanceof Error ? caught.message : "Error"));
-  }, [id, desde, hasta]);
+  }, [id]);
 
   return (
     <MarcoMobile active="socios">
@@ -45,14 +43,10 @@ export default function FichaSocioMobile2() {
             <span className="font-['Outfit'] text-[20px] font-[700] text-[#0f172a]">
               {socio.nombre} {socio.apellido}
             </span>
-            <span className="font-['Outfit'] text-[13px] text-[#64748b]">
-              {socio.estado} · socio desde {fecha(socio.fecha_alta)}
+            <span className={`font-['Outfit'] text-[13px] font-[600] ${clasePago(socio.estado_cuenta)}`}>
+              {pagoDe(socio.estado_cuenta)} · socio desde {fecha(socio.fecha_alta)}
             </span>
-            <span className="font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">
-              {socio.categoria_riesgo ?? "Sin score"}
-              {socio.score !== null ? ` · ${socio.score}/10` : ""}
-              {socio.tendencia ? ` · ${socio.tendencia}` : ""}
-            </span>
+            <span className="font-['Outfit'] text-[13px] text-[#64748b]">{socio.tipo_membresia_nombre}</span>
           </div>
           <Bloque titulo="Contacto">
             <Linea etiqueta="DNI" valor={socio.dni} />
@@ -60,29 +54,39 @@ export default function FichaSocioMobile2() {
             <Linea etiqueta="Email" valor={socio.email ?? "—"} />
           </Bloque>
           <Bloque titulo="Membresía">
-            <Linea etiqueta="Plan" valor={socio.tipo_membresia_nombre} />
-            <Linea etiqueta="Cuota" valor={pesos(socio.importe_mensual)} />
             <Linea etiqueta="Vencimiento" valor={fecha(socio.fecha_vencimiento)} />
-            <Linea etiqueta="Cuenta" valor={socio.estado_cuenta} />
+            <Linea
+              etiqueta="Situación"
+              valor={vigente(socio.fecha_vencimiento) ? "Vigente" : "Vencida"}
+              valorClase={vigente(socio.fecha_vencimiento) ? "text-[#15803d]" : "text-[#dc2626]"}
+            />
           </Bloque>
-          <Bloque titulo="Asistencia">
-            <Linea etiqueta="Último ingreso" valor={textoAsistencia(socio.dias_sin_asistir, socio.ultima_asistencia)} />
-            <div className="grid grid-cols-2 gap-2">
-              <label className="flex flex-col gap-1">
-                <span className="font-['Outfit'] text-[11px] uppercase text-[#94a3b8]">Desde</span>
-                <input type="date" value={desde} onChange={(event) => setDesde(event.target.value)} className="h-10 border border-solid border-[#e2e8f0] px-2 font-['Outfit'] text-[13px]" />
-              </label>
-              <label className="flex flex-col gap-1">
-                <span className="font-['Outfit'] text-[11px] uppercase text-[#94a3b8]">Hasta</span>
-                <input type="date" value={hasta} onChange={(event) => setHasta(event.target.value)} className="h-10 border border-solid border-[#e2e8f0] px-2 font-['Outfit'] text-[13px]" />
-              </label>
-            </div>
+          <Bloque titulo="Asistencias">
+            <button
+              type="button"
+              onClick={async () => {
+                if (!socio) return;
+                setAvisoAsistencia("");
+                try {
+                  await api("/asistencias", { method: "POST", body: JSON.stringify({ socio_id: socio.id }) });
+                  setAsistencias(await api<Asistencia[]>(`/socios/${socio.id}/asistencias`));
+                  setMarcaScore((valor) => valor + 1);
+                  await cargarFicha();
+                } catch (caught) {
+                  setAvisoAsistencia(caught instanceof Error ? caught.message : "No se pudo registrar la asistencia");
+                }
+              }}
+              className="h-10 w-fit bg-[#0a0a0a] px-4 font-['Outfit'] text-[14px] font-[600] text-white"
+            >
+              Registrar asistencia
+            </button>
+            {avisoAsistencia ? <span className="font-['Outfit'] text-[13px] text-[#b91c1c]">{avisoAsistencia}</span> : null}
             {asistencias.length === 0 ? (
               <span className="font-['Outfit'] text-[13px] text-[#64748b]">Todavía no hay ingresos.</span>
             ) : (
               asistencias.map((ingreso) => (
                 <span key={ingreso.id} className="font-['Outfit'] text-[13px] text-[#334155]">
-                  {fecha(ingreso.fecha)} {ingreso.hora} · {ingreso.area}
+                  {fecha(ingreso.fecha)} {ingreso.hora}
                 </span>
               ))
             )}
@@ -91,18 +95,40 @@ export default function FichaSocioMobile2() {
             {pagos.length === 0 ? (
               <span className="font-['Outfit'] text-[13px] text-[#64748b]">Todavía no hay pagos.</span>
             ) : (
-              pagos.map((pago) => (
+              pagos.slice(0, 3).map((pago) => (
                 <div key={pago.id} className="flex items-center justify-between gap-3">
-                  <span className="font-['Outfit'] text-[13px] text-[#475569]">
-                    {fecha(pago.fecha_pago)} · {fecha(pago.periodo_desde)} a {fecha(pago.periodo_hasta)}
-                  </span>
+                  <span className="font-['Outfit'] text-[13px] text-[#475569]">{textoPago(pago)}</span>
                   <span className="font-['Outfit'] text-[13px] font-[600] text-[#0f172a]">{pesos(pago.importe)}</span>
                 </div>
               ))
             )}
+            <Link
+              to={`/mobile/socios/${socio.id}/pagos`}
+              className="flex h-10 w-fit items-center border border-solid border-[#0a0a0a] px-4 font-['Outfit'] text-[13px] font-[600]"
+            >
+              Historial de pagos
+            </Link>
           </Bloque>
           <Bloque titulo="Score">
-            <SeguimientoSocio socioId={socio.id} />
+            <div className="flex items-center justify-between gap-3">
+              <Linea etiqueta="Valor" valor={socio.score === null ? "—" : `${socio.score}/10`} />
+              {actividadDe(socio.score)?.detalle ? (
+                <span className="max-w-[55%] text-right font-['Outfit'] text-[13px] text-[#475569]">
+                  {actividadDe(socio.score)?.detalle}
+                </span>
+              ) : null}
+            </div>
+            <Linea
+              etiqueta="Actividad"
+              valor={actividadDe(socio.score)?.etiqueta ?? "—"}
+              valorClase={claseActividad(actividadDe(socio.score)?.etiqueta ?? "")}
+            />
+            <Linea etiqueta="Último ingreso" valor={fechaHora(socio.ultima_asistencia)} />
+            <SeguimientoSocio
+              key={marcaScore}
+              socioId={socio.id}
+              mostrarFrecuencia={actividadDe(socio.score)?.etiqueta !== "Inactivo"}
+            />
           </Bloque>
         </>
       ) : null}
@@ -119,11 +145,11 @@ function Bloque({ titulo, children }: { titulo: string; children: ReactNode }) {
   );
 }
 
-function Linea({ etiqueta, valor }: { etiqueta: string; valor: string }) {
+function Linea({ etiqueta, valor, valorClase = "text-[#1e293b]" }: { etiqueta: string; valor: string; valorClase?: string }) {
   return (
     <div className="flex items-center justify-between gap-3">
       <span className="font-['Outfit'] text-[12px] uppercase text-[#94a3b8]">{etiqueta}</span>
-      <span className="font-['Outfit'] text-[14px] font-[600] text-[#1e293b]">{valor}</span>
+      <span className={`font-['Outfit'] text-[14px] font-[600] ${valorClase}`}>{valor}</span>
     </div>
   );
 }

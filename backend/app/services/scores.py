@@ -4,7 +4,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from zoneinfo import ZoneInfo
 
 from sqlalchemy import func, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from app.models import Asistencia, Configuracion, FactorScore, Pago, ScoreRiesgo, Socio
 from app.services.mensajes import sincronizar_mensaje
@@ -65,10 +65,12 @@ def texto_asistencia(fecha_alta: date, ultima: datetime | None, dia: date | None
     dia = dia or hoy()
     dias = dias_sin_asistir(fecha_alta, ultima, dia)
     if ultima is not None and _local(ultima).date() == dia:
-        return "Asistió hoy"
+        return "Vino hoy"
     if ultima is None:
-        return "Sin ingresos" if dias == 0 else f"Sin ingresos desde el alta, hace {dias} días"
-    return f"Sin asistir hace {dias} días"
+        return "Todavía no vino"
+    if dias == 1:
+        return "Hace 1 día que no viene"
+    return f"Hace {dias} días que no viene"
 
 
 def mapa_ultimas(db: Session, gimnasio_id: int) -> dict[int, datetime]:
@@ -105,6 +107,13 @@ def _ultimos(db: Session, gimnasio_id: int) -> dict[int, ScoreRiesgo]:
     return ultimos
 
 
+def _texto_semanal(promedio: Decimal) -> str:
+    if promedio == promedio.to_integral_value():
+        cantidad = int(promedio)
+        return f"{cantidad} vez por semana" if cantidad == 1 else f"{cantidad} veces por semana"
+    return f"{promedio:.1f}".replace(".", ",") + " veces por semana"
+
+
 def _frecuencia(asistencias: list[Asistencia], momento: datetime, dia: date) -> tuple[int, int, Decimal, str]:
     reciente_desde = momento - timedelta(days=14)
     previo_desde = momento - timedelta(days=28)
@@ -120,17 +129,17 @@ def _frecuencia(asistencias: list[Asistencia], momento: datetime, dia: date) -> 
         elif instante >= previo_desde:
             previo += 1
     if not asistencias or primera is None:
-        return reciente, previo, Decimal("0.00"), "Nunca asistió"
+        return reciente, previo, Decimal("0.00"), _texto_semanal(Decimal("0"))
     semanas = max(Decimal(1), Decimal((dia - primera.date()).days) / Decimal(7))
     promedio = (Decimal(len(asistencias)) / semanas).quantize(Decimal("0.1"))
+    detalle = _texto_semanal(promedio)
     reciente_semanal = Decimal(reciente) / Decimal(2)
     if len(asistencias) < 4 and promedio < Decimal("0.5"):
-        return reciente, previo, Decimal("0.00"), "Sin rutina previa"
+        return reciente, previo, Decimal("0.00"), detalle
     if reciente_semanal >= promedio:
-        return reciente, previo, Decimal("0.00"), "Mantiene la frecuencia habitual"
+        return reciente, previo, Decimal("0.00"), detalle
     caida = (promedio - reciente_semanal) / promedio if promedio else Decimal(0)
     aporte = (Decimal(3) * min(caida, Decimal(1))).quantize(Decimal("0.01"))
-    detalle = f"Venía {promedio} veces por semana y en las últimas dos semanas vino {reciente}"
     return reciente, previo, aporte, detalle
 
 
@@ -161,7 +170,10 @@ def _construir(
     valor = int((base + aporte_frecuencia).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
     valor = min(10, max(1, valor))
     if socio.estado == EstadoSocio.INACTIVO.value:
+        valor = 10
         categoria = CategoriaRiesgo.INACTIVO.value
+    elif socio.estado == EstadoSocio.VENCIDO.value:
+        categoria = CategoriaRiesgo.ACTIVO.value
     elif dias >= umbral or valor >= 6:
         categoria = CategoriaRiesgo.EN_RIESGO.value
     else:
@@ -186,10 +198,42 @@ def _construir(
     )
 
 
+def _aplicar_estado(
+    socio: Socio,
+    vencimiento: date | None,
+    ultima: datetime | None,
+    umbral: int,
+    dia: date,
+) -> bool:
+    cubre = vencimiento is not None and vencimiento >= dia
+    if cubre:
+        if socio.estado == EstadoSocio.VENCIDO.value:
+            socio.estado = EstadoSocio.ACTIVO.value
+            return True
+        return False
+    reciente = ultima is not None and dias_sin_asistir(socio.fecha_alta, ultima, dia) < umbral
+    vino_sin_cobertura = ultima is not None and (vencimiento is None or _local(ultima).date() > vencimiento)
+    por_clase = bool(socio.tipo_membresia.por_clase)
+    sigue = reciente and vino_sin_cobertura if por_clase else reciente
+    nuevo = EstadoSocio.VENCIDO.value if sigue else EstadoSocio.INACTIVO.value
+    if socio.estado == nuevo:
+        return False
+    socio.estado = nuevo
+    return True
+
+
 def asegurar_scores(db: Session, gimnasio_id: int, *, forzar: bool = False) -> dict[int, ScoreRiesgo]:
     momento = ahora()
     umbral = _umbral(db, gimnasio_id)
-    socios = list(db.scalars(select(Socio).where(Socio.gimnasio_id == gimnasio_id)).all())
+    socios = list(
+        db.scalars(
+            select(Socio)
+            .options(joinedload(Socio.tipo_membresia))
+            .where(Socio.gimnasio_id == gimnasio_id)
+        )
+        .unique()
+        .all()
+    )
     if not socios:
         db.commit()
         return {}
@@ -198,11 +242,17 @@ def asegurar_scores(db: Session, gimnasio_id: int, *, forzar: bool = False) -> d
     for asistencia in db.scalars(select(Asistencia).where(Asistencia.socio_id.in_(ids))).all():
         por_socio[asistencia.socio_id].append(asistencia)
     vencimientos = _vencimientos(db, ids)
+    ultimas = mapa_ultimas(db, gimnasio_id)
+    dia = momento.date()
+    cambiados: set[int] = set()
+    for socio in socios:
+        if _aplicar_estado(socio, vencimientos.get(socio.id), ultimas.get(socio.id), umbral, dia):
+            cambiados.add(socio.id)
     guardados = _ultimos(db, gimnasio_id)
     limite = momento - timedelta(hours=24)
     for socio in socios:
         anterior = guardados.get(socio.id)
-        if not forzar and anterior is not None and _local(anterior.fecha_calculo) >= limite:
+        if socio.id not in cambiados and not forzar and anterior is not None and _local(anterior.fecha_calculo) >= limite:
             continue
         nuevo = _construir(socio, por_socio[socio.id], vencimientos.get(socio.id), umbral, momento)
         db.add(nuevo)
@@ -215,12 +265,18 @@ def asegurar_scores(db: Session, gimnasio_id: int, *, forzar: bool = False) -> d
 def recalcular_socio(db: Session, gimnasio_id: int, socio_id: int) -> None:
     momento = ahora()
     umbral = _umbral(db, gimnasio_id)
-    socio = db.scalar(select(Socio).where(Socio.id == socio_id, Socio.gimnasio_id == gimnasio_id))
+    socio = db.scalar(
+        select(Socio)
+        .options(joinedload(Socio.tipo_membresia))
+        .where(Socio.id == socio_id, Socio.gimnasio_id == gimnasio_id)
+    )
     if socio is None:
         return
     anterior = _ultimos(db, gimnasio_id).get(socio_id)
     asistencias = list(db.scalars(select(Asistencia).where(Asistencia.socio_id == socio_id)).all())
     vencimiento = db.scalar(select(func.max(Pago.fecha_vencimiento)).where(Pago.socio_id == socio_id))
+    ultima = max((item.fecha_hora for item in asistencias), default=None)
+    _aplicar_estado(socio, vencimiento, ultima, umbral, momento.date())
     nuevo = _construir(socio, asistencias, vencimiento, umbral, momento)
     db.add(nuevo)
     db.flush()

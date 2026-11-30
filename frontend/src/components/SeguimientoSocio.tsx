@@ -1,38 +1,22 @@
 import { useEffect, useState, type FormEvent } from "react";
-import {
-  api,
-  fechaHora,
-  type Contacto,
-  type ScoreDetalle,
-} from "../api";
+import { api, type ScoreDetalle } from "../api";
 
-const campo =
-  "h-10 w-full border border-solid border-[#e2e8f0] bg-white px-3 font-['Outfit'] text-[14px] text-[#0f172a] outline-none";
-
-const nombres: Record<string, string> = {
-  inasistencia: "Inasistencia",
-  pago: "Pago",
-  frecuencia: "Frecuencia",
-};
-
-export default function SeguimientoSocio({ socioId }: { socioId: number }) {
+export default function SeguimientoSocio({
+  socioId,
+  mostrarFrecuencia,
+}: {
+  socioId: number;
+  mostrarFrecuencia: boolean;
+}) {
   const [score, setScore] = useState<ScoreDetalle | null>(null);
-  const [contactos, setContactos] = useState<Contacto[]>([]);
   const [texto, setTexto] = useState("");
-  const [canal, setCanal] = useState("whatsapp");
-  const [respondio, setRespondio] = useState(false);
-  const [observacion, setObservacion] = useState("");
   const [aviso, setAviso] = useState("");
   const [error, setError] = useState("");
 
   async function cargar() {
-    const [detalle, historial] = await Promise.all([
-      api<ScoreDetalle>(`/socios/${socioId}/score`),
-      api<Contacto[]>(`/socios/${socioId}/contactos`),
-    ]);
+    const detalle = await api<ScoreDetalle>(`/socios/${socioId}/score`);
     setScore(detalle);
     setTexto(detalle.mensaje?.texto ?? "");
-    setContactos(historial);
   }
 
   useEffect(() => {
@@ -70,42 +54,27 @@ export default function SeguimientoSocio({ socioId }: { socioId: number }) {
     setAviso("Mensaje copiado.");
   }
 
-  async function registrar(event: FormEvent) {
-    event.preventDefault();
-    setAviso("");
-    try {
-      await api(`/socios/${socioId}/contactos`, {
-        method: "POST",
-        body: JSON.stringify({ canal, respondio, observacion }),
-      });
-      setObservacion("");
-      setRespondio(false);
-      setAviso("Contacto registrado.");
-      await cargar();
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "No se pudo registrar");
-    }
-  }
-
   if (!score && !error) return <span className="font-['Outfit'] text-[14px] text-[#64748b]">Cargando score...</span>;
   if (!score) return <span className="font-['Outfit'] text-[14px] text-[#b91c1c]">{error}</span>;
 
+  const inasistencia = score.factores.find((factor) => factor.factor === "inasistencia");
+  const frecuencia = score.factores.find((factor) => factor.factor === "frecuencia");
+
   return (
     <div className="flex flex-col gap-4">
-      {score.factores.map((factor) => (
-        <div key={factor.factor} className="flex items-start justify-between gap-4">
-          <div className="flex min-w-0 flex-col">
-            <span className="font-['Outfit'] text-[12px] font-[600] uppercase text-[#94a3b8]">
-              {nombres[factor.factor] ?? factor.factor}
-            </span>
-            <span className="font-['Outfit'] text-[14px] text-[#334155]">{factor.detalle || "—"}</span>
-          </div>
-          <span className="font-['Outfit'] text-[14px] font-[700] text-[#0f172a]">{factor.aporte}</span>
+      <div className="flex flex-col gap-1">
+        <span className="font-['Outfit'] text-[12px] font-[500] uppercase text-[#94a3b8]">Inasistencia</span>
+        <span className="font-['Outfit'] text-[14px] font-[600] text-[#1e293b]">{inasistencia?.detalle || "—"}</span>
+      </div>
+      {mostrarFrecuencia ? (
+        <div className="flex flex-col gap-1">
+          <span className="font-['Outfit'] text-[12px] font-[500] uppercase text-[#94a3b8]">Frecuencia</span>
+          <span className="font-['Outfit'] text-[14px] font-[600] text-[#1e293b]">{frecuencia?.detalle || "—"}</span>
         </div>
-      ))}
+      ) : null}
       {score.categoria === "En riesgo" ? (
         <form onSubmit={guardarMensaje} className="flex flex-col gap-3 border-t border-solid border-[#e2e8f0] pt-4">
-          <span className="font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">Mensaje de reactivación</span>
+          <span className="font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">Mensaje</span>
           <textarea
             value={texto}
             onChange={(event) => setTexto(event.target.value)}
@@ -125,35 +94,6 @@ export default function SeguimientoSocio({ socioId }: { socioId: number }) {
           </div>
         </form>
       ) : null}
-      <form onSubmit={registrar} className="flex flex-col gap-3 border-t border-solid border-[#e2e8f0] pt-4">
-        <span className="font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">Registrar contacto</span>
-        <div className="grid grid-cols-2 gap-3 mobile:grid-cols-1">
-          <select value={canal} onChange={(event) => setCanal(event.target.value)} className={campo}>
-            <option value="whatsapp">WhatsApp</option>
-            <option value="telefono">Teléfono</option>
-            <option value="email">Email</option>
-            <option value="otro">Otro</option>
-          </select>
-          <label className="flex h-10 items-center gap-2 font-['Outfit'] text-[14px] text-[#334155]">
-            <input type="checkbox" checked={respondio} onChange={(event) => setRespondio(event.target.checked)} />
-            Respondió
-          </label>
-        </div>
-        <input value={observacion} onChange={(event) => setObservacion(event.target.value)} placeholder="Observación" className={campo} />
-        <button type="submit" className="h-9 w-fit bg-[#0a0a0a] px-3 font-['Outfit'] text-[13px] font-[600] text-white">
-          Registrar
-        </button>
-      </form>
-      {contactos.map((contacto) => (
-        <div key={contacto.id} className="flex flex-col border-t border-solid border-[#f1f5f9] pt-3">
-          <span className="font-['Outfit'] text-[13px] font-[600] text-[#0f172a]">
-            {fechaHora(contacto.fecha)} · {contacto.canal} · {contacto.respondio ? "respondió" : "sin respuesta"}
-          </span>
-          <span className="font-['Outfit'] text-[13px] text-[#64748b]">
-            {contacto.usuario}{contacto.observacion ? ` · ${contacto.observacion}` : ""}
-          </span>
-        </div>
-      ))}
       {aviso ? <span className="font-['Outfit'] text-[13px] text-[#15803d]">{aviso}</span> : null}
       {error ? <span className="font-['Outfit'] text-[13px] text-[#b91c1c]">{error}</span> : null}
     </div>

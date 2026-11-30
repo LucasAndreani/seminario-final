@@ -49,10 +49,23 @@ export type PlanIngreso = {
   importe: string;
 };
 
+export type ComparacionRetencion = {
+  clave: string;
+  etiqueta: string;
+  referencia: string;
+  base: number | null;
+  variacion: number | null;
+  socios: number | null;
+  total: number | null;
+};
+
 export type Dashboard = {
   periodo: string;
   retencion: number | null;
+  retencion_socios: number | null;
+  retencion_total: number | null;
   retencion_variacion: number | null;
+  retencion_comparaciones: ComparacionRetencion[];
   activos: number;
   activos_variacion: number | null;
   en_riesgo: number;
@@ -87,7 +100,10 @@ export type Metricas = {
   checkins: number;
   checkins_variacion: number | null;
   retencion: number | null;
+  retencion_socios: number | null;
+  retencion_total: number | null;
   retencion_variacion: number | null;
+  retencion_comparaciones: ComparacionRetencion[];
   alerta_retencion: string | null;
   ocupacion_pico: number | null;
   ocupacion_variacion: number | null;
@@ -142,6 +158,7 @@ export type TipoMembresia = {
   id: number;
   nombre: string;
   importe_mensual: string;
+  por_clase: boolean;
   activa: boolean;
 };
 
@@ -154,6 +171,7 @@ export type Pago = {
   periodo_hasta: string;
   fecha_vencimiento: string;
   estado_cuenta: string;
+  plan: string | null;
 };
 
 const CLAVE = "gymmaximum-sesion";
@@ -264,6 +282,55 @@ export function fecha(valor: string | null) {
   return `${dia}/${mes}/${anio}`;
 }
 
+export function textoPago(pago: {
+  fecha_pago: string;
+  periodo_desde: string;
+  periodo_hasta: string;
+  plan?: string | null;
+}) {
+  const plan = pago.plan ? `, plan ${pago.plan}` : "";
+  if (pago.periodo_desde === pago.periodo_hasta) {
+    return `Pagado el ${fecha(pago.fecha_pago)}${plan}, cubre ese día`;
+  }
+  if (pago.fecha_pago === pago.periodo_desde) {
+    return `Pagado el ${fecha(pago.fecha_pago)}${plan}, cubre hasta el ${fecha(pago.periodo_hasta)}`;
+  }
+  return `Pagado el ${fecha(pago.fecha_pago)}${plan}, cubre del ${fecha(pago.periodo_desde)} al ${fecha(pago.periodo_hasta)}`;
+}
+
+export function vigente(valor: string | null) {
+  if (!valor) return false;
+  const hoy = new Date();
+  const iso = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+  return valor >= iso;
+}
+
+export function pagoDe(estadoCuenta: string) {
+  return estadoCuenta === "Al día" ? "Al día" : "Vencido";
+}
+
+export function actividadDe(score: number | null) {
+  if (score === null) return null;
+  if (score >= 10) return { etiqueta: "Inactivo", detalle: "" };
+  if (score >= 6) return { etiqueta: "En riesgo", detalle: "Hace días que no viene. Conviene contactarlo." };
+  if (score >= 4) return { etiqueta: "Activo", detalle: "La asistencia aflojó, pero sigue viniendo." };
+  return { etiqueta: "Activo", detalle: "Viene seguido y mantiene la rutina." };
+}
+
+export function clasePago(estadoCuenta: string) {
+  return estadoCuenta === "Al día" ? "text-[#15803d]" : "text-[#dc2626]";
+}
+
+export function pastillaPago(estadoCuenta: string) {
+  return estadoCuenta === "Al día" ? "bg-[#dcfce7] text-[#15803d]" : "bg-[#fee2e2] text-[#b91c1c]";
+}
+
+export function claseActividad(etiqueta: string) {
+  if (etiqueta === "Activo") return "text-[#15803d]";
+  if (etiqueta === "En riesgo") return "text-[#dc2626]";
+  return "text-[#64748b]";
+}
+
 export function pesos(valor: string | number) {
   return Number(valor).toLocaleString("es-AR", {
     style: "currency",
@@ -286,6 +353,46 @@ export function cambio(valor: number | null, referencia = "mes anterior") {
   if (valor === null) return `sin ${referencia}`;
   const signo = valor > 0 ? "+" : "";
   return `${signo}${valor.toLocaleString("es-AR", { maximumFractionDigits: 1 })}% vs ${referencia}`;
+}
+
+function cifra(valor: number) {
+  return valor.toLocaleString("es-AR", { maximumFractionDigits: 1 });
+}
+
+export function deSocios(retenidos: number | null, total: number | null) {
+  if (retenidos === null || total === null) return "";
+  const etiqueta = total === 1 ? "socio" : "socios";
+  return `${cifra(retenidos)} de ${cifra(total)} ${etiqueta}`;
+}
+
+export function detalleRetencion(item: ComparacionRetencion | undefined) {
+  if (!item || item.variacion === null) return "sin datos de ese período";
+  const cuenta = deSocios(item.socios, item.total);
+  const cambioTexto = cambio(item.variacion, item.referencia);
+  return cuenta ? `${cambioTexto} (${cuenta})` : cambioTexto;
+}
+
+export function textoRetencion(
+  actual: number | null,
+  socios: number | null,
+  total: number | null,
+  item: ComparacionRetencion | undefined,
+) {
+  if (actual === null || socios === null || total === null) return "";
+  const ahora = `Siguen al día ${deSocios(socios, total)} (${tasa(actual)}).`;
+  if (!item || item.base === null || item.socios === null || item.total === null) {
+    return `${ahora} Todavía no hay socios en ese período para comparar.`;
+  }
+  const frase = item.referencia.charAt(0).toUpperCase() + item.referencia.slice(1);
+  return `${ahora} ${frase}: ${deSocios(item.socios, item.total)} (${tasa(item.base)}).`;
+}
+
+export function avisoRetencion(
+  actual: number | null,
+  item: ComparacionRetencion | undefined,
+) {
+  if (!item || actual === null || item.base === null || item.base - actual <= 5) return false;
+  return true;
 }
 
 export function fechaHora(valor: string | null) {

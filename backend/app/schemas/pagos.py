@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field, model_validator
 
 
 class PagoCreate(BaseModel):
+    tipo_membresia_id: int
     importe: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
     fecha_pago: date
     periodo_desde: date
@@ -26,3 +27,4 @@ class PagoOut(BaseModel):
     periodo_hasta: date
     fecha_vencimiento: date
     estado_cuenta: str
+    plan: str | None

@@ -39,7 +39,7 @@ def _armar(db: Session, gimnasio_id: int, ingresos: list[Asistencia]) -> list[As
             _salida(
                 ingreso,
                 score.valor if score else 1,
-                score.categoria if score else ingreso.socio.estado,
+                ingreso.socio.estado,
             )
         )
     return salida

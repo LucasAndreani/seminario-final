@@ -21,13 +21,13 @@ function Lista({ ruta = (id: number) => `/socios/${id}` }: { ruta?: (id: number)
           Vencimientos
         </span>
         <span className="font-['Outfit'] text-[14px] font-[500] text-[#64748b]">
-          Cuotas vencidas o que vencen en los próximos 7 días
+          Siguen viniendo con la membresía vencida, o les vence en los próximos 7 días
         </span>
       </div>
       {error ? <span className="font-['Outfit'] text-[14px] text-[#b91c1c]">{error}</span> : null}
       {filas === null && !error ? <span className="font-['Outfit'] text-[14px] text-[#64748b]">Cargando vencimientos...</span> : null}
       {filas && filas.length === 0 ? (
-        <span className="font-['Outfit'] text-[14px] text-[#64748b]">No hay cuotas por vencer en los próximos 7 días.</span>
+        <span className="font-['Outfit'] text-[14px] text-[#64748b]">No hay membresías por vencer en los próximos 7 días.</span>
       ) : null}
       {filas && filas.length > 0 ? (
         <div className="flex flex-col bg-white">
@@ -41,8 +41,8 @@ function Lista({ ruta = (id: number) => `/socios/${id}` }: { ruta?: (id: number)
                 <span className="font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">
                   {fila.apellido}, {fila.nombre}
                 </span>
-                <span className="font-['Outfit'] text-[12px] text-[#64748b]">
-                  {fila.dni} · {fila.estado_cuenta} · {fecha(fila.fecha_vencimiento)}
+                <span className={`font-['Outfit'] text-[12px] ${fila.estado_cuenta === "Vencido" ? "text-[#dc2626]" : "text-[#64748b]"}`}>
+                  {fila.dni} · {fila.estado_cuenta === "Vencido" ? "Vencida" : "Vigente"} · {fecha(fila.fecha_vencimiento)}
                 </span>
               </div>
               <span className="font-['Outfit'] text-[14px] font-[700] text-[#0f172a]">{pesos(fila.monto)}</span>

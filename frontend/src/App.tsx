@@ -12,6 +12,7 @@ import SociosMobile from "./pages/SociosMobile";
 import DashboardMobile2 from "./pages/DashboardMobile2";
 import Asistencia from "./pages/Asistencia";
 import AsistenciaMobile from "./pages/AsistenciaMobile";
+import HistorialDePagos, { HistorialDePagosMobile } from "./pages/HistorialDePagos";
 import Vencimientos, { VencimientosMobile } from "./pages/Vencimientos";
 import Configuracion, { ConfiguracionMobile } from "./pages/Configuracion";
 
@@ -46,6 +47,7 @@ function App() {
             <Route path="/dashboard" element={<DashboardOperativo />} />
             <Route path="/socios" element={<ListadoDeSocios />} />
             <Route path="/socios/:id" element={<FichaDelSocio />} />
+            <Route path="/socios/:id/pagos" element={<HistorialDePagos />} />
             <Route path="/vencimientos" element={<Vencimientos />} />
             <Route path="/configuracion" element={<Configuracion />} />
             <Route path="/metricas" element={<M_TricasAvanzadas />} />
@@ -53,6 +55,7 @@ function App() {
             <Route path="/mobile/dashboard" element={<DashboardMobile2 />} />
             <Route path="/mobile/socios" element={<SociosMobile />} />
             <Route path="/mobile/socios/:id" element={<FichaSocioMobile2 />} />
+            <Route path="/mobile/socios/:id/pagos" element={<HistorialDePagosMobile />} />
             <Route path="/mobile/vencimientos" element={<VencimientosMobile />} />
             <Route path="/mobile/configuracion" element={<ConfiguracionMobile />} />
             <Route path="/mobile/metricas" element={<M_TricasMobile />} />

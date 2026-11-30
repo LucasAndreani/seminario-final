@@ -15,15 +15,12 @@ class MensajeNoDisponible(Exception):
     pass
 
 
-def texto_sugerido(nombre: str, dias: int, detalle_frecuencia: str) -> str:
+def texto_sugerido(nombre: str, dias: int) -> str:
     if dias == 0:
         situacion = "hoy todavía no registramos tu ingreso"
     else:
         situacion = f"hace {dias} días que no venís"
-    return (
-        f"Hola {nombre}, en Gym Maximum {situacion}. {detalle_frecuencia}. "
-        "Te esperamos para retomar tu rutina."
-    )
+    return f"Hola {nombre}, en Gym Maximum {situacion}. Te esperamos para retomar tu rutina."
 
 
 def sincronizar_mensaje(
@@ -40,7 +37,6 @@ def sincronizar_mensaje(
     dia = hoy()
     ultima = max((item.fecha_hora for item in asistencias), default=None)
     dias = dias_sin_asistir(socio.fecha_alta, ultima, dia)
-    detalle = next((factor.detalle or "" for factor in score.factores if factor.factor == "frecuencia"), "")
     ya_hay = db.scalar(
         select(func.count()).select_from(MensajeReactivacion).where(MensajeReactivacion.socio_id == socio.id)
     )
@@ -51,7 +47,7 @@ def sincronizar_mensaje(
         MensajeReactivacion(
             socio_id=socio.id,
             score_id=score.id,
-            texto=texto_sugerido(socio.nombre, dias, detalle),
+            texto=texto_sugerido(socio.nombre, dias),
             fecha_generacion=datetime.now(ZONA),
         )
     )
@@ -81,11 +77,10 @@ def regenerar_mensaje(db: Session, gimnasio_id: int, socio_id: int) -> MensajeRe
     asistencias = list(db.scalars(select(Asistencia).where(Asistencia.socio_id == socio.id)).all())
     ultima = max((item.fecha_hora for item in asistencias), default=None)
     dias = dias_sin_asistir(socio.fecha_alta, ultima, hoy())
-    detalle = next((factor.detalle or "" for factor in score.factores if factor.factor == "frecuencia"), "")
     mensaje = MensajeReactivacion(
         socio_id=socio.id,
         score_id=score.id,
-        texto=texto_sugerido(socio.nombre, dias, detalle),
+        texto=texto_sugerido(socio.nombre, dias),
         fecha_generacion=datetime.now(ZONA),
     )
     db.add(mensaje)

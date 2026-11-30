@@ -25,6 +25,7 @@ class TipoMembresiaOut(BaseModel):
     id: int
     nombre: str
     importe_mensual: Decimal
+    por_clase: bool
     activa: bool
 
 
@@ -35,6 +36,10 @@ class SocioCreate(BaseModel):
     telefono: str | None = Field(default=None, max_length=30)
     email: str | None = Field(default=None, max_length=120)
     tipo_membresia_id: int
+    importe: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
+    fecha_pago: date
+    periodo_desde: date
+    periodo_hasta: date
 
     @field_validator("nombre", "apellido", "dni")
     @classmethod
@@ -62,9 +67,11 @@ class SocioCreate(BaseModel):
         return value
 
     @model_validator(mode="after")
-    def requiere_contacto(self) -> "SocioCreate":
+    def requiere_contacto_y_periodo(self) -> "SocioCreate":
         if not self.telefono and not self.email:
             raise ValueError("Indicá un teléfono o un email")
+        if self.periodo_hasta < self.periodo_desde:
+            raise ValueError("El período no es válido")
         return self
 
 
@@ -111,7 +118,7 @@ class SocioUpdate(BaseModel):
             return None
         permitidos = {estado.value for estado in EstadoSocio}
         if value not in permitidos:
-            raise ValueError("El estado debe ser Activo o Inactivo")
+            raise ValueError("El estado debe ser Activo, Vencido o Inactivo")
         return value
 
     @model_validator(mode="after")

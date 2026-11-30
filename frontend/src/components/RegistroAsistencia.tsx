@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api, fecha, type Diario, type Socio, textoAsistencia } from "../api";
+import { actividadDe, api, claseActividad, clasePago, fecha, pagoDe, type Diario, type Socio, textoAsistencia } from "../api";
 
-function colorEstado(estado: string) {
-  if (estado === "Activo") return "text-[#15803d]";
-  if (estado === "En riesgo") return "text-[#b45309]";
-  return "text-[#475569]";
+function pagoDelIngreso(estado: string) {
+  return estado === "Activo" ? "Al día" : "Vencido";
 }
 
 export default function RegistroAsistencia({
@@ -102,9 +100,12 @@ export default function RegistroAsistencia({
                 <span className="font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">
                   {socio.nombre} {socio.apellido}
                 </span>
-                <span className="font-['Outfit'] text-[13px] text-[#64748b]">
-                  {socio.dni} · {socio.categoria_riesgo ?? socio.estado}
-                  {socio.score !== null ? ` · ${socio.score}/10` : ""}
+                <span className="font-['Outfit'] text-[13px] font-[600]">
+                  <span className={clasePago(socio.estado_cuenta)}>{pagoDe(socio.estado_cuenta)}</span>
+                  <span className="text-[#94a3b8]"> · </span>
+                  <span className={claseActividad(actividadDe(socio.score)?.etiqueta ?? "")}>
+                    {actividadDe(socio.score)?.etiqueta ?? "—"}
+                  </span>
                 </span>
               </button>
             ))}
@@ -116,10 +117,13 @@ export default function RegistroAsistencia({
               <span className="font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">
                 {seleccionado.nombre} {seleccionado.apellido}
               </span>
-              <span className="font-['Outfit'] text-[12px] text-[#64748b]">
-                DNI {seleccionado.dni} · {seleccionado.categoria_riesgo ?? seleccionado.estado}
-                {seleccionado.score !== null ? ` · Score ${seleccionado.score}/10` : ""} ·{" "}
-                {textoAsistencia(seleccionado.dias_sin_asistir, seleccionado.ultima_asistencia)}
+              <span className="font-['Outfit'] text-[12px]">
+                <span className={clasePago(seleccionado.estado_cuenta)}>{pagoDe(seleccionado.estado_cuenta)}</span>
+                <span className="text-[#64748b]">
+                  {" "}
+                  · {actividadDe(seleccionado.score)?.etiqueta ?? "—"} ·{" "}
+                  {textoAsistencia(seleccionado.dias_sin_asistir, seleccionado.ultima_asistencia)}
+                </span>
               </span>
             </div>
             <Link to={rutaSocio(seleccionado.id)} className="font-['Outfit'] text-[13px] font-[600] text-[#0a0a0a]">
@@ -142,7 +146,7 @@ export default function RegistroAsistencia({
           <span className="flex-1 font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">Socio</span>
           <span className="w-28 flex-none font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">DNI</span>
           <span className="w-36 flex-none font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">Área</span>
-          <span className="w-28 flex-none font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">Estado</span>
+          <span className="w-40 flex-none font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">Pago</span>
         </div>
         {diario && diario.ingresos.length === 0 ? (
           <span className="py-4 font-['Outfit'] text-[14px] text-[#64748b]">Todavía no hay ingresos hoy.</span>
@@ -161,9 +165,11 @@ export default function RegistroAsistencia({
               {ingreso.dni}
             </span>
             <span className="w-36 flex-none font-['Outfit'] text-[14px] text-[#475569]">{ingreso.area}</span>
-            <span className={`w-28 flex-none font-['Outfit'] text-[14px] font-[500] ${colorEstado(ingreso.estado)}`}>
-              {ingreso.estado}
-              {` · ${ingreso.score}/10`}
+            <span className="w-40 flex-none font-['Outfit'] text-[14px] font-[500]">
+              <span className={ingreso.estado === "Activo" ? "text-[#15803d]" : "text-[#dc2626]"}>{pagoDelIngreso(ingreso.estado)}</span>
+              <span className={claseActividad(actividadDe(ingreso.score)?.etiqueta ?? "")}>
+                {` · ${actividadDe(ingreso.score)?.etiqueta ?? "—"}`}
+              </span>
             </span>
           </Link>
         ))}

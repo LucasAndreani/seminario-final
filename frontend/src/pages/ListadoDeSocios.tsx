@@ -1,14 +1,15 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { api, descargar, fecha, leerSesion, type Socio, type TipoMembresia } from "../api";
+import { actividadDe, api, claseActividad, clasePago, descargar, fecha, leerSesion, pagoDe, pesos, type Socio, type TipoMembresia } from "../api";
 import DesktopSidebar from "../components/DesktopSidebar";
 
-const filtros = ["Todos", "Activos", "Inactivos", "En riesgo"] as const;
+const filtros = ["Todos", "Activos", "Vencidos", "Inactivos", "En riesgo"] as const;
 type Filtro = (typeof filtros)[number];
 
 function filtroDe(params: URLSearchParams): Filtro {
   if (params.get("segmento") === "En riesgo") return "En riesgo";
   if (params.get("estado") === "Inactivo") return "Inactivos";
+  if (params.get("estado") === "Vencido") return "Vencidos";
   if (params.get("estado") === "Activo") return "Activos";
   return "Todos";
 }
@@ -47,6 +48,7 @@ export default function ListadoDeSocios() {
 
   function elegir(item: Filtro) {
     if (item === "Activos") setParams({ estado: "Activo" });
+    else if (item === "Vencidos") setParams({ estado: "Vencido" });
     else if (item === "Inactivos") setParams({ estado: "Inactivo" });
     else if (item === "En riesgo") setParams({ segmento: "En riesgo" });
     else setParams({});
@@ -67,6 +69,7 @@ export default function ListadoDeSocios() {
     const texto = `${socio.nombre} ${socio.apellido} ${socio.dni}`.toLowerCase();
     if (busqueda && !texto.includes(busqueda.trim().toLowerCase())) return false;
     if (filtro === "Activos") return socio.estado === "Activo";
+    if (filtro === "Vencidos") return socio.estado === "Vencido";
     if (filtro === "Inactivos") return socio.estado === "Inactivo";
     if (filtro === "En riesgo") return socio.categoria_riesgo === "En riesgo";
     return true;
@@ -86,7 +89,7 @@ export default function ListadoDeSocios() {
               Listado de Socios
             </span>
             <span className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#64748b]">
-              {socios.length === 1 ? "1 socio registrado" : `${socios.length} socios registrados`} · {activos} activos
+              {socios.length === 1 ? "1 socio registrado" : `${socios.length} socios registrados`} · {activos} al día
             </span>
           </div>
           <button
@@ -163,14 +166,12 @@ export default function ListadoDeSocios() {
           <div className="flex items-center gap-4 border-b border-solid border-[#e2e8f0] px-5 py-3">
             <Cabecera className="flex-1">Nombre</Cabecera>
             <Cabecera className="w-28 mobile:hidden">DNI</Cabecera>
-            <Cabecera className="w-28">Estado</Cabecera>
-            <button type="button" onClick={() => setPorScore((valor) => !valor)} className="w-24 text-right">
-              <Cabecera className="w-24 text-right">Score</Cabecera>
+            <Cabecera className="w-28">Pago</Cabecera>
+            <button type="button" onClick={() => setPorScore((valor) => !valor)} className="w-32 text-right">
+              <Cabecera className="w-32 text-right">Actividad</Cabecera>
             </button>
-            <Cabecera className="w-24 mobile:hidden">Tendencia</Cabecera>
             <Cabecera className="w-36 mobile:hidden">Plan</Cabecera>
             <Cabecera className="w-40 mobile:hidden">Vencimiento</Cabecera>
-            <Cabecera className="w-28 text-right">Cuenta</Cabecera>
           </div>
           {visibles.length === 0 ? (
             <span className="px-5 py-6 font-['Outfit'] text-[14px] text-[#64748b]">
@@ -189,19 +190,11 @@ export default function ListadoDeSocios() {
               <span className="w-28 flex-none font-['Outfit'] text-[14px] text-[#475569] mobile:hidden">
                 {socio.dni}
               </span>
-              <span
-                className={`w-28 flex-none font-['Outfit'] text-[14px] font-[500] ${
-                  socio.estado === "Activo" ? "text-[#15803d]" : "text-[#64748b]"
-                }`}
-              >
-                {socio.estado}
+              <span className={`w-28 flex-none font-['Outfit'] text-[14px] font-[500] ${clasePago(socio.estado_cuenta)}`}>
+                {pagoDe(socio.estado_cuenta)}
               </span>
-              <span className="flex w-24 flex-none items-center justify-end gap-2 font-['Outfit'] text-[14px] font-[600]">
-                <span className={`h-2 w-2 rounded-full ${punto(socio)}`} />
-                <span className={colorScore(socio)}>{socio.score === null ? "—" : `${socio.score}/10`}</span>
-              </span>
-              <span className="w-24 flex-none font-['Outfit'] text-[14px] text-[#475569] mobile:hidden">
-                {socio.tendencia ?? "—"}
+              <span className={`w-32 flex-none text-right font-['Outfit'] text-[14px] font-[600] ${claseActividad(actividadDe(socio.score)?.etiqueta ?? "")}`}>
+                {actividadDe(socio.score)?.etiqueta ?? "—"}
               </span>
               <span className="w-36 flex-none font-['Outfit'] text-[14px] text-[#475569] mobile:hidden">
                 {socio.tipo_membresia_nombre}
@@ -209,35 +202,12 @@ export default function ListadoDeSocios() {
               <span className="w-40 flex-none font-['Outfit'] text-[14px] text-[#475569] mobile:hidden">
                 {fecha(socio.fecha_vencimiento)}
               </span>
-              <span
-                className={`w-28 flex-none text-right font-['Outfit'] text-[14px] font-[600] ${
-                  socio.estado_cuenta === "Al día"
-                    ? "text-[#15803d]"
-                    : socio.estado_cuenta === "Vencido"
-                      ? "text-[#b45309]"
-                      : "text-[#64748b]"
-                }`}
-              >
-                {socio.estado_cuenta}
-              </span>
             </Link>
           ))}
         </div>
       </div>
     </div>
   );
-}
-
-function punto(socio: Socio) {
-  if (socio.categoria_riesgo === "En riesgo") return "bg-[#dc2626]";
-  if (socio.categoria_riesgo === "Inactivo" || socio.estado === "Inactivo") return "bg-[#94a3b8]";
-  return "bg-[#16a34a]";
-}
-
-function colorScore(socio: Socio) {
-  if (socio.categoria_riesgo === "En riesgo") return "text-[#b45309]";
-  if (socio.categoria_riesgo === "Activo") return "text-[#15803d]";
-  return "text-[#334155]";
 }
 
 function Cabecera({ children, className }: { children: string; className: string }) {
@@ -248,6 +218,15 @@ function Cabecera({ children, className }: { children: string; className: string
       {children}
     </span>
   );
+}
+
+function mesSiguiente(iso: string) {
+  const [anio, mes, dia] = iso.split("-").map(Number);
+  const fecha = new Date(anio, mes - 1, dia);
+  fecha.setMonth(fecha.getMonth() + 1);
+  const m = String(fecha.getMonth() + 1).padStart(2, "0");
+  const d = String(fecha.getDate()).padStart(2, "0");
+  return `${fecha.getFullYear()}-${m}-${d}`;
 }
 
 function AltaSocio({
@@ -271,6 +250,19 @@ function AltaSocio({
   const [telefono, setTelefono] = useState("");
   const [email, setEmail] = useState("");
   const [tipoId, setTipoId] = useState("");
+  const hoy = new Date().toISOString().slice(0, 10);
+  const [importe, setImporte] = useState("");
+  const [fechaPago, setFechaPago] = useState(hoy);
+  const [desde, setDesde] = useState(hoy);
+  const [hasta, setHasta] = useState(mesSiguiente(hoy));
+
+  function elegirPlan(id: string) {
+    setTipoId(id);
+    const plan = tipos.find((tipo) => String(tipo.id) === id);
+    setImporte(plan ? String(Number(plan.importe_mensual)) : "");
+    if (plan?.por_clase) setHasta(desde);
+    else if (plan) setHasta(mesSiguiente(desde));
+  }
 
   async function crearPlan(event: FormEvent) {
     event.preventDefault();
@@ -293,6 +285,10 @@ function AltaSocio({
         telefono,
         email,
         tipo_membresia_id: Number(tipoId),
+        importe,
+        fecha_pago: fechaPago,
+        periodo_desde: desde,
+        periodo_hasta: hasta,
       });
     } catch (caught) {
       onError(caught instanceof Error ? caught.message : "No se pudo crear el socio");
@@ -323,14 +319,42 @@ function AltaSocio({
             <input value={dni} onChange={(event) => setDni(event.target.value)} placeholder="DNI" className={campo} />
             <input value={telefono} onChange={(event) => setTelefono(event.target.value)} placeholder="Teléfono" className={campo} />
             <input value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Email" className={campo} />
-            <select value={tipoId} onChange={(event) => setTipoId(event.target.value)} className={campo}>
-              <option value="">Tipo de membresía</option>
+            <select value={tipoId} onChange={(event) => elegirPlan(event.target.value)} className={campo}>
+              <option value="">Plan</option>
               {tipos.map((tipo) => (
                 <option key={tipo.id} value={tipo.id}>
-                  {tipo.nombre}
+                  {tipo.nombre} · {pesos(tipo.importe_mensual)}
                 </option>
               ))}
             </select>
+          </div>
+          <span className="font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">Primer pago</span>
+          <div className="grid grid-cols-4 gap-3 mobile:grid-cols-1">
+            <label className="flex flex-col gap-1">
+              <span className="font-['Outfit'] text-[12px] font-[600] uppercase text-[#94a3b8]">Importe</span>
+              <input value={importe} onChange={(event) => setImporte(event.target.value)} className={campo} />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="font-['Outfit'] text-[12px] font-[600] uppercase text-[#94a3b8]">Fecha del pago</span>
+              <input type="date" value={fechaPago} onChange={(event) => setFechaPago(event.target.value)} className={campo} />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="font-['Outfit'] text-[12px] font-[600] uppercase text-[#94a3b8]">Cubre desde</span>
+              <input
+                type="date"
+                value={desde}
+                onChange={(event) => {
+                  setDesde(event.target.value);
+                  const plan = tipos.find((tipo) => String(tipo.id) === tipoId);
+                  if (plan?.por_clase) setHasta(event.target.value);
+                }}
+                className={campo}
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="font-['Outfit'] text-[12px] font-[600] uppercase text-[#94a3b8]">Cubre hasta</span>
+              <input type="date" value={hasta} onChange={(event) => setHasta(event.target.value)} className={campo} />
+            </label>
           </div>
           <button type="submit" className="h-10 w-fit bg-[#0a0a0a] px-4 font-['Outfit'] text-[14px] font-[600] text-white">
             Guardar socio

@@ -50,6 +50,7 @@ class TipoMembresia(Base):
     gimnasio_id: Mapped[int] = mapped_column(ForeignKey("gimnasio.id"), nullable=False, index=True)
     nombre: Mapped[str] = mapped_column(String(80), nullable=False)
     importe_mensual: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
+    por_clase: Mapped[bool] = mapped_column(nullable=False, default=False, server_default="false")
     activa: Mapped[bool] = mapped_column(nullable=False, default=True)
 
     gimnasio: Mapped[Gimnasio] = relationship(back_populates="tipos_membresia")
@@ -158,8 +159,10 @@ class Pago(Base):
     periodo_desde: Mapped[date] = mapped_column(Date, nullable=False)
     periodo_hasta: Mapped[date] = mapped_column(Date, nullable=False)
     fecha_vencimiento: Mapped[date] = mapped_column(Date, nullable=False)
+    tipo_membresia_id: Mapped[int | None] = mapped_column(ForeignKey("tipo_membresia.id"), index=True)
 
     socio: Mapped[Socio] = relationship(back_populates="pagos")
+    tipo_membresia: Mapped[TipoMembresia | None] = relationship()
     registrado_por_usuario: Mapped[Usuario] = relationship(back_populates="pagos_registrados")
 
 

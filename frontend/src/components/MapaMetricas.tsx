@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api, cambio, entero, fecha, tasa, type Metricas } from "../api";
+import { api, avisoRetencion, cambio, deSocios, detalleRetencion, entero, fecha, tasa, textoRetencion, type Metricas } from "../api";
 
 function tono(valor: number | null) {
   if (valor === null || valor === 0) return "text-[#737373]";
@@ -19,6 +19,7 @@ export default function MapaMetricas({ compact = false }: { compact?: boolean })
   const [modo, setModo] = useState<"mes" | "semana" | "rango">("mes");
   const [desde, setDesde] = useState("");
   const [hasta, setHasta] = useState("");
+  const [comparar, setComparar] = useState("mes");
 
   useEffect(() => {
     const path =
@@ -45,7 +46,13 @@ export default function MapaMetricas({ compact = false }: { compact?: boolean })
 
   const referencia = modo === "mes" ? "mes anterior" : "período anterior";
   const maximo = Math.max(0, ...datos.celdas.flat());
-  const conDatos = datos.retencion_meses.some((punto) => punto.tasa !== null);
+  const comparacion = datos.retencion_comparaciones.find((item) => item.clave === comparar) ?? datos.retencion_comparaciones[0];
+  const ventana = comparar === "anio" ? 13 : comparar === "seis" ? 7 : comparar === "tres" ? 4 : 6;
+  const puntos = datos.retencion_meses.slice(-ventana);
+  const conDatos = puntos.some((punto) => punto.tasa !== null);
+  const aviso = avisoRetencion(datos.retencion, comparacion);
+  const cuenta = deSocios(datos.retencion_socios, datos.retencion_total);
+  const lectura = textoRetencion(datos.retencion, datos.retencion_socios, datos.retencion_total, comparacion);
 
   return (
     <div className="flex w-full flex-col gap-6">
@@ -60,7 +67,7 @@ export default function MapaMetricas({ compact = false }: { compact?: boolean })
       </div>
       <div className={`grid w-full border-y border-solid border-[#e2e8f0] py-4 ${compact ? "grid-cols-2" : "grid-cols-4 mobile:grid-cols-2"}`}>
         <Indicador etiqueta="Check-ins" valor={entero(datos.checkins)} detalle={cambio(datos.checkins_variacion, referencia)} tonoDetalle={tono(datos.checkins_variacion)} />
-        <Indicador etiqueta="Retención" valor={tasa(datos.retencion)} detalle={cambio(datos.retencion_variacion)} tonoDetalle={tono(datos.retencion_variacion)} borde />
+        <Indicador etiqueta="Retención" valor={tasa(datos.retencion)} detalle={[cuenta, detalleRetencion(comparacion)].filter(Boolean).join(" · ")} tonoDetalle={tono(comparacion?.variacion ?? null)} borde />
         <Indicador etiqueta="Ocupación pico" valor={tasa(datos.ocupacion_pico)} detalle={cambio(datos.ocupacion_variacion, referencia)} tonoDetalle={tono(datos.ocupacion_variacion)} borde />
         <Indicador etiqueta="Socios activos" valor={entero(datos.socios_activos)} detalle={cambio(datos.socios_variacion)} tonoDetalle={tono(datos.socios_variacion)} borde />
       </div>
@@ -125,18 +132,30 @@ export default function MapaMetricas({ compact = false }: { compact?: boolean })
             <div className="flex flex-col items-start gap-1">
               <span className="font-['Outfit'] text-[16px] font-[600] text-[#0f172a]">Tasa de retención mensual</span>
               <span className="font-['Outfit'] text-[12px] text-[#64748b]">
-                Último semestre · alerta si baja más de 5 puntos
+                El 100% de cada mes son los socios que ya estaban al empezar ese mes. El porcentaje es cuántos de esos siguen al día.
               </span>
             </div>
           </div>
-          {conDatos ? <Grafico puntos={datos.retencion_meses} /> : (
+          <div className="flex flex-wrap items-center gap-2">
+            {datos.retencion_comparaciones.map((opcion) => (
+              <button
+                key={opcion.clave}
+                type="button"
+                onClick={() => setComparar(opcion.clave)}
+                className={`h-8 px-3 font-['Outfit'] text-[12px] font-[600] ${comparar === opcion.clave ? "bg-[#0a0a0a] text-white" : "border border-solid border-[#e2e8f0]"}`}
+              >
+                {opcion.etiqueta}
+              </button>
+            ))}
+          </div>
+          {conDatos ? <Grafico puntos={puntos} /> : (
             <span className="font-['Outfit'] text-[14px] text-[#64748b]">
               La retención aparece cuando ya había socios al empezar el mes.
             </span>
           )}
-          {datos.alerta_retencion ? (
-            <div className="bg-[#fef2f2] px-3 py-2 font-['Outfit'] text-[12px] font-[500] text-[#b91c1c]">
-              {datos.alerta_retencion}
+          {lectura ? (
+            <div className={`px-3 py-2 font-['Outfit'] text-[12px] font-[500] ${aviso ? "bg-[#fef2f2] text-[#b91c1c]" : "bg-[#f8fafc] text-[#334155]"}`}>
+              {lectura}
             </div>
           ) : null}
         </div>
