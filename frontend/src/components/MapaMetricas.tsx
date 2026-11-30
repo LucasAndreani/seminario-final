@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api, cambio, entero, tasa, type Metricas } from "../api";
+import { api, cambio, entero, fecha, tasa, type Metricas } from "../api";
 
 function tono(valor: number | null) {
   if (valor === null || valor === 0) return "text-[#737373]";
@@ -16,25 +16,40 @@ function colorCelda(valor: number, maximo: number) {
 export default function MapaMetricas({ compact = false }: { compact?: boolean }) {
   const [datos, setDatos] = useState<Metricas | null>(null);
   const [error, setError] = useState("");
+  const [modo, setModo] = useState<"mes" | "semana" | "rango">("mes");
+  const [desde, setDesde] = useState("");
+  const [hasta, setHasta] = useState("");
 
   useEffect(() => {
-    api<Metricas>("/metricas")
-      .then(setDatos)
+    const path =
+      modo === "semana"
+        ? "/metricas?rango=semana"
+        : modo === "rango" && desde && hasta
+          ? `/metricas?desde=${desde}&hasta=${hasta}`
+          : "/metricas?rango=mes";
+    api<Metricas>(path)
+      .then((respuesta) => {
+        setDatos(respuesta);
+        setError("");
+      })
       .catch((caught) => setError(caught instanceof Error ? caught.message : "Error"));
-  }, []);
+  }, [modo, desde, hasta]);
 
-  if (!datos && !error) {
-    return <span className="font-['Outfit'] text-[14px] text-[#64748b]">Cargando métricas...</span>;
-  }
-  if (error || !datos) {
-    return <span className="font-['Outfit'] text-[14px] text-[#b91c1c]">{error}</span>;
+  if (!datos) {
+    return (
+      <span className={`font-['Outfit'] text-[14px] ${error ? "text-[#b91c1c]" : "text-[#64748b]"}`}>
+        {error || "Cargando métricas..."}
+      </span>
+    );
   }
 
+  const referencia = modo === "mes" ? "mes anterior" : "período anterior";
   const maximo = Math.max(0, ...datos.celdas.flat());
   const conDatos = datos.retencion_meses.some((punto) => punto.tasa !== null);
 
   return (
     <div className="flex w-full flex-col gap-6">
+      {error ? <span className="font-['Outfit'] text-[14px] text-[#b91c1c]">{error}</span> : null}
       <div className="flex flex-col items-start gap-1">
         <span className="font-['Outfit'] text-[24px] font-[700] leading-[32px] text-[#0f172a] mobile:text-[20px]">
           Métricas
@@ -44,9 +59,9 @@ export default function MapaMetricas({ compact = false }: { compact?: boolean })
         </span>
       </div>
       <div className={`grid w-full border-y border-solid border-[#e2e8f0] py-4 ${compact ? "grid-cols-2" : "grid-cols-4 mobile:grid-cols-2"}`}>
-        <Indicador etiqueta="Check-ins" valor={entero(datos.checkins)} detalle={cambio(datos.checkins_variacion)} tonoDetalle={tono(datos.checkins_variacion)} />
+        <Indicador etiqueta="Check-ins" valor={entero(datos.checkins)} detalle={cambio(datos.checkins_variacion, referencia)} tonoDetalle={tono(datos.checkins_variacion)} />
         <Indicador etiqueta="Retención" valor={tasa(datos.retencion)} detalle={cambio(datos.retencion_variacion)} tonoDetalle={tono(datos.retencion_variacion)} borde />
-        <Indicador etiqueta="Ocupación pico" valor={tasa(datos.ocupacion_pico)} detalle={cambio(datos.ocupacion_variacion)} tonoDetalle={tono(datos.ocupacion_variacion)} borde />
+        <Indicador etiqueta="Ocupación pico" valor={tasa(datos.ocupacion_pico)} detalle={cambio(datos.ocupacion_variacion, referencia)} tonoDetalle={tono(datos.ocupacion_variacion)} borde />
         <Indicador etiqueta="Socios activos" valor={entero(datos.socios_activos)} detalle={cambio(datos.socios_variacion)} tonoDetalle={tono(datos.socios_variacion)} borde />
       </div>
       <div className={`grid w-full items-start gap-6 ${compact ? "grid-cols-1" : "grid-cols-2 mobile:grid-cols-1"}`}>
@@ -54,8 +69,18 @@ export default function MapaMetricas({ compact = false }: { compact?: boolean })
           <div className="flex flex-col items-start gap-1">
             <span className="font-['Outfit'] text-[16px] font-[600] text-[#0f172a]">Mapa de calor semanal</span>
             <span className="font-['Outfit'] text-[12px] text-[#64748b]">
-              Check-ins de {datos.periodo.toLowerCase()} por día y franja
+              Check-ins del {fecha(datos.rango_desde)} al {fecha(datos.rango_hasta)}
             </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" onClick={() => setModo("semana")} className={`h-8 px-3 font-['Outfit'] text-[12px] font-[600] ${modo === "semana" ? "bg-[#0a0a0a] text-white" : "border border-solid border-[#e2e8f0]"}`}>
+              Última semana
+            </button>
+            <button type="button" onClick={() => setModo("mes")} className={`h-8 px-3 font-['Outfit'] text-[12px] font-[600] ${modo === "mes" ? "bg-[#0a0a0a] text-white" : "border border-solid border-[#e2e8f0]"}`}>
+              Último mes
+            </button>
+            <input type="date" value={desde} onChange={(event) => { setDesde(event.target.value); setModo("rango"); }} className="h-8 border border-solid border-[#e2e8f0] px-2 font-['Outfit'] text-[12px]" />
+            <input type="date" value={hasta} onChange={(event) => { setHasta(event.target.value); setModo("rango"); }} className="h-8 border border-solid border-[#e2e8f0] px-2 font-['Outfit'] text-[12px]" />
           </div>
           <div className="flex w-full flex-col gap-2 overflow-x-auto">
             <div className="flex items-center gap-1.5">
@@ -100,22 +125,19 @@ export default function MapaMetricas({ compact = false }: { compact?: boolean })
             <div className="flex flex-col items-start gap-1">
               <span className="font-['Outfit'] text-[16px] font-[600] text-[#0f172a]">Tasa de retención mensual</span>
               <span className="font-['Outfit'] text-[12px] text-[#64748b]">
-                Último semestre · umbral de alerta {tasa(datos.umbral_retencion)}
+                Último semestre · alerta si baja más de 5 puntos
               </span>
             </div>
-            <span className="font-['Outfit'] text-[12px] font-[500] text-[#dc2626]">Alerta {tasa(datos.umbral_retencion)}</span>
           </div>
-          {conDatos ? <Grafico puntos={datos.retencion_meses} umbral={datos.umbral_retencion} /> : (
+          {conDatos ? <Grafico puntos={datos.retencion_meses} /> : (
             <span className="font-['Outfit'] text-[14px] text-[#64748b]">
               La retención aparece cuando ya había socios al empezar el mes.
             </span>
           )}
-          {datos.meses_bajo_umbral.length > 0 ? (
+          {datos.alerta_retencion ? (
             <div className="bg-[#fef2f2] px-3 py-2 font-['Outfit'] text-[12px] font-[500] text-[#b91c1c]">
-              {datos.meses_bajo_umbral.join(" y ")} {datos.meses_bajo_umbral.length === 1 ? "quedó" : "quedaron"} bajo el umbral de retención del {tasa(datos.umbral_retencion)}.
+              {datos.alerta_retencion}
             </div>
-          ) : conDatos ? (
-            <span className="font-['Outfit'] text-[12px] text-[#64748b]">Ningún mes del semestre quedó bajo el umbral.</span>
           ) : null}
         </div>
       </div>
@@ -145,20 +167,13 @@ function Indicador({
   );
 }
 
-function Grafico({
-  puntos,
-  umbral,
-}: {
-  puntos: { corto: string; tasa: number | null }[];
-  umbral: number;
-}) {
+function Grafico({ puntos }: { puntos: { corto: string; tasa: number | null }[] }) {
   const ancho = 600;
   const alto = 260;
   const xs = puntos.map((_, indice) => 50 + (puntos.length === 1 ? 260 : (indice * 520) / (puntos.length - 1)));
   const yDe = (valor: number) => 220 - (valor / 100) * 200;
-  const yUmbral = yDe(umbral);
   let trazo = "";
-  const marcas: { x: number; y: number; bajo: boolean }[] = [];
+  const marcas: { x: number; y: number }[] = [];
   puntos.forEach((punto, indice) => {
     if (punto.tasa === null) {
       trazo = trazo.trimEnd() + " ";
@@ -168,7 +183,7 @@ function Grafico({
     const y = yDe(punto.tasa);
     const previo = indice > 0 && puntos[indice - 1].tasa !== null;
     trazo += `${previo ? "L" : "M"}${x} ${y} `;
-    marcas.push({ x, y, bajo: punto.tasa < umbral });
+    marcas.push({ x, y });
   });
 
   return (
@@ -177,10 +192,9 @@ function Grafico({
         {[20, 70, 120, 170, 220].map((y) => (
           <path key={y} d={`M50 ${y} L570 ${y}`} stroke={y === 220 ? "#e2e8f0" : "#f1f5f9"} strokeWidth="1" />
         ))}
-        <path d={`M50 ${yUmbral} L570 ${yUmbral}`} stroke="#dc2626" strokeWidth="1.5" />
         {trazo.trim() ? <path d={trazo} fill="none" stroke="#0a0a0a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /> : null}
         {marcas.map((marca) => (
-          <ellipse key={`${marca.x}-${marca.y}`} cx={marca.x} cy={marca.y} rx="5" ry="5" fill={marca.bajo ? "#dc2626" : "#0a0a0a"} stroke="#ffffff" strokeWidth="2" />
+          <ellipse key={`${marca.x}-${marca.y}`} cx={marca.x} cy={marca.y} rx="5" ry="5" fill="#0a0a0a" stroke="#ffffff" strokeWidth="2" />
         ))}
       </svg>
       <div className="flex items-center justify-between px-4">

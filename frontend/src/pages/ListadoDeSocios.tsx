@@ -1,22 +1,32 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
-import { api, fecha, type Socio, type TipoMembresia } from "../api";
+import { Link, useSearchParams } from "react-router-dom";
+import { api, descargar, fecha, leerSesion, type Socio, type TipoMembresia } from "../api";
 import DesktopSidebar from "../components/DesktopSidebar";
 
 const filtros = ["Todos", "Activos", "Inactivos", "En riesgo"] as const;
 type Filtro = (typeof filtros)[number];
 
+function filtroDe(params: URLSearchParams): Filtro {
+  if (params.get("segmento") === "En riesgo") return "En riesgo";
+  if (params.get("estado") === "Inactivo") return "Inactivos";
+  if (params.get("estado") === "Activo") return "Activos";
+  return "Todos";
+}
+
 const campo =
   "h-10 w-full border border-solid border-[#e2e8f0] bg-white px-3 font-['Outfit'] text-[14px] text-[#0f172a] outline-none";
 
 export default function ListadoDeSocios() {
+  const [params, setParams] = useSearchParams();
+  const filtro = filtroDe(params);
   const [socios, setSocios] = useState<Socio[]>([]);
   const [tipos, setTipos] = useState<TipoMembresia[]>([]);
   const [busqueda, setBusqueda] = useState("");
-  const [filtro, setFiltro] = useState<Filtro>("Todos");
+  const [porScore, setPorScore] = useState(filtro === "En riesgo");
   const [error, setError] = useState("");
   const [creando, setCreando] = useState(false);
   const [aviso, setAviso] = useState("");
+  const admin = leerSesion()?.rol === "administrador";
 
   async function cargar() {
     const [lista, planes] = await Promise.all([
@@ -31,6 +41,28 @@ export default function ListadoDeSocios() {
     cargar().catch((caught) => setError(caught instanceof Error ? caught.message : "Error"));
   }, []);
 
+  useEffect(() => {
+    setPorScore(filtro === "En riesgo");
+  }, [filtro]);
+
+  function elegir(item: Filtro) {
+    if (item === "Activos") setParams({ estado: "Activo" });
+    else if (item === "Inactivos") setParams({ estado: "Inactivo" });
+    else if (item === "En riesgo") setParams({ segmento: "En riesgo" });
+    else setParams({});
+  }
+
+  async function exportar(formato: "csv" | "xlsx") {
+    try {
+      await descargar(
+        `/socios/en-riesgo/export?formato=${formato}`,
+        formato === "csv" ? "socios-en-riesgo.csv" : "socios-en-riesgo.xlsx",
+      );
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "No se pudo exportar");
+    }
+  }
+
   const visibles = socios.filter((socio) => {
     const texto = `${socio.nombre} ${socio.apellido} ${socio.dni}`.toLowerCase();
     if (busqueda && !texto.includes(busqueda.trim().toLowerCase())) return false;
@@ -39,6 +71,9 @@ export default function ListadoDeSocios() {
     if (filtro === "En riesgo") return socio.categoria_riesgo === "En riesgo";
     return true;
   });
+  const ordenados = porScore
+    ? [...visibles].sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || a.apellido.localeCompare(b.apellido))
+    : visibles;
   const activos = socios.filter((socio) => socio.estado === "Activo").length;
 
   return (
@@ -99,7 +134,7 @@ export default function ListadoDeSocios() {
               <button
                 key={item}
                 type="button"
-                onClick={() => setFiltro(item)}
+                onClick={() => elegir(item)}
                 className={`flex h-9 items-center px-4 font-['Outfit'] text-[14px] font-[500] ${
                   filtro === item
                     ? "bg-[#0a0a0a] text-white"
@@ -113,13 +148,26 @@ export default function ListadoDeSocios() {
         </div>
 
         {error ? <span className="font-['Outfit'] text-[14px] text-[#b91c1c]">{error}</span> : null}
+        {filtro === "En riesgo" && admin ? (
+          <div className="flex gap-2">
+            <button type="button" onClick={() => exportar("csv")} className="h-9 border border-solid border-[#e2e8f0] bg-white px-3 font-['Outfit'] text-[13px] font-[600]">
+              Exportar CSV
+            </button>
+            <button type="button" onClick={() => exportar("xlsx")} className="h-9 border border-solid border-[#e2e8f0] bg-white px-3 font-['Outfit'] text-[13px] font-[600]">
+              Exportar Excel
+            </button>
+          </div>
+        ) : null}
 
         <div className="flex flex-col items-stretch overflow-hidden bg-white">
           <div className="flex items-center gap-4 border-b border-solid border-[#e2e8f0] px-5 py-3">
             <Cabecera className="flex-1">Nombre</Cabecera>
             <Cabecera className="w-28 mobile:hidden">DNI</Cabecera>
             <Cabecera className="w-28">Estado</Cabecera>
-            <Cabecera className="w-20 text-right">Score</Cabecera>
+            <button type="button" onClick={() => setPorScore((valor) => !valor)} className="w-24 text-right">
+              <Cabecera className="w-24 text-right">Score</Cabecera>
+            </button>
+            <Cabecera className="w-24 mobile:hidden">Tendencia</Cabecera>
             <Cabecera className="w-36 mobile:hidden">Plan</Cabecera>
             <Cabecera className="w-40 mobile:hidden">Vencimiento</Cabecera>
             <Cabecera className="w-28 text-right">Cuenta</Cabecera>
@@ -129,7 +177,7 @@ export default function ListadoDeSocios() {
               No hay socios para mostrar.
             </span>
           ) : null}
-          {visibles.map((socio) => (
+          {ordenados.map((socio) => (
             <Link
               key={socio.id}
               to={`/socios/${socio.id}`}
@@ -148,12 +196,12 @@ export default function ListadoDeSocios() {
               >
                 {socio.estado}
               </span>
-              <span
-                className={`w-20 flex-none text-right font-['Outfit'] text-[14px] font-[600] ${
-                  socio.categoria_riesgo === "En riesgo" ? "text-[#b45309]" : "text-[#334155]"
-                }`}
-              >
-                {socio.score === null ? "—" : `${socio.score}/10`}
+              <span className="flex w-24 flex-none items-center justify-end gap-2 font-['Outfit'] text-[14px] font-[600]">
+                <span className={`h-2 w-2 rounded-full ${punto(socio)}`} />
+                <span className={colorScore(socio)}>{socio.score === null ? "—" : `${socio.score}/10`}</span>
+              </span>
+              <span className="w-24 flex-none font-['Outfit'] text-[14px] text-[#475569] mobile:hidden">
+                {socio.tendencia ?? "—"}
               </span>
               <span className="w-36 flex-none font-['Outfit'] text-[14px] text-[#475569] mobile:hidden">
                 {socio.tipo_membresia_nombre}
@@ -178,6 +226,18 @@ export default function ListadoDeSocios() {
       </div>
     </div>
   );
+}
+
+function punto(socio: Socio) {
+  if (socio.categoria_riesgo === "En riesgo") return "bg-[#dc2626]";
+  if (socio.categoria_riesgo === "Inactivo" || socio.estado === "Inactivo") return "bg-[#94a3b8]";
+  return "bg-[#16a34a]";
+}
+
+function colorScore(socio: Socio) {
+  if (socio.categoria_riesgo === "En riesgo") return "text-[#b45309]";
+  if (socio.categoria_riesgo === "Activo") return "text-[#15803d]";
+  return "text-[#334155]";
 }
 
 function Cabecera({ children, className }: { children: string; className: string }) {

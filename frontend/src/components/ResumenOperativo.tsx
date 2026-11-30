@@ -19,11 +19,13 @@ export default function ResumenOperativo({
   rutaSocio = (id: number) => `/socios/${id}`,
   rutaAlta = "/socios",
   rutaListado = "/socios",
+  rutaVencimientos = "/vencimientos",
 }: {
   compact?: boolean;
   rutaSocio?: (id: number) => string;
   rutaAlta?: string;
   rutaListado?: string;
+  rutaVencimientos?: string;
 }) {
   const [datos, setDatos] = useState<Dashboard | null>(null);
   const [error, setError] = useState("");
@@ -80,10 +82,10 @@ export default function ResumenOperativo({
       </div>
 
       <div className={`grid w-full border-y border-solid border-[#e2e8f0] py-4 ${compact ? "grid-cols-2" : "grid-cols-4 mobile:grid-cols-2"}`}>
-        <Indicador etiqueta="Activos" valor={entero(datos.activos)} detalle={cambio(datos.activos_variacion)} tonoDetalle={tono(datos.activos_variacion)} />
-        <Indicador etiqueta="En riesgo" valor={entero(datos.en_riesgo)} detalle="Requieren seguimiento" borde />
-        <Indicador etiqueta="Inactivos" valor={entero(datos.inactivos)} detalle={cambio(datos.inactivos_variacion)} tonoDetalle={tono(datos.inactivos_variacion, true)} borde valorClase="text-[#475569]" />
-        <Indicador etiqueta="Vencidos" valor={entero(datos.vencidos)} detalle={`${pesos(datos.monto_vencido)} pendientes`} tonoDetalle="text-[#dc2626]" borde valorClase="text-[#dc2626]" />
+        <Indicador to={`${rutaListado}?estado=Activo`} etiqueta="Activos" valor={entero(datos.activos)} detalle={cambio(datos.activos_variacion)} tonoDetalle={tono(datos.activos_variacion)} />
+        <Indicador to={`${rutaListado}?segmento=En%20riesgo`} etiqueta="En riesgo" valor={entero(datos.en_riesgo)} detalle="Requieren seguimiento" borde />
+        <Indicador to={`${rutaListado}?estado=Inactivo`} etiqueta="Inactivos" valor={entero(datos.inactivos)} detalle={cambio(datos.inactivos_variacion)} tonoDetalle={tono(datos.inactivos_variacion, true)} borde valorClase="text-[#475569]" />
+        <Indicador to={rutaVencimientos} etiqueta="Vencidos" valor={entero(datos.vencidos)} detalle={`${pesos(datos.monto_vencido)} pendientes`} tonoDetalle="text-[#dc2626]" borde valorClase="text-[#dc2626]" />
       </div>
 
       <div className={`flex w-full items-start gap-6 ${compact ? "flex-col" : "mobile:flex-col"}`}>
@@ -94,13 +96,16 @@ export default function ResumenOperativo({
                 Ingresos proyectados del mes
               </span>
               <span className="font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#64748b]">
-                Según la cobranza de los últimos 3 meses · {datos.periodo}
+                Cuotas que vencen este mes o ya vencieron, según la renovación de los últimos 3 meses
               </span>
             </div>
             <span className="font-['Outfit'] text-[24px] font-[700] leading-[32px] text-[#0f172a]">
-              {pesos(datos.ingresos.proyectado)}
+              {datos.ingresos.proyectado ? pesos(datos.ingresos.proyectado) : "—"}
             </span>
           </div>
+          {datos.ingresos.aviso ? (
+            <span className="font-['Outfit'] text-[14px] font-[500] text-[#b45309]">{datos.ingresos.aviso}</span>
+          ) : null}
           <div className="flex w-full flex-col gap-3">
             <div className="h-1.5 w-full bg-[#e5e5e5]">
               <div className="h-full bg-[#15803d]" style={{ width: `${Math.min(100, datos.ingresos.porcentaje)}%` }} />
@@ -166,6 +171,7 @@ function Indicador({
   tonoDetalle = "text-[#737373]",
   valorClase = "text-[#0a0a0a]",
   borde = false,
+  to,
 }: {
   etiqueta: string;
   valor: string;
@@ -173,14 +179,17 @@ function Indicador({
   tonoDetalle?: string;
   valorClase?: string;
   borde?: boolean;
+  to?: string;
 }) {
-  return (
+  const cuerpo = (
     <div className={`flex flex-col items-start gap-1 px-6 first:pl-0 last:pr-0 mobile:px-0 ${borde ? "border-l border-solid border-[#e2e8f0] mobile:border-l-0" : ""}`}>
       <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]">{etiqueta}</span>
       <span className={`font-['Outfit'] text-[30px] font-[700] leading-[36px] tracking-[-0.03em] ${valorClase}`}>{valor}</span>
       <span className={`font-['Outfit'] text-[12px] font-[500] leading-[16px] ${tonoDetalle}`}>{detalle}</span>
     </div>
   );
+  if (!to) return cuerpo;
+  return <Link to={to} className="hover:bg-[#f8fafc]">{cuerpo}</Link>;
 }
 
 function Fila({ titulo, detalle, monto }: { titulo: string; detalle: string; monto: string }) {

@@ -58,17 +58,25 @@ def listar_dia(db: Session, gimnasio_id: int, dia: date | None = None) -> list[A
     )
 
 
-def listar_de_socio(db: Session, gimnasio_id: int, socio_id: int) -> list[Asistencia]:
+def listar_de_socio(
+    db: Session,
+    gimnasio_id: int,
+    socio_id: int,
+    desde: date | None = None,
+    hasta: date | None = None,
+) -> list[Asistencia]:
     obtener_socio(db, gimnasio_id, socio_id)
-    return list(
-        db.scalars(
-            select(Asistencia)
-            .options(joinedload(Asistencia.socio).joinedload(Socio.tipo_membresia))
-            .where(Asistencia.socio_id == socio_id)
-            .order_by(Asistencia.fecha_hora.desc(), Asistencia.id.desc())
-            .limit(20)
-        )
-        .unique()
-        .all()
+    consulta = (
+        select(Asistencia)
+        .options(joinedload(Asistencia.socio).joinedload(Socio.tipo_membresia))
+        .where(Asistencia.socio_id == socio_id)
+        .order_by(Asistencia.fecha_hora.desc(), Asistencia.id.desc())
     )
+    if desde is not None:
+        consulta = consulta.where(Asistencia.fecha_hora >= datetime.combine(desde, time.min, tzinfo=ZONA))
+    if hasta is not None:
+        consulta = consulta.where(
+            Asistencia.fecha_hora < datetime.combine(hasta + timedelta(days=1), time.min, tzinfo=ZONA)
+        )
+    return list(db.scalars(consulta).unique().all())
 

@@ -1,5 +1,5 @@
 from collections import defaultdict
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 
 from sqlalchemy import func, select
@@ -14,6 +14,7 @@ from app.schemas.panel import (
     MetricasOut,
     PlanIngresoOut,
     PuntoRetencionOut,
+    VencimientoOut,
 )
 from app.services.scores import (
     ZONA,
@@ -43,7 +44,7 @@ MESES = (
 CORTOS = ("Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic")
 DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
 HORAS = ["08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00"]
-UMBRAL_RETENCION = 85.0
+AVISO_SIN_HISTORIAL = "No hay historial de cobro suficiente para ajustar la proyección."
 
 
 def _inicio_mes(ancla: date, delta: int = 0) -> date:
@@ -205,7 +206,7 @@ def resumen(db: Session, gimnasio_id: int) -> DashboardOut:
     cohorte, retenidos, tasa = _retencion(socios, inicio)
     _guardar_metrica(db, gimnasio_id, inicio, cohorte, retenidos)
     tasa_anterior = _tasa_guardada(db, gimnasio_id, inicio_anterior)
-    desde_3 = _inicio_mes(dia, -2)
+    desde_hist = _inicio_mes(dia, -3)
     pagos = list(
         db.scalars(
             select(Pago)
@@ -213,8 +214,7 @@ def resumen(db: Session, gimnasio_id: int) -> DashboardOut:
             .options(joinedload(Pago.socio).joinedload(Socio.tipo_membresia))
             .where(
                 Socio.gimnasio_id == gimnasio_id,
-                Pago.fecha_pago >= desde_3,
-                Pago.fecha_pago < fin,
+                (Pago.fecha_pago >= desde_hist) | (Pago.fecha_vencimiento >= desde_hist),
             )
         )
         .unique()
@@ -223,25 +223,37 @@ def resumen(db: Session, gimnasio_id: int) -> DashboardOut:
     pagos_mes = [pago for pago in pagos if inicio <= pago.fecha_pago < fin]
     cobrado = sum((pago.importe for pago in pagos_mes), Decimal("0"))
     socios_cobrados = len({pago.socio_id for pago in pagos_mes})
-    esperado = sum((socio.tipo_membresia.importe_mensual for socio in activos), Decimal("0"))
-    esperado_3 = Decimal("0")
-    cobrado_3 = sum((pago.importe for pago in pagos), Decimal("0"))
-    for delta in (-2, -1, 0):
-        corte = _inicio_mes(dia, delta + 1)
-        for socio in activos:
-            if socio.fecha_alta < corte:
-                esperado_3 += socio.tipo_membresia.importe_mensual
-    proyectado = (esperado * (cobrado_3 / esperado_3)).quantize(Decimal("0.01")) if esperado_3 else Decimal("0")
-    pendientes = [
+    vencimientos_hist = [
+        pago for pago in pagos if desde_hist <= pago.fecha_vencimiento < inicio
+    ]
+    renovados = 0
+    for pago in vencimientos_hist:
+        if any(
+            otro.socio_id == pago.socio_id
+            and otro.id != pago.id
+            and otro.fecha_pago > pago.fecha_pago
+            and otro.periodo_hasta > pago.fecha_vencimiento
+            for otro in pagos
+        ):
+            renovados += 1
+    tasa_cobro = (Decimal(renovados) / Decimal(len(vencimientos_hist))) if vencimientos_hist else None
+    por_vencer = [
         socio
         for socio in activos
-        if estado_cuenta(vencimientos.get(socio.id), dia) != "Al día"
+        if (vence := vencimientos.get(socio.id)) is not None and vence < fin
     ]
-    pendiente = sum((socio.tipo_membresia.importe_mensual for socio in pendientes), Decimal("0"))
-    if proyectado > 0:
+    pendiente = sum((socio.tipo_membresia.importe_mensual for socio in por_vencer), Decimal("0"))
+    ajustada = tasa_cobro is not None
+    if ajustada and tasa_cobro is not None:
+        proyectado = (cobrado + pendiente * tasa_cobro).quantize(Decimal("0.01"))
+        aviso = None
+    else:
+        proyectado = None
+        aviso = AVISO_SIN_HISTORIAL
+    if proyectado and proyectado > 0:
         porcentaje = float(min(Decimal(100), (cobrado / proyectado * 100).quantize(Decimal("0.1"))))
-    elif cobrado > 0:
-        porcentaje = 100.0
+    elif cobrado > 0 and proyectado is None:
+        porcentaje = 0.0
     else:
         porcentaje = 0.0
     por_plan: dict[str, Decimal] = defaultdict(lambda: Decimal("0"))
@@ -276,8 +288,10 @@ def resumen(db: Session, gimnasio_id: int) -> DashboardOut:
             cobrado=cobrado,
             socios_cobrados=socios_cobrados,
             pendiente=pendiente,
-            socios_pendientes=len(pendientes),
+            socios_pendientes=len(por_vencer),
             porcentaje=porcentaje,
+            ajustada=ajustada,
+            aviso=aviso,
             por_plan=[
                 PlanIngresoOut(nombre=nombre, importe=importe)
                 for nombre, importe in sorted(por_plan.items())
@@ -290,20 +304,31 @@ def resumen(db: Session, gimnasio_id: int) -> DashboardOut:
     )
 
 
-def metricas(db: Session, gimnasio_id: int) -> MetricasOut:
+def metricas(
+    db: Session,
+    gimnasio_id: int,
+    desde: date | None = None,
+    hasta: date | None = None,
+) -> MetricasOut:
     dia = hoy()
     inicio = _inicio_mes(dia)
     fin = _inicio_mes(dia, 1)
     anterior = _inicio_mes(dia, -1)
+    if desde is None or hasta is None:
+        desde = inicio
+        hasta = fin - timedelta(days=1)
+    largo = (hasta - desde).days + 1
+    previo_hasta = desde - timedelta(days=1)
+    previo_desde = previo_hasta - timedelta(days=largo - 1)
     asegurar_scores(db, gimnasio_id)
     socios = listar_socios(db, gimnasio_id)
     cohorte, retenidos, tasa = _retencion(socios, inicio)
     _guardar_metrica(db, gimnasio_id, inicio, cohorte, retenidos)
     tasa_anterior = _tasa_guardada(db, gimnasio_id, anterior)
-    checkins = _contar_checkins(db, gimnasio_id, inicio, fin)
-    checkins_anterior = _contar_checkins(db, gimnasio_id, anterior, inicio)
-    celdas = _grilla(db, gimnasio_id, inicio, fin)
-    celdas_anterior = _grilla(db, gimnasio_id, anterior, inicio)
+    checkins = _contar_checkins(db, gimnasio_id, desde, hasta + timedelta(days=1))
+    checkins_anterior = _contar_checkins(db, gimnasio_id, previo_desde, previo_hasta + timedelta(days=1))
+    celdas = _grilla(db, gimnasio_id, desde, hasta + timedelta(days=1))
+    celdas_anterior = _grilla(db, gimnasio_id, previo_desde, previo_hasta + timedelta(days=1))
     pico = _pico(celdas)
     pico_anterior = _pico(celdas_anterior)
     activos = sum(1 for socio in socios if socio.estado == EstadoSocio.ACTIVO.value)
@@ -326,12 +351,19 @@ def metricas(db: Session, gimnasio_id: int) -> MetricasOut:
                 tasa=valor,
             )
         )
+    caida = None if tasa is None or tasa_anterior is None else round(tasa_anterior - tasa, 1)
+    alerta = None
+    if caida is not None and caida > 5:
+        alerta = f"La retención bajó {caida} puntos respecto del mes anterior."
     return MetricasOut(
         periodo=_periodo(dia),
+        rango_desde=desde.isoformat(),
+        rango_hasta=hasta.isoformat(),
         checkins=checkins,
         checkins_variacion=_variacion(checkins, checkins_anterior),
         retencion=tasa,
         retencion_variacion=_puntos(tasa, tasa_anterior),
+        alerta_retencion=alerta,
         ocupacion_pico=pico,
         ocupacion_variacion=_puntos(pico, pico_anterior),
         socios_activos=activos,
@@ -340,8 +372,63 @@ def metricas(db: Session, gimnasio_id: int) -> MetricasOut:
         horas=HORAS,
         celdas=celdas,
         retencion_meses=puntos,
-        umbral_retencion=UMBRAL_RETENCION,
-        meses_bajo_umbral=[
-            punto.mes for punto in puntos if punto.tasa is not None and punto.tasa < UMBRAL_RETENCION
-        ],
     )
+
+
+def listar_vencimientos(db: Session, gimnasio_id: int) -> list[VencimientoOut]:
+    dia = hoy()
+    limite = dia + timedelta(days=7)
+    socios = listar_socios(db, gimnasio_id)
+    fechas = {
+        socio_id: vencimiento
+        for socio_id, vencimiento in db.execute(
+            select(Pago.socio_id, func.max(Pago.fecha_vencimiento))
+            .join(Socio, Socio.id == Pago.socio_id)
+            .where(Socio.gimnasio_id == gimnasio_id)
+            .group_by(Pago.socio_id)
+        ).all()
+    }
+    salida = []
+    for socio in socios:
+        vencimiento = fechas.get(socio.id)
+        if vencimiento is None or vencimiento > limite:
+            continue
+        salida.append(
+            VencimientoOut(
+                socio_id=socio.id,
+                nombre=socio.nombre,
+                apellido=socio.apellido,
+                dni=socio.dni,
+                fecha_vencimiento=vencimiento,
+                monto=socio.tipo_membresia.importe_mensual,
+                estado_cuenta=estado_cuenta(vencimiento, dia),
+            )
+        )
+    salida.sort(key=lambda item: (item.fecha_vencimiento, item.apellido))
+    return salida
+
+
+def filas_en_riesgo(db: Session, gimnasio_id: int) -> list[dict[str, str]]:
+    scores = asegurar_scores(db, gimnasio_id)
+    ultimas = mapa_ultimas(db, gimnasio_id)
+    filas = []
+    for socio in listar_socios(db, gimnasio_id):
+        score = scores.get(socio.id)
+        if score is None or score.categoria != CategoriaRiesgo.EN_RIESGO.value:
+            continue
+        ultima = ultimas.get(socio.id)
+        filas.append(
+            {
+                "nombre": socio.nombre,
+                "apellido": socio.apellido,
+                "telefono": socio.telefono or "",
+                "email": socio.email or "",
+                "ultima_asistencia": "" if ultima is None else ultima.astimezone(ZONA).strftime("%d/%m/%Y %H:%M"),
+                "score": str(score.valor),
+                "_orden": score.valor,
+            }
+        )
+    filas.sort(key=lambda fila: (-int(fila["_orden"]), fila["apellido"], fila["nombre"]))
+    for fila in filas:
+        fila.pop("_orden")
+    return filas

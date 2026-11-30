@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, fecha, fechaHora, pesos, textoAsistencia, type Asistencia, type Pago, type Socio, type TipoMembresia } from "../api";
 import DesktopSidebar from "../components/DesktopSidebar";
+import SeguimientoSocio from "../components/SeguimientoSocio";
 
 const campo =
   "h-10 w-full border border-solid border-[#e2e8f0] bg-white px-3 font-['Outfit'] text-[14px] text-[#0f172a] outline-none";
@@ -14,23 +15,33 @@ export default function FichaDelSocio() {
   const [tipos, setTipos] = useState<TipoMembresia[]>([]);
   const [error, setError] = useState("");
   const [editando, setEditando] = useState(false);
+  const [desde, setDesde] = useState("");
+  const [hasta, setHasta] = useState("");
 
   async function cargar() {
-    const [ficha, historial, planes, ingresos] = await Promise.all([
+    const [ficha, historial, planes] = await Promise.all([
       api<Socio>(`/socios/${id}`),
       api<Pago[]>(`/socios/${id}/pagos`),
       api<TipoMembresia[]>("/tipos-membresia"),
-      api<Asistencia[]>(`/socios/${id}/asistencias`),
     ]);
     setSocio(ficha);
     setPagos(historial);
     setTipos(planes.filter((plan) => plan.activa));
-    setAsistencias(ingresos);
   }
 
   useEffect(() => {
     cargar().catch((caught) => setError(caught instanceof Error ? caught.message : "Error"));
   }, [id]);
+
+  useEffect(() => {
+    const query = new URLSearchParams();
+    if (desde) query.set("desde", desde);
+    if (hasta) query.set("hasta", hasta);
+    const suffix = query.toString() ? `?${query}` : "";
+    api<Asistencia[]>(`/socios/${id}/asistencias${suffix}`)
+      .then(setAsistencias)
+      .catch((caught) => setError(caught instanceof Error ? caught.message : "Error"));
+  }, [id, desde, hasta]);
 
   if (!socio && !error) {
     return (
@@ -161,8 +172,19 @@ export default function FichaDelSocio() {
                 <Dato etiqueta="Tendencia" valor={socio.tendencia ?? "—"} />
                 <Dato etiqueta="Asistencia" valor={textoAsistencia(socio.dias_sin_asistir, socio.ultima_asistencia)} />
                 <Dato etiqueta="Último ingreso" valor={fechaHora(socio.ultima_asistencia)} />
+                <SeguimientoSocio socioId={socio.id} />
               </Tarjeta>
               <Tarjeta titulo="Asistencias">
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="flex flex-col gap-1">
+                    <span className="font-['Outfit'] text-[12px] font-[600] uppercase text-[#94a3b8]">Desde</span>
+                    <input type="date" value={desde} onChange={(event) => setDesde(event.target.value)} className={campo} />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="font-['Outfit'] text-[12px] font-[600] uppercase text-[#94a3b8]">Hasta</span>
+                    <input type="date" value={hasta} onChange={(event) => setHasta(event.target.value)} className={campo} />
+                  </label>
+                </div>
                 {asistencias.length === 0 ? (
                   <span className="font-['Outfit'] text-[14px] text-[#64748b]">Todavía no hay ingresos.</span>
                 ) : (

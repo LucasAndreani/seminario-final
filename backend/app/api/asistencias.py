@@ -77,11 +77,13 @@ def diario(
 @router.get("/socios/{socio_id}/asistencias", response_model=list[AsistenciaOut])
 def historial_socio(
     socio_id: int,
+    desde: date | None = None,
+    hasta: date | None = None,
     db: Session = Depends(get_db),
     usuario: Usuario = Depends(require_staff),
 ) -> list[AsistenciaOut]:
     try:
-        ingresos = listar_de_socio(db, usuario.gimnasio_id, socio_id)
+        ingresos = listar_de_socio(db, usuario.gimnasio_id, socio_id, desde, hasta)
     except SocioNoEncontrado as error:
         raise HTTPException(status_code=404, detail="El socio no existe") from error
     return _armar(db, usuario.gimnasio_id, ingresos)

@@ -63,7 +63,7 @@ const navItems: {
   {
     id: "config",
     label: "Config",
-    to: "/mobile/dashboard",
+    to: "/mobile/configuracion",
     icon: (
       <>
         <ellipse cx="12" cy="12" rx="3" ry="3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

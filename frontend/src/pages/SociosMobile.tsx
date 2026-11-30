@@ -1,14 +1,23 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { api, fecha, type Socio } from "../api";
 import MarcoMobile from "../components/MarcoMobile";
 
 const filtros = ["Todos", "Activos", "Inactivos", "En riesgo"] as const;
+type Filtro = (typeof filtros)[number];
+
+function filtroDe(params: URLSearchParams): Filtro {
+  if (params.get("segmento") === "En riesgo") return "En riesgo";
+  if (params.get("estado") === "Inactivo") return "Inactivos";
+  if (params.get("estado") === "Activo") return "Activos";
+  return "Todos";
+}
 
 export default function SociosMobile() {
+  const [params, setParams] = useSearchParams();
+  const filtro = filtroDe(params);
   const [socios, setSocios] = useState<Socio[]>([]);
   const [busqueda, setBusqueda] = useState("");
-  const [filtro, setFiltro] = useState<(typeof filtros)[number]>("Todos");
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -26,6 +35,17 @@ export default function SociosMobile() {
     if (filtro === "En riesgo") return socio.categoria_riesgo === "En riesgo";
     return true;
   });
+  const ordenados = [...visibles].sort((a, b) => {
+    if (filtro !== "En riesgo") return 0;
+    return (b.score ?? -1) - (a.score ?? -1);
+  });
+
+  function elegir(item: Filtro) {
+    if (item === "Activos") setParams({ estado: "Activo" });
+    else if (item === "Inactivos") setParams({ estado: "Inactivo" });
+    else if (item === "En riesgo") setParams({ segmento: "En riesgo" });
+    else setParams({});
+  }
 
   return (
     <MarcoMobile active="socios">
@@ -46,7 +66,7 @@ export default function SociosMobile() {
           <button
             key={item}
             type="button"
-            onClick={() => setFiltro(item)}
+            onClick={() => elegir(item)}
             className={`h-9 shrink-0 px-4 font-['Outfit'] text-[14px] font-[500] ${
               filtro === item ? "bg-[#0a0a0a] text-white" : "border border-solid border-[#e2e8f0] bg-white text-[#475569]"
             }`}
@@ -59,7 +79,7 @@ export default function SociosMobile() {
       {visibles.length === 0 ? (
         <span className="font-['Outfit'] text-[14px] text-[#64748b]">No hay socios para mostrar.</span>
       ) : (
-        visibles.map((socio) => (
+        ordenados.map((socio) => (
           <Link
             key={socio.id}
             to={`/mobile/socios/${socio.id}`}
@@ -80,6 +100,7 @@ export default function SociosMobile() {
               {socio.estado_cuenta}
               {socio.score !== null ? ` · score ${socio.score}/10` : ""}
               {socio.categoria_riesgo ? ` · ${socio.categoria_riesgo}` : ""}
+              {socio.tendencia ? ` · ${socio.tendencia}` : ""}
             </span>
           </Link>
         ))

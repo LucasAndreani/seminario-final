@@ -9,7 +9,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
 
-  if (leerSesion()) return <Navigate to="/socios" replace />;
+  if (leerSesion()) return <Navigate to="/dashboard" replace />;
 
   async function enviar(event: FormEvent) {
     event.preventDefault();
@@ -17,7 +17,7 @@ export default function Login() {
     setError("");
     try {
       await ingresar(nombreUsuario, password);
-      navigate("/socios");
+      navigate("/dashboard");
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "No se pudo ingresar");
     } finally {

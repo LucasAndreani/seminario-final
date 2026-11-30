@@ -9,6 +9,7 @@ export default function DashboardMobile2() {
         rutaSocio={(id) => `/mobile/socios/${id}`}
         rutaAlta="/socios"
         rutaListado="/mobile/socios"
+        rutaVencimientos="/mobile/vencimientos"
       />
     </MarcoMobile>
   );

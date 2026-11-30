@@ -61,12 +61,14 @@ export type Dashboard = {
   vencidos: number;
   monto_vencido: string;
   ingresos: {
-    proyectado: string;
+    proyectado: string | null;
     cobrado: string;
     socios_cobrados: number;
     pendiente: string;
     socios_pendientes: number;
     porcentaje: number;
+    ajustada: boolean;
+    aviso: string | null;
     por_plan: PlanIngreso[];
   };
   alertas: { socio_id: number; nombre: string; detalle: string; score: number }[];
@@ -80,10 +82,13 @@ export type PuntoRetencion = {
 
 export type Metricas = {
   periodo: string;
+  rango_desde: string;
+  rango_hasta: string;
   checkins: number;
   checkins_variacion: number | null;
   retencion: number | null;
   retencion_variacion: number | null;
+  alerta_retencion: string | null;
   ocupacion_pico: number | null;
   ocupacion_variacion: number | null;
   socios_activos: number;
@@ -92,8 +97,45 @@ export type Metricas = {
   horas: string[];
   celdas: number[][];
   retencion_meses: PuntoRetencion[];
-  umbral_retencion: number;
-  meses_bajo_umbral: string[];
+};
+
+export type FactorScore = {
+  factor: string;
+  aporte: string;
+  detalle: string | null;
+};
+
+export type MensajeReactivacion = {
+  id: number;
+  texto: string;
+  fecha_generacion: string;
+};
+
+export type ScoreDetalle = {
+  valor: number | null;
+  categoria: string | null;
+  tendencia: string | null;
+  factores: FactorScore[];
+  mensaje: MensajeReactivacion | null;
+};
+
+export type Contacto = {
+  id: number;
+  fecha: string;
+  canal: string;
+  respondio: boolean;
+  observacion: string | null;
+  usuario: string;
+};
+
+export type Vencimiento = {
+  socio_id: number;
+  nombre: string;
+  apellido: string;
+  dni: string;
+  fecha_vencimiento: string;
+  monto: string;
+  estado_cuenta: string;
 };
 
 export type TipoMembresia = {
@@ -193,6 +235,29 @@ export async function ingresar(nombreUsuario: string, password: string) {
   guardarSesion({ token, nombre_usuario: usuario.nombre_usuario, rol: usuario.rol });
 }
 
+export async function descargar(path: string, nombre: string) {
+  const sesion = leerSesion();
+  const response = await fetch(`/api${path}`, {
+    headers: sesion ? { Authorization: `Bearer ${sesion.token}` } : {},
+  });
+  if (response.status === 401) {
+    cerrarSesion();
+    window.location.assign("/login");
+    throw new Error("La sesión venció");
+  }
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    throw new Error(mensajeError(body));
+  }
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const enlace = document.createElement("a");
+  enlace.href = url;
+  enlace.download = nombre;
+  enlace.click();
+  URL.revokeObjectURL(url);
+}
+
 export function fecha(valor: string | null) {
   if (!valor) return "—";
   const [anio, mes, dia] = valor.split("-");
@@ -217,10 +282,10 @@ export function tasa(valor: number | null) {
   return `${valor.toLocaleString("es-AR", { maximumFractionDigits: 1 })}%`;
 }
 
-export function cambio(valor: number | null) {
-  if (valor === null) return "sin mes anterior";
+export function cambio(valor: number | null, referencia = "mes anterior") {
+  if (valor === null) return `sin ${referencia}`;
   const signo = valor > 0 ? "+" : "";
-  return `${signo}${valor.toLocaleString("es-AR", { maximumFractionDigits: 1 })}% vs mes anterior`;
+  return `${signo}${valor.toLocaleString("es-AR", { maximumFractionDigits: 1 })}% vs ${referencia}`;
 }
 
 export function fechaHora(valor: string | null) {

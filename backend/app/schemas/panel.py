@@ -1,3 +1,4 @@
+from datetime import date
 from decimal import Decimal
 
 from pydantic import BaseModel
@@ -9,12 +10,14 @@ class PlanIngresoOut(BaseModel):
 
 
 class IngresosOut(BaseModel):
-    proyectado: Decimal
+    proyectado: Decimal | None
     cobrado: Decimal
     socios_cobrados: int
     pendiente: Decimal
     socios_pendientes: int
     porcentaje: float
+    ajustada: bool
+    aviso: str | None
     por_plan: list[PlanIngresoOut]
 
 
@@ -48,10 +51,13 @@ class PuntoRetencionOut(BaseModel):
 
 class MetricasOut(BaseModel):
     periodo: str
+    rango_desde: str
+    rango_hasta: str
     checkins: int
     checkins_variacion: float | None
     retencion: float | None
     retencion_variacion: float | None
+    alerta_retencion: str | None
     ocupacion_pico: float | None
     ocupacion_variacion: float | None
     socios_activos: int
@@ -60,8 +66,16 @@ class MetricasOut(BaseModel):
     horas: list[str]
     celdas: list[list[int]]
     retencion_meses: list[PuntoRetencionOut]
-    umbral_retencion: float
-    meses_bajo_umbral: list[str]
+
+
+class VencimientoOut(BaseModel):
+    socio_id: int
+    nombre: str
+    apellido: str
+    dni: str
+    fecha_vencimiento: date
+    monto: Decimal
+    estado_cuenta: str
 
 
 class AsistenciaOut(BaseModel):

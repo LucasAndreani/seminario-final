@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { api, fecha, fechaHora, pesos, textoAsistencia, type Asistencia, type Pago, type Socio } from "../api";
+import { api, fecha, pesos, textoAsistencia, type Asistencia, type Pago, type Socio } from "../api";
 import MarcoMobile from "../components/MarcoMobile";
+import SeguimientoSocio from "../components/SeguimientoSocio";
 
 export default function FichaSocioMobile2() {
   const { id } = useParams();
@@ -9,20 +10,27 @@ export default function FichaSocioMobile2() {
   const [pagos, setPagos] = useState<Pago[]>([]);
   const [asistencias, setAsistencias] = useState<Asistencia[]>([]);
   const [error, setError] = useState("");
+  const [desde, setDesde] = useState("");
+  const [hasta, setHasta] = useState("");
 
   useEffect(() => {
-    Promise.all([
-      api<Socio>(`/socios/${id}`),
-      api<Pago[]>(`/socios/${id}/pagos`),
-      api<Asistencia[]>(`/socios/${id}/asistencias`),
-    ])
-      .then(([ficha, historial, ingresos]) => {
+    Promise.all([api<Socio>(`/socios/${id}`), api<Pago[]>(`/socios/${id}/pagos`)])
+      .then(([ficha, historial]) => {
         setSocio(ficha);
         setPagos(historial);
-        setAsistencias(ingresos);
       })
       .catch((caught) => setError(caught instanceof Error ? caught.message : "Error"));
   }, [id]);
+
+  useEffect(() => {
+    const query = new URLSearchParams();
+    if (desde) query.set("desde", desde);
+    if (hasta) query.set("hasta", hasta);
+    const suffix = query.toString() ? `?${query}` : "";
+    api<Asistencia[]>(`/socios/${id}/asistencias${suffix}`)
+      .then(setAsistencias)
+      .catch((caught) => setError(caught instanceof Error ? caught.message : "Error"));
+  }, [id, desde, hasta]);
 
   return (
     <MarcoMobile active="socios">
@@ -59,6 +67,16 @@ export default function FichaSocioMobile2() {
           </Bloque>
           <Bloque titulo="Asistencia">
             <Linea etiqueta="Último ingreso" valor={textoAsistencia(socio.dias_sin_asistir, socio.ultima_asistencia)} />
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="font-['Outfit'] text-[11px] uppercase text-[#94a3b8]">Desde</span>
+                <input type="date" value={desde} onChange={(event) => setDesde(event.target.value)} className="h-10 border border-solid border-[#e2e8f0] px-2 font-['Outfit'] text-[13px]" />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="font-['Outfit'] text-[11px] uppercase text-[#94a3b8]">Hasta</span>
+                <input type="date" value={hasta} onChange={(event) => setHasta(event.target.value)} className="h-10 border border-solid border-[#e2e8f0] px-2 font-['Outfit'] text-[13px]" />
+              </label>
+            </div>
             {asistencias.length === 0 ? (
               <span className="font-['Outfit'] text-[13px] text-[#64748b]">Todavía no hay ingresos.</span>
             ) : (
@@ -83,7 +101,9 @@ export default function FichaSocioMobile2() {
               ))
             )}
           </Bloque>
-          <span className="font-['Outfit'] text-[12px] text-[#94a3b8]">Último movimiento {fechaHora(socio.ultima_asistencia)}</span>
+          <Bloque titulo="Score">
+            <SeguimientoSocio socioId={socio.id} />
+          </Bloque>
         </>
       ) : null}
     </MarcoMobile>

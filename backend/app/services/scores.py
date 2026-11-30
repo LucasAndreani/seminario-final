@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import Asistencia, Configuracion, FactorScore, Pago, ScoreRiesgo, Socio
+from app.services.mensajes import sincronizar_mensaje
 from app.models.enums import CategoriaRiesgo, EstadoSocio, TendenciaAsistencia
 
 ZONA = ZoneInfo("America/Argentina/Buenos_Aires")
@@ -104,6 +105,35 @@ def _ultimos(db: Session, gimnasio_id: int) -> dict[int, ScoreRiesgo]:
     return ultimos
 
 
+def _frecuencia(asistencias: list[Asistencia], momento: datetime, dia: date) -> tuple[int, int, Decimal, str]:
+    reciente_desde = momento - timedelta(days=14)
+    previo_desde = momento - timedelta(days=28)
+    reciente = 0
+    previo = 0
+    primera: datetime | None = None
+    for item in asistencias:
+        instante = _local(item.fecha_hora)
+        if primera is None or instante < primera:
+            primera = instante
+        if instante >= reciente_desde:
+            reciente += 1
+        elif instante >= previo_desde:
+            previo += 1
+    if not asistencias or primera is None:
+        return reciente, previo, Decimal("0.00"), "Nunca asistió"
+    semanas = max(Decimal(1), Decimal((dia - primera.date()).days) / Decimal(7))
+    promedio = (Decimal(len(asistencias)) / semanas).quantize(Decimal("0.1"))
+    reciente_semanal = Decimal(reciente) / Decimal(2)
+    if len(asistencias) < 4 and promedio < Decimal("0.5"):
+        return reciente, previo, Decimal("0.00"), "Sin rutina previa"
+    if reciente_semanal >= promedio:
+        return reciente, previo, Decimal("0.00"), "Mantiene la frecuencia habitual"
+    caida = (promedio - reciente_semanal) / promedio if promedio else Decimal(0)
+    aporte = (Decimal(3) * min(caida, Decimal(1))).quantize(Decimal("0.01"))
+    detalle = f"Venía {promedio} veces por semana y en las últimas dos semanas vino {reciente}"
+    return reciente, previo, aporte, detalle
+
+
 def _construir(
     socio: Socio,
     asistencias: list[Asistencia],
@@ -114,8 +144,8 @@ def _construir(
     dia = _local(momento).date()
     ultima = max((item.fecha_hora for item in asistencias), default=None)
     dias = dias_sin_asistir(socio.fecha_alta, ultima, dia)
-    ratio = min(Decimal(dias) / Decimal(umbral * 2), Decimal(1))
-    aporte_falta = (Decimal(1) + Decimal(6) * ratio).quantize(Decimal("0.01"))
+    reciente, previo, aporte_frecuencia, detalle_frecuencia = _frecuencia(asistencias, momento, dia)
+    aporte_falta = (Decimal(4) * min(Decimal(dias) / Decimal(umbral * 2), Decimal(1))).quantize(Decimal("0.01"))
     cuenta = estado_cuenta(vencimiento, dia)
     if cuenta == "Al día":
         aporte_pago = Decimal("0.00")
@@ -125,31 +155,23 @@ def _construir(
         aporte_pago = Decimal("3.00")
     else:
         aporte_pago = Decimal("2.00")
-    valor = int((aporte_falta + aporte_pago).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+    base = aporte_falta + aporte_pago
+    if dias >= umbral:
+        base = max(base, Decimal(6))
+    valor = int((base + aporte_frecuencia).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
     valor = min(10, max(1, valor))
     if socio.estado == EstadoSocio.INACTIVO.value:
         categoria = CategoriaRiesgo.INACTIVO.value
-    elif valor >= 6:
+    elif dias >= umbral or valor >= 6:
         categoria = CategoriaRiesgo.EN_RIESGO.value
     else:
         categoria = CategoriaRiesgo.ACTIVO.value
-    reciente_desde = momento - timedelta(days=14)
-    previo_desde = momento - timedelta(days=28)
-    reciente = 0
-    previo = 0
-    for item in asistencias:
-        instante = _local(item.fecha_hora)
-        if instante >= reciente_desde:
-            reciente += 1
-        elif instante >= previo_desde:
-            previo += 1
     if reciente > previo:
         tendencia = TendenciaAsistencia.SUBIENDO.value
     elif reciente < previo:
         tendencia = TendenciaAsistencia.BAJANDO.value
     else:
         tendencia = TendenciaAsistencia.ESTABLE.value
-    detalle = texto_asistencia(socio.fecha_alta, ultima, dia)
     return ScoreRiesgo(
         socio_id=socio.id,
         valor=valor,
@@ -157,13 +179,14 @@ def _construir(
         tendencia=tendencia,
         fecha_calculo=momento,
         factores=[
-            FactorScore(factor="inasistencia", aporte=aporte_falta, detalle=detalle),
+            FactorScore(factor="inasistencia", aporte=aporte_falta, detalle=texto_asistencia(socio.fecha_alta, ultima, dia)),
             FactorScore(factor="pago", aporte=aporte_pago, detalle=cuenta),
+            FactorScore(factor="frecuencia", aporte=aporte_frecuencia, detalle=detalle_frecuencia),
         ],
     )
 
 
-def asegurar_scores(db: Session, gimnasio_id: int) -> dict[int, ScoreRiesgo]:
+def asegurar_scores(db: Session, gimnasio_id: int, *, forzar: bool = False) -> dict[int, ScoreRiesgo]:
     momento = ahora()
     umbral = _umbral(db, gimnasio_id)
     socios = list(db.scalars(select(Socio).where(Socio.gimnasio_id == gimnasio_id)).all())
@@ -178,10 +201,13 @@ def asegurar_scores(db: Session, gimnasio_id: int) -> dict[int, ScoreRiesgo]:
     guardados = _ultimos(db, gimnasio_id)
     limite = momento - timedelta(hours=24)
     for socio in socios:
-        actual = guardados.get(socio.id)
-        if actual is not None and _local(actual.fecha_calculo) >= limite:
+        anterior = guardados.get(socio.id)
+        if not forzar and anterior is not None and _local(anterior.fecha_calculo) >= limite:
             continue
-        db.add(_construir(socio, por_socio[socio.id], vencimientos.get(socio.id), umbral, momento))
+        nuevo = _construir(socio, por_socio[socio.id], vencimientos.get(socio.id), umbral, momento)
+        db.add(nuevo)
+        db.flush()
+        sincronizar_mensaje(db, socio, nuevo, anterior, por_socio[socio.id])
     db.commit()
     return _ultimos(db, gimnasio_id)
 
@@ -192,7 +218,42 @@ def recalcular_socio(db: Session, gimnasio_id: int, socio_id: int) -> None:
     socio = db.scalar(select(Socio).where(Socio.id == socio_id, Socio.gimnasio_id == gimnasio_id))
     if socio is None:
         return
+    anterior = _ultimos(db, gimnasio_id).get(socio_id)
     asistencias = list(db.scalars(select(Asistencia).where(Asistencia.socio_id == socio_id)).all())
     vencimiento = db.scalar(select(func.max(Pago.fecha_vencimiento)).where(Pago.socio_id == socio_id))
-    db.add(_construir(socio, asistencias, vencimiento, umbral, momento))
+    nuevo = _construir(socio, asistencias, vencimiento, umbral, momento)
+    db.add(nuevo)
+    db.flush()
+    sincronizar_mensaje(db, socio, nuevo, anterior, asistencias)
     db.commit()
+
+
+def guardar_umbral(db: Session, gimnasio_id: int, dias: int) -> int:
+    if dias < 1:
+        raise ValueError
+    fila = db.scalar(
+        select(Configuracion).where(
+            Configuracion.gimnasio_id == gimnasio_id,
+            Configuracion.clave == CLAVE_UMBRAL,
+        )
+    )
+    if fila is None:
+        fila = Configuracion(gimnasio_id=gimnasio_id, clave=CLAVE_UMBRAL, valor=str(dias))
+        db.add(fila)
+    else:
+        fila.valor = str(dias)
+    db.commit()
+    asegurar_scores(db, gimnasio_id, forzar=True)
+    return dias
+
+
+def recalcular_gimnasios(*, forzar: bool = True) -> None:
+    from app.core.database import SessionLocal
+    from app.models import Gimnasio
+
+    db = SessionLocal()
+    try:
+        for gimnasio_id in db.scalars(select(Gimnasio.id)).all():
+            asegurar_scores(db, gimnasio_id, forzar=forzar)
+    finally:
+        db.close()

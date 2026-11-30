@@ -12,6 +12,8 @@ import SociosMobile from "./pages/SociosMobile";
 import DashboardMobile2 from "./pages/DashboardMobile2";
 import Asistencia from "./pages/Asistencia";
 import AsistenciaMobile from "./pages/AsistenciaMobile";
+import Vencimientos, { VencimientosMobile } from "./pages/Vencimientos";
+import Configuracion, { ConfiguracionMobile } from "./pages/Configuracion";
 
 function RequireAuth() {
   const [estado, setEstado] = useState<"revisando" | "ok" | "no">("revisando");
@@ -40,18 +42,22 @@ function App() {
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route element={<RequireAuth />}>
-            <Route path="/" element={<Navigate to="/socios" replace />} />
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="/dashboard" element={<DashboardOperativo />} />
             <Route path="/socios" element={<ListadoDeSocios />} />
             <Route path="/socios/:id" element={<FichaDelSocio />} />
+            <Route path="/vencimientos" element={<Vencimientos />} />
+            <Route path="/configuracion" element={<Configuracion />} />
             <Route path="/metricas" element={<M_TricasAvanzadas />} />
             <Route path="/asistencia" element={<Asistencia />} />
             <Route path="/mobile/dashboard" element={<DashboardMobile2 />} />
             <Route path="/mobile/socios" element={<SociosMobile />} />
             <Route path="/mobile/socios/:id" element={<FichaSocioMobile2 />} />
+            <Route path="/mobile/vencimientos" element={<VencimientosMobile />} />
+            <Route path="/mobile/configuracion" element={<ConfiguracionMobile />} />
             <Route path="/mobile/metricas" element={<M_TricasMobile />} />
             <Route path="/mobile/asistencia" element={<AsistenciaMobile />} />
-            <Route path="*" element={<Navigate to="/socios" replace />} />
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Route>
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>

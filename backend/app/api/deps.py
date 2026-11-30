@@ -35,3 +35,9 @@ def require_staff(usuario: Usuario = Depends(get_current_user)) -> Usuario:
     if usuario.rol not in _ROLES_PANEL:
         raise HTTPException(status_code=403, detail="No tiene permiso para esta operación")
     return usuario
+
+
+def require_admin(usuario: Usuario = Depends(require_staff)) -> Usuario:
+    if usuario.rol != Rol.ADMINISTRADOR.value:
+        raise HTTPException(status_code=403, detail="Solo el administrador puede hacer esta operación")
+    return usuario
