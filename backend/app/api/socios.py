@@ -1,3 +1,5 @@
+from datetime import date
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
@@ -11,6 +13,7 @@ from app.schemas.socios import (
     TipoMembresiaCreate,
     TipoMembresiaOut,
 )
+from app.services.scores import asegurar_scores, dias_sin_asistir, mapa_ultimas
 from app.services.socios import (
     ContactoRequerido,
     DniDuplicado,
@@ -21,13 +24,22 @@ from app.services.socios import (
     crear_tipo_membresia,
     listar_socios,
     listar_tipos_membresia,
+    mapa_vencimientos,
     obtener_socio,
 )
 
 router = APIRouter(tags=["socios"])
 
 
-def _socio_out(socio: Socio) -> SocioOut:
+def _cuenta(vencimiento: date | None) -> str:
+    if vencimiento is None:
+        return "Sin pagos"
+    if vencimiento < date.today():
+        return "Vencido"
+    return "Al día"
+
+
+def _socio_out(socio: Socio, vencimiento: date | None, score, ultima) -> SocioOut:
     return SocioOut(
         id=socio.id,
         nombre=socio.nombre,
@@ -39,7 +51,27 @@ def _socio_out(socio: Socio) -> SocioOut:
         estado=socio.estado,
         tipo_membresia_id=socio.tipo_membresia_id,
         tipo_membresia_nombre=socio.tipo_membresia.nombre,
+        importe_mensual=socio.tipo_membresia.importe_mensual,
+        fecha_vencimiento=vencimiento,
+        estado_cuenta=_cuenta(vencimiento),
+        score=None if score is None else score.valor,
+        categoria_riesgo=None if score is None else score.categoria,
+        tendencia=None if score is None else score.tendencia,
+        dias_sin_asistir=dias_sin_asistir(socio.fecha_alta, ultima),
+        ultima_asistencia=ultima,
     )
+
+
+def _socios_out(db: Session, socios: list[Socio]) -> list[SocioOut]:
+    if not socios:
+        return []
+    scores = asegurar_scores(db, socios[0].gimnasio_id)
+    ultimas = mapa_ultimas(db, socios[0].gimnasio_id)
+    fechas = mapa_vencimientos(db, [socio.id for socio in socios])
+    return [
+        _socio_out(socio, fechas.get(socio.id), scores.get(socio.id), ultimas.get(socio.id))
+        for socio in socios
+    ]
 
 
 @router.post("/tipos-membresia", response_model=TipoMembresiaOut)
@@ -81,7 +113,7 @@ def alta_socio(
         socio = crear_socio(db, usuario.gimnasio_id, body)
     except (MembresiaInvalida, DniDuplicado) as error:
         raise _error_de_socio(error) from error
-    return _socio_out(socio)
+    return _socios_out(db, [socio])[0]
 
 
 @router.get("/socios", response_model=list[SocioOut])
@@ -89,7 +121,7 @@ def listado_socios(
     db: Session = Depends(get_db),
     usuario: Usuario = Depends(require_staff),
 ) -> list[SocioOut]:
-    return [_socio_out(socio) for socio in listar_socios(db, usuario.gimnasio_id)]
+    return _socios_out(db, listar_socios(db, usuario.gimnasio_id))
 
 
 @router.get("/socios/{socio_id}", response_model=SocioOut)
@@ -102,7 +134,7 @@ def ficha_socio(
         socio = obtener_socio(db, usuario.gimnasio_id, socio_id)
     except SocioNoEncontrado as error:
         raise _error_de_socio(error) from error
-    return _socio_out(socio)
+    return _socios_out(db, [socio])[0]
 
 
 @router.patch("/socios/{socio_id}", response_model=SocioOut)
@@ -116,4 +148,4 @@ def modificar_socio(
         socio = actualizar_socio(db, usuario.gimnasio_id, socio_id, body)
     except (MembresiaInvalida, DniDuplicado, SocioNoEncontrado, ContactoRequerido) as error:
         raise _error_de_socio(error) from error
-    return _socio_out(socio)
+    return _socios_out(db, [socio])[0]

@@ -1,9 +1,9 @@
 from datetime import date
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
 
-from app.models import Socio, TipoMembresia
+from app.models import Pago, Socio, TipoMembresia
 from app.models.enums import EstadoSocio
 from app.schemas.socios import SocioCreate, SocioUpdate, TipoMembresiaCreate
 
@@ -119,7 +119,21 @@ def actualizar_socio(db: Session, gimnasio_id: int, socio_id: int, datos: SocioU
         db.rollback()
         raise ContactoRequerido
     db.commit()
+    from app.services.scores import recalcular_socio
+
+    recalcular_socio(db, gimnasio_id, socio.id)
     return obtener_socio(db, gimnasio_id, socio.id)
+
+
+def mapa_vencimientos(db: Session, socio_ids: list[int]) -> dict[int, date]:
+    if not socio_ids:
+        return {}
+    filas = db.execute(
+        select(Pago.socio_id, func.max(Pago.fecha_vencimiento))
+        .where(Pago.socio_id.in_(socio_ids))
+        .group_by(Pago.socio_id)
+    ).all()
+    return {socio_id: vencimiento for socio_id, vencimiento in filas}
 
 
 def listar_socios(db: Session, gimnasio_id: int) -> list[Socio]:

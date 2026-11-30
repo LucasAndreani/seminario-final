@@ -1,614 +1,305 @@
-import { Link } from "react-router-dom";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { Link, useParams } from "react-router-dom";
+import { api, fecha, fechaHora, pesos, textoAsistencia, type Asistencia, type Pago, type Socio, type TipoMembresia } from "../api";
 import DesktopSidebar from "../components/DesktopSidebar";
 
-function FichaDelSocio() {
+const campo =
+  "h-10 w-full border border-solid border-[#e2e8f0] bg-white px-3 font-['Outfit'] text-[14px] text-[#0f172a] outline-none";
+
+export default function FichaDelSocio() {
+  const { id } = useParams();
+  const [socio, setSocio] = useState<Socio | null>(null);
+  const [pagos, setPagos] = useState<Pago[]>([]);
+  const [asistencias, setAsistencias] = useState<Asistencia[]>([]);
+  const [tipos, setTipos] = useState<TipoMembresia[]>([]);
+  const [error, setError] = useState("");
+  const [editando, setEditando] = useState(false);
+
+  async function cargar() {
+    const [ficha, historial, planes, ingresos] = await Promise.all([
+      api<Socio>(`/socios/${id}`),
+      api<Pago[]>(`/socios/${id}/pagos`),
+      api<TipoMembresia[]>("/tipos-membresia"),
+      api<Asistencia[]>(`/socios/${id}/asistencias`),
+    ]);
+    setSocio(ficha);
+    setPagos(historial);
+    setTipos(planes.filter((plan) => plan.activa));
+    setAsistencias(ingresos);
+  }
+
+  useEffect(() => {
+    cargar().catch((caught) => setError(caught instanceof Error ? caught.message : "Error"));
+  }, [id]);
+
+  if (!socio && !error) {
+    return (
+      <div className="flex h-full w-full items-start">
+        <DesktopSidebar activeItem="socios" />
+        <span className="p-8 font-['Outfit'] text-[14px] text-[#64748b]">Cargando ficha...</span>
+      </div>
+    );
+  }
+
   return (
     <div className="flex h-full w-full items-start">
       <DesktopSidebar activeItem="socios" />
-      <div className="flex flex-col items-start self-stretch bg-[#f4f5f7] flex-1 overflow-auto">
-        <div className="flex w-full items-center justify-between border-b border-solid border-[#e2e8f0] bg-[#ffffff] px-8 py-4 mobile:px-4">
-          <div className="flex items-center gap-3">
-            <Link to="/socios" className="flex items-center">
-              <svg
-                className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#64748b] h-5 w-5"
-                width="1em"
-                height="1em"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M19 12 L5 12"
-                  fill="none"
-                  stroke="rgb(0 0 0)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M12 19 L5 12 L12 5"
-                  fill="none"
-                  stroke="rgb(0 0 0)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </Link>
-            <span className="font-['Outfit'] text-[14px] font-[500] leading-[21px] text-[#64748b]">
-              Socios
-            </span>
-            <span className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#94a3b8]">
-              /
-            </span>
-            <span className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#1e293b]">
-              Ficha del Socio
-            </span>
-          </div>
+      <div className="flex flex-1 flex-col self-stretch overflow-auto bg-[#f4f5f7]">
+        <div className="flex w-full items-center gap-3 border-b border-solid border-[#e2e8f0] bg-white px-8 py-4">
+          <Link to="/socios" className="font-['Outfit'] text-[14px] font-[500] text-[#64748b]">
+            Socios
+          </Link>
+          <span className="font-['Outfit'] text-[14px] text-[#94a3b8]">/</span>
+          <span className="font-['Outfit'] text-[14px] font-[600] text-[#1e293b]">
+            {socio ? `${socio.nombre} ${socio.apellido}` : "Ficha"}
+          </span>
         </div>
-        <div className="flex w-full flex-col items-start gap-6 px-8 py-8 flex-1 mobile:px-4 mobile:py-6">
-          <div className="flex w-full items-center gap-5 mobile:flex-col mobile:items-start">
-            <div className="flex h-16 w-16 flex-none items-center justify-center rounded-[9999px] bg-[#f59e0b] min-w-[64px]">
-              <span className="font-['Outfit'] text-[24px] font-[700] leading-[36px] text-[#ffffff]">
-                JP
-              </span>
-            </div>
-            <div className="flex min-w-0 flex-1 items-start justify-between gap-6 mobile:w-full">
-              <div className="flex flex-col items-start gap-1">
-                <div className="flex items-center gap-3 mobile:flex-wrap">
-                  <span className="font-['Outfit'] text-[24px] font-[700] leading-[36px] text-[#1e293b] mobile:text-[20px] mobile:leading-[30px] mobile:tracking-normal">
-                    Juan Pérez
+        {error || !socio ? (
+          <span className="p-8 font-['Outfit'] text-[14px] text-[#b91c1c]">{error || "El socio no existe"}</span>
+        ) : (
+          <div className="flex w-full flex-col gap-6 px-8 py-8 mobile:px-4">
+            <div className="flex items-center justify-between gap-4 mobile:flex-col mobile:items-start">
+              <div className="flex items-center gap-4">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#0a0a0a]">
+                  <span className="font-['Outfit'] text-[20px] font-[700] text-white">
+                    {socio.nombre[0]}
+                    {socio.apellido[0]}
                   </span>
-                  <div className="flex items-center justify-center rounded-[9999px] bg-[#fef3c7] px-3 py-0.5">
-                    <span className="font-['Outfit'] text-[12px] font-[600] leading-[18px] text-[#d97706]">
-                      En riesgo
-                    </span>
-                  </div>
                 </div>
-                <span className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#64748b]">
-                  Socio desde Enero 2024 · Plan Premium Mensual
-                </span>
-              </div>
-              <div className="flex flex-none flex-col items-end gap-0.5">
-                <span className="font-['Outfit'] text-[12px] font-[500] leading-[18px] text-[#94a3b8]">
-                  PAGOS AL DÍA
-                </span>
-                <span className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#15803d]">
-                  Sí
-                </span>
-              </div>
-            </div>
-          </div>
-          <div className="flex w-full items-start gap-6 flex-1 mobile:flex-col">
-            <div className="flex flex-col items-start gap-6 flex-1">
-              <div className="flex w-full flex-col items-start gap-4 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
-                <span className="font-['Outfit'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
-                  Datos de Contacto
-                </span>
-                <div className="flex w-full flex-col items-start gap-3">
-                  <div className="flex w-full items-center gap-3">
-                    <svg
-                      className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#94a3b8] h-4 w-4"
-                      width="1em"
-                      height="1em"
-                      viewBox="0 0 24 24"
+                <div className="flex flex-col gap-1">
+                  <div className="flex items-center gap-3">
+                    <span className="font-['Outfit'] text-[24px] font-[700] text-[#1e293b]">
+                      {socio.nombre} {socio.apellido}
+                    </span>
+                    <span
+                      className={`rounded-full px-3 py-0.5 font-['Outfit'] text-[12px] font-[600] ${
+                        socio.estado === "Activo" ? "bg-[#dcfce7] text-[#15803d]" : "bg-[#f1f5f9] text-[#64748b]"
+                      }`}
                     >
-                      <path
-                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2"
-                        fill="none"
-                        stroke="rgb(0 0 0)"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M22 6 L12 13 L2 6"
-                        fill="none"
-                        stroke="rgb(0 0 0)"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    <span className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#475569]">
-                      juan.perez@email.com
+                      {socio.estado}
                     </span>
                   </div>
-                  <div className="flex w-full items-center gap-3">
-                    <svg
-                      className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#94a3b8] h-4 w-4"
-                      width="1em"
-                      height="1em"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.8 12.8 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92"
-                        fill="none"
-                        stroke="rgb(0 0 0)"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    <span className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#475569]">
-                      +54 11 5678-9012
-                    </span>
-                  </div>
-                  <div className="flex w-full items-center gap-3">
-                    <svg
-                      className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#94a3b8] h-4 w-4"
-                      width="1em"
-                      height="1em"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0"
-                        fill="none"
-                        stroke="rgb(0 0 0)"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <ellipse
-                        cx="12"
-                        cy="10"
-                        rx="3"
-                        ry="3"
-                        fill="none"
-                        stroke="rgb(0 0 0)"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    <span className="font-['Outfit'] text-[14px] font-[400] leading-[21px] text-[#475569]">
-                      Av. Corrientes 1234, CABA
-                    </span>
-                  </div>
+                  <span className="font-['Outfit'] text-[14px] text-[#64748b]">
+                    Socio desde {fecha(socio.fecha_alta)} · {socio.tipo_membresia_nombre}
+                  </span>
                 </div>
               </div>
-              <div className="flex w-full flex-col items-start gap-4 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
-                <span className="font-['Outfit'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
-                  Membresía
+              <div className="flex flex-col items-end">
+                <span className="font-['Outfit'] text-[12px] font-[500] uppercase text-[#94a3b8]">Cuenta</span>
+                <span
+                  className={`font-['Outfit'] text-[14px] font-[600] ${
+                    socio.estado_cuenta === "Al día" ? "text-[#15803d]" : "text-[#b45309]"
+                  }`}
+                >
+                  {socio.estado_cuenta}
                 </span>
-                <div className="flex w-full items-start gap-6 mobile:flex-col mobile:gap-4">
-                  <div className="flex flex-col items-start gap-1 flex-1">
-                    <span className="font-['Outfit'] text-[12px] font-[500] leading-[18px] text-[#94a3b8]">
-                      TIPO DE PLAN
-                    </span>
-                    <span className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#1e293b]">
-                      Premium Mensual
-                    </span>
-                  </div>
-                  <div className="flex flex-col items-start gap-1 flex-1">
-                    <span className="font-['Outfit'] text-[12px] font-[500] leading-[18px] text-[#94a3b8]">
-                      VENCIMIENTO
-                    </span>
-                    <span className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#1e293b]">
-                      15 Jul 2026
-                    </span>
-                  </div>
-                  <div className="flex flex-col items-start gap-1 flex-1">
-                    <span className="font-['Outfit'] text-[12px] font-[500] leading-[18px] text-[#94a3b8]">
-                      CUOTA MENSUAL
-                    </span>
-                    <span className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#1e293b]">
-                      $40.000
-                    </span>
-                  </div>
-                  <div className="flex flex-col items-start gap-1 flex-1">
-                    <span className="font-['Outfit'] text-[12px] font-[500] leading-[18px] text-[#94a3b8]">
-                      ÚLTIMO PAGO
-                    </span>
-                    <span className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#1e293b]">
-                      1 Jun 2026
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div className="flex w-full flex-col items-start gap-5 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
-                <div className="flex w-full items-center justify-between">
-                  <span className="font-['Outfit'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
-                    Health Score
-                  </span>
-                  <span className="font-['Outfit'] text-[20px] font-[700] leading-[30px] text-[#b91c1c]">
-                    8/10
-                  </span>
-                </div>
-                <div className="flex w-full flex-col items-start gap-3">
-                  <div className="flex w-full flex-col items-start gap-1.5">
-                    <div className="flex w-full items-center justify-between">
-                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
-                        Frecuencia de asistencia
-                      </span>
-                      <span className="font-['Outfit'] text-[13px] font-[600] leading-[19.5px] text-[#ef4444]">
-                        Bajo
-                      </span>
-                    </div>
-                    <div className="flex h-2 w-full flex-none items-start rounded-[9999px] bg-[#f1f5f9]">
-                      <div className="flex h-2 items-start rounded-[9999px] bg-[#ef4444] w-[25%]" />
-                    </div>
-                  </div>
-                  <div className="flex w-full flex-col items-start gap-1.5">
-                    <div className="flex w-full items-center justify-between">
-                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
-                        Regularidad semanal
-                      </span>
-                      <span className="font-['Outfit'] text-[13px] font-[600] leading-[19.5px] text-[#f59e0b]">
-                        Medio
-                      </span>
-                    </div>
-                    <div className="flex h-2 w-full flex-none items-start rounded-[9999px] bg-[#f1f5f9]">
-                      <div className="flex h-2 items-start rounded-[9999px] bg-[#f59e0b] w-[45%]" />
-                    </div>
-                  </div>
-                  <div className="flex w-full flex-col items-start gap-1.5">
-                    <div className="flex w-full items-center justify-between">
-                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
-                        Tendencia últimos 30 días
-                      </span>
-                      <span className="font-['Outfit'] text-[13px] font-[600] leading-[19.5px] text-[#ef4444]">
-                        Negativa
-                      </span>
-                    </div>
-                    <div className="flex h-2 w-full flex-none items-start rounded-[9999px] bg-[#f1f5f9]">
-                      <div className="flex h-2 items-start rounded-[9999px] bg-[#ef4444] w-[20%]" />
-                    </div>
-                  </div>
-                </div>
-                <div className="flex w-full items-start gap-2.5 rounded-none bg-[#fff7ed] px-3.5 py-3.5">
-                  <svg
-                    className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#d97706] h-4 w-4 min-w-[16px] mt-0.5"
-                    width="1em"
-                    height="1em"
-                    viewBox="0 0 24 24"
-                  >
-                    <ellipse
-                      cx="12"
-                      cy="12"
-                      rx="10"
-                      ry="10"
-                      fill="none"
-                      stroke="rgb(0 0 0)"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M12 8 L12 12"
-                      fill="none"
-                      stroke="rgb(0 0 0)"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M12 16 L12.01 16"
-                      fill="none"
-                      stroke="rgb(0 0 0)"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  <span className="font-['Outfit'] text-[13px] font-[400] leading-[20px] text-[#92400e]">
-                    Juan redujo su frecuencia de 4x/semana a 1x en los últimos
-                    30 días. No asiste hace 12 días.
-                  </span>
-                </div>
-                <div className="flex w-full flex-col items-start gap-3">
-                  <span className="font-['Outfit'] text-[13px] font-[600] leading-[19.5px] text-[#475569]">
-                    Check-ins por semana · últimos 3 meses
-                  </span>
-                  <div className="flex w-full items-end">
-                    <svg
-                      className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#171717] w-full h-[100px]"
-                      width="1em"
-                      height="1em"
-                      viewBox="0 0 336 100"
-                    >
-                      <path d="M0 25 L336 25" fill="none" stroke="rgb(241 245 249)" strokeWidth="1" />
-                      <path d="M0 50 L336 50" fill="none" stroke="rgb(241 245 249)" strokeWidth="1" />
-                      <path d="M0 75 L336 75" fill="none" stroke="rgb(241 245 249)" strokeWidth="1" />
-                      <path d="M112 8 L112 96" fill="none" stroke="rgb(226 232 240)" strokeWidth="1" />
-                      <path d="M224 8 L224 96" fill="none" stroke="rgb(226 232 240)" strokeWidth="1" />
-                      <path
-                        d="M14 18 L42 18 L70 18 L98 35.5 L126 35.5 L154 53 L182 53 L210 70.5 L238 70.5 L266 70.5 L294 88 L322 88 L322 100 L14 100 Z"
-                        fill="rgb(185 28 28 / 0.08)"
-                      />
-                      <path
-                        d="M14 18 L42 18 L70 18 L98 35.5 L126 35.5 L154 53 L182 53 L210 70.5 L238 70.5 L266 70.5 L294 88 L322 88"
-                        fill="none"
-                        stroke="rgb(185 28 28)"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <ellipse cx="14" cy="18" rx="3" ry="3" fill="rgb(21 128 61)" />
-                      <ellipse cx="42" cy="18" rx="3" ry="3" fill="rgb(21 128 61)" />
-                      <ellipse cx="70" cy="18" rx="3" ry="3" fill="rgb(21 128 61)" />
-                      <ellipse cx="98" cy="35.5" rx="3" ry="3" fill="rgb(180 83 9)" />
-                      <ellipse cx="126" cy="35.5" rx="3" ry="3" fill="rgb(180 83 9)" />
-                      <ellipse cx="154" cy="53" rx="3" ry="3" fill="rgb(180 83 9)" />
-                      <ellipse cx="182" cy="53" rx="3" ry="3" fill="rgb(180 83 9)" />
-                      <ellipse cx="210" cy="70.5" rx="3" ry="3" fill="rgb(185 28 28)" />
-                      <ellipse cx="238" cy="70.5" rx="3" ry="3" fill="rgb(185 28 28)" />
-                      <ellipse cx="266" cy="70.5" rx="3" ry="3" fill="rgb(185 28 28)" />
-                      <ellipse cx="294" cy="88" rx="3" ry="3" fill="rgb(185 28 28)" />
-                      <ellipse cx="322" cy="88" rx="3" ry="3" fill="rgb(185 28 28)" />
-                    </svg>
-                  </div>
-                  <div className="grid w-full grid-cols-3">
-                    <span className="text-center font-['Outfit'] text-[11px] font-[400] leading-[16.5px] text-[#94a3b8]">
-                      Abril
-                    </span>
-                    <span className="text-center font-['Outfit'] text-[11px] font-[400] leading-[16.5px] text-[#94a3b8]">
-                      Mayo
-                    </span>
-                    <span className="text-center font-['Outfit'] text-[11px] font-[400] leading-[16.5px] text-[#94a3b8]">
-                      Junio
-                    </span>
-                  </div>
-                </div>
               </div>
             </div>
-            <div className="flex flex-col items-start gap-6 flex-1">
-              <div className="flex w-full flex-col items-start gap-5 rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-6 py-6">
-                <div className="flex w-full items-center gap-3">
-                  <div className="flex h-9 w-9 flex-none items-center justify-center rounded-none bg-[#f0fdf4]">
-                    <svg
-                      className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#22c55e] h-5 w-5"
-                      width="1em"
-                      height="1em"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
-                        fill="none"
-                        stroke="rgb(0 0 0)"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                  <span className="font-['Outfit'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
-                    Asistente de Reactivación
-                  </span>
-                </div>
-                <div className="flex w-full items-center gap-2 rounded-none bg-[#f5f5f5] px-3 py-2">
-                  <svg
-                    className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#dc2626] h-4 w-4"
-                    width="1em"
-                    height="1em"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M13 2 L3 14 L12 14 L11 22 L21 10 L12 10 L13 2 Z"
-                      fill="none"
-                      stroke="rgb(0 0 0)"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#b91c1c]">
-                    Mensaje sugerido por IA basado en el perfil del socio
-                  </span>
-                </div>
-                <div className="flex w-full flex-col items-start gap-3">
-                  <span className="font-['Outfit'] text-[13px] font-[600] leading-[19.5px] text-[#475569]">
-                    Borrador del mensaje
-                  </span>
-                  <div className="flex w-full flex-col items-start rounded-none border border-solid border-[#e2e8f0] bg-[#f8fafc] px-4 py-4">
-                    <span className="font-['Outfit'] text-[14px] font-[400] leading-[24px] text-[#334155]">
-                      ¡Hola Juan! Soy Laura del equipo de GymMaximum. Noté
-                      que no te vimos por acá hace 12 días y quería saber
-                      cómo estás.
+
+            <div className="grid grid-cols-2 gap-6 mobile:grid-cols-1">
+              <Tarjeta titulo="Datos de contacto">
+                <Dato etiqueta="DNI" valor={socio.dni} />
+                <Dato etiqueta="Teléfono" valor={socio.telefono ?? "—"} />
+                <Dato etiqueta="Email" valor={socio.email ?? "—"} />
+              </Tarjeta>
+              <Tarjeta titulo="Membresía">
+                <Dato etiqueta="Plan" valor={socio.tipo_membresia_nombre} />
+                <Dato etiqueta="Cuota" valor={pesos(socio.importe_mensual)} />
+                <Dato etiqueta="Vencimiento" valor={fecha(socio.fecha_vencimiento)} />
+              </Tarjeta>
+            </div>
+
+            <Tarjeta titulo="Editar socio">
+              {editando ? (
+                <EditarSocio
+                  socio={socio}
+                  tipos={tipos}
+                  onGuardar={async (datos) => {
+                    await api(`/socios/${socio.id}`, { method: "PATCH", body: JSON.stringify(datos) });
+                    setEditando(false);
+                    await cargar();
+                  }}
+                  onError={setError}
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setEditando(true)}
+                  className="h-10 w-fit border border-solid border-[#0a0a0a] px-4 font-['Outfit'] text-[14px] font-[600]"
+                >
+                  Modificar datos
+                </button>
+              )}
+            </Tarjeta>
+
+            <Tarjeta titulo="Pagos">
+              <NuevoPago
+                onCrear={async (datos) => {
+                  await api(`/socios/${socio.id}/pagos`, { method: "POST", body: JSON.stringify(datos) });
+                  await cargar();
+                }}
+                onError={setError}
+              />
+              {pagos.length === 0 ? (
+                <span className="font-['Outfit'] text-[14px] text-[#64748b]">Todavía no hay pagos.</span>
+              ) : (
+                pagos.map((pago) => (
+                  <div key={pago.id} className="flex items-center justify-between gap-4 border-t border-solid border-[#f1f5f9] py-3">
+                    <span className="font-['Outfit'] text-[14px] text-[#475569]">
+                      {fecha(pago.fecha_pago)} · {fecha(pago.periodo_desde)} a {fecha(pago.periodo_hasta)}
                     </span>
-                    <span className="font-['Outfit'] text-[14px] font-[400] leading-[24px] text-[#334155] mt-3">
-                      Sé que a veces cuesta retomar la rutina, así que te cuento
-                      que esta semana arrancamos un nuevo ciclo de clases
-                      funcionales en horarios más flexibles. ¿Te gustaría
-                      reservar un lugar?
-                    </span>
-                    <span className="font-['Outfit'] text-[14px] font-[400] leading-[24px] text-[#334155] mt-3">
-                      Si necesitás adaptar tu plan o tenés alguna consulta,
-                      escribime y lo vemos juntos. Te esperamos!
-                    </span>
+                    <span className="font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">{pesos(pago.importe)}</span>
                   </div>
-                </div>
-                <div className="flex w-full flex-col items-start gap-3">
-                  <div className="flex w-full items-center justify-center rounded-none bg-[#22c55e] px-5 py-3 cursor-pointer hover:bg-[#16A34A]">
-                    <div className="flex items-center gap-2.5">
-                      <svg
-                        className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#ffffff] h-5 w-5"
-                        width="1em"
-                        height="1em"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"
-                          fill="rgb(255 255 255)"
-                        />
-                      </svg>
-                      <span className="font-['Outfit'] text-[14px] font-[600] leading-[21px] text-[#ffffff]">
-                        Copiar y Enviar por WhatsApp
+                ))
+              )}
+            </Tarjeta>
+
+            <div className="grid grid-cols-2 gap-6 mobile:grid-cols-1">
+              <Tarjeta titulo="Score">
+                <Dato etiqueta="Valor" valor={socio.score === null ? "—" : `${socio.score}/10`} />
+                <Dato etiqueta="Segmento" valor={socio.categoria_riesgo ?? "—"} />
+                <Dato etiqueta="Tendencia" valor={socio.tendencia ?? "—"} />
+                <Dato etiqueta="Asistencia" valor={textoAsistencia(socio.dias_sin_asistir, socio.ultima_asistencia)} />
+                <Dato etiqueta="Último ingreso" valor={fechaHora(socio.ultima_asistencia)} />
+              </Tarjeta>
+              <Tarjeta titulo="Asistencias">
+                {asistencias.length === 0 ? (
+                  <span className="font-['Outfit'] text-[14px] text-[#64748b]">Todavía no hay ingresos.</span>
+                ) : (
+                  asistencias.map((ingreso) => (
+                    <div key={ingreso.id} className="flex items-center justify-between gap-4 py-2">
+                      <span className="font-['Outfit'] text-[14px] text-[#475569]">
+                        {fecha(ingreso.fecha)} {ingreso.hora}
                       </span>
+                      <span className="font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">{ingreso.area}</span>
                     </div>
-                  </div>
-                  <div className="flex w-full items-center gap-3 mobile:flex-col">
-                    <div className="flex items-center justify-center rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-2.5 flex-1 cursor-pointer hover:bg-[#F8FAFC] mobile:w-full mobile:flex-none">
-                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
-                        Regenerar mensaje
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-center rounded-none border border-solid border-[#e2e8f0] bg-[#ffffff] px-4 py-2.5 flex-1 cursor-pointer hover:bg-[#F8FAFC] mobile:w-full mobile:flex-none">
-                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#475569]">
-                        Editar manualmente
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="flex w-full flex-col items-start gap-4">
-                <span className="font-['Outfit'] text-[16px] font-[600] leading-[24px] text-[#1e293b]">
-                  Últimas Actividades
-                </span>
-                <div className="flex w-full flex-col items-start">
-                  <div className="flex w-full items-start gap-3 border-b border-solid border-[#f1f5f9] py-3">
-                    <div className="flex h-8 w-8 flex-none items-center justify-center rounded-[9999px] bg-[#fef2f2] min-w-[32px]">
-                      <svg
-                        className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#ef4444] h-4 w-4"
-                        width="1em"
-                        height="1em"
-                        viewBox="0 0 24 24"
-                      >
-                        <ellipse
-                          cx="12"
-                          cy="12"
-                          rx="10"
-                          ry="10"
-                          fill="none"
-                          stroke="rgb(0 0 0)"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M15 9 L9 15"
-                          fill="none"
-                          stroke="rgb(0 0 0)"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M9 9 L15 15"
-                          fill="none"
-                          stroke="rgb(0 0 0)"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </div>
-                    <div className="flex flex-col items-start gap-0.5 flex-1">
-                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#1e293b]">
-                        Sin check-in registrado
-                      </span>
-                      <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
-                        Últimos 12 días sin actividad
-                      </span>
-                    </div>
-                    <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
-                      20 Jun
-                    </span>
-                  </div>
-                  <div className="flex w-full items-start gap-3 border-b border-solid border-[#f1f5f9] py-3">
-                    <div className="flex h-8 w-8 flex-none items-center justify-center rounded-[9999px] bg-[#f0fdf4] min-w-[32px]">
-                      <svg
-                        className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#22c55e] h-4 w-4"
-                        width="1em"
-                        height="1em"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          d="M20 6 L9 17 L4 12"
-                          fill="none"
-                          stroke="rgb(0 0 0)"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </div>
-                    <div className="flex flex-col items-start gap-0.5 flex-1">
-                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#1e293b]">
-                        Check-in Musculación
-                      </span>
-                      <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
-                        Ingreso a las 18:30
-                      </span>
-                    </div>
-                    <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
-                      20 Jun
-                    </span>
-                  </div>
-                  <div className="flex w-full items-start gap-3 border-b border-solid border-[#f1f5f9] py-3">
-                    <div className="flex h-8 w-8 flex-none items-center justify-center rounded-[9999px] bg-[#f0fdf4] min-w-[32px]">
-                      <svg
-                        className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#22c55e] h-4 w-4"
-                        width="1em"
-                        height="1em"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          d="M20 6 L9 17 L4 12"
-                          fill="none"
-                          stroke="rgb(0 0 0)"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </div>
-                    <div className="flex flex-col items-start gap-0.5 flex-1">
-                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#1e293b]">
-                        Clase Funcional
-                      </span>
-                      <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
-                        Asistencia confirmada
-                      </span>
-                    </div>
-                    <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
-                      14 Jun
-                    </span>
-                  </div>
-                  <div className="flex w-full items-start gap-3 py-3">
-                    <div className="flex h-8 w-8 flex-none items-center justify-center rounded-[9999px] bg-[#f5f5f5] min-w-[32px]">
-                      <svg
-                        className="font-['Outfit'] text-[14px] font-[400] leading-[20px] text-[#dc2626] h-4 w-4"
-                        width="1em"
-                        height="1em"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          d="M12 1 L12 23"
-                          fill="none"
-                          stroke="rgb(0 0 0)"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
-                          fill="none"
-                          stroke="rgb(0 0 0)"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </div>
-                    <div className="flex flex-col items-start gap-0.5 flex-1">
-                      <span className="font-['Outfit'] text-[13px] font-[500] leading-[19.5px] text-[#1e293b]">
-                        Pago cuota Junio
-                      </span>
-                      <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
-                        Débito automático procesado
-                      </span>
-                    </div>
-                    <span className="font-['Outfit'] text-[12px] font-[400] leading-[18px] text-[#94a3b8]">
-                      1 Jun
-                    </span>
-                  </div>
-                </div>
-              </div>
+                  ))
+                )}
+              </Tarjeta>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
 }
 
-export default FichaDelSocio;
+function Tarjeta({ titulo, children }: { titulo: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-4 border border-solid border-[#e2e8f0] bg-white px-6 py-6">
+      <span className="font-['Outfit'] text-[16px] font-[600] text-[#1e293b]">{titulo}</span>
+      {children}
+    </div>
+  );
+}
+
+function Dato({ etiqueta, valor }: { etiqueta: string; valor: string }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <span className="font-['Outfit'] text-[12px] font-[500] uppercase text-[#94a3b8]">{etiqueta}</span>
+      <span className="font-['Outfit'] text-[14px] font-[600] text-[#1e293b]">{valor}</span>
+    </div>
+  );
+}
+
+function EditarSocio({
+  socio,
+  tipos,
+  onGuardar,
+  onError,
+}: {
+  socio: Socio;
+  tipos: TipoMembresia[];
+  onGuardar: (datos: Record<string, string | number>) => Promise<void>;
+  onError: (mensaje: string) => void;
+}) {
+  const [nombre, setNombre] = useState(socio.nombre);
+  const [apellido, setApellido] = useState(socio.apellido);
+  const [dni, setDni] = useState(socio.dni);
+  const [telefono, setTelefono] = useState(socio.telefono ?? "");
+  const [email, setEmail] = useState(socio.email ?? "");
+  const [tipoId, setTipoId] = useState(String(socio.tipo_membresia_id));
+  const [estado, setEstado] = useState(socio.estado);
+
+  async function guardar(event: FormEvent) {
+    event.preventDefault();
+    try {
+      await onGuardar({
+        nombre,
+        apellido,
+        dni,
+        telefono,
+        email,
+        tipo_membresia_id: Number(tipoId),
+        estado,
+      });
+    } catch (caught) {
+      onError(caught instanceof Error ? caught.message : "No se pudo guardar");
+    }
+  }
+
+  return (
+    <form onSubmit={guardar} className="grid grid-cols-2 gap-3 mobile:grid-cols-1">
+      <input value={nombre} onChange={(event) => setNombre(event.target.value)} className={campo} />
+      <input value={apellido} onChange={(event) => setApellido(event.target.value)} className={campo} />
+      <input value={dni} onChange={(event) => setDni(event.target.value)} className={campo} />
+      <input value={telefono} onChange={(event) => setTelefono(event.target.value)} placeholder="Teléfono" className={campo} />
+      <input value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Email" className={campo} />
+      <select value={tipoId} onChange={(event) => setTipoId(event.target.value)} className={campo}>
+        {tipos.map((tipo) => (
+          <option key={tipo.id} value={tipo.id}>
+            {tipo.nombre}
+          </option>
+        ))}
+      </select>
+      <select value={estado} onChange={(event) => setEstado(event.target.value)} className={campo}>
+        <option value="Activo">Activo</option>
+        <option value="Inactivo">Inactivo</option>
+      </select>
+      <button type="submit" className="h-10 bg-[#0a0a0a] font-['Outfit'] text-[14px] font-[600] text-white">
+        Guardar cambios
+      </button>
+    </form>
+  );
+}
+
+function NuevoPago({
+  onCrear,
+  onError,
+}: {
+  onCrear: (datos: Record<string, string>) => Promise<void>;
+  onError: (mensaje: string) => void;
+}) {
+  const hoy = new Date().toISOString().slice(0, 10);
+  const [importe, setImporte] = useState("");
+  const [fechaPago, setFechaPago] = useState(hoy);
+  const [desde, setDesde] = useState(hoy);
+  const [hasta, setHasta] = useState(hoy);
+
+  async function crear(event: FormEvent) {
+    event.preventDefault();
+    try {
+      await onCrear({
+        importe,
+        fecha_pago: fechaPago,
+        periodo_desde: desde,
+        periodo_hasta: hasta,
+      });
+      setImporte("");
+    } catch (caught) {
+      onError(caught instanceof Error ? caught.message : "No se pudo registrar el pago");
+    }
+  }
+
+  return (
+    <form onSubmit={crear} className="grid grid-cols-4 gap-3 mobile:grid-cols-1">
+      <input value={importe} onChange={(event) => setImporte(event.target.value)} placeholder="Importe" className={campo} />
+      <input type="date" value={fechaPago} onChange={(event) => setFechaPago(event.target.value)} className={campo} />
+      <input type="date" value={desde} onChange={(event) => setDesde(event.target.value)} className={campo} />
+      <input type="date" value={hasta} onChange={(event) => setHasta(event.target.value)} className={campo} />
+      <button type="submit" className="h-10 bg-[#0a0a0a] font-['Outfit'] text-[14px] font-[600] text-white">
+        Registrar pago
+      </button>
+    </form>
+  );
+}

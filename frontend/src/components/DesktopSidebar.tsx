@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { cerrarSesion, leerSesion } from "../api";
 
 type NavItem = "dashboard" | "socios" | "asistencia" | "reportes" | "config";
 
@@ -75,6 +76,11 @@ const navItems: {
 ];
 
 export default function DesktopSidebar({ activeItem }: DesktopSidebarProps) {
+  const navigate = useNavigate();
+  const sesion = leerSesion();
+  const iniciales = (sesion?.nombre_usuario ?? "GM").slice(0, 2).toUpperCase();
+  const rol = sesion?.rol === "recepcionista" ? "Recepcionista" : "Administrador";
+
   return (
     <div className="flex w-64 flex-none flex-col items-start justify-between self-stretch bg-[#0a0a0a] px-4 py-6 mobile:hidden">
       <div className="flex w-full flex-col items-start gap-8">
@@ -124,16 +130,23 @@ export default function DesktopSidebar({ activeItem }: DesktopSidebarProps) {
       <div className="flex w-full items-center gap-3 border-t border-solid border-[#262626] px-2 pt-4">
         <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[9999px] bg-[#dc2626]">
           <span className="font-['Outfit'] text-[14px] font-[700] leading-[20px] text-[#ffffff]">
-            LA
+            {iniciales}
           </span>
         </div>
-        <div className="flex flex-col items-start">
+        <div className="flex min-w-0 flex-col items-start">
           <span className="font-['Outfit'] text-[14px] font-[600] leading-[20px] text-[#ffffff]">
-            Lucas Andreani
+            {sesion?.nombre_usuario ?? "Sin sesión"}
           </span>
-          <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#a3a3a3]">
-            Administrador
-          </span>
+          <button
+            type="button"
+            onClick={() => {
+              cerrarSesion();
+              navigate("/login");
+            }}
+            className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#a3a3a3]"
+          >
+            {rol} · Salir
+          </button>
         </div>
       </div>
     </div>

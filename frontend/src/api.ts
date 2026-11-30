@@ -1,0 +1,240 @@
+export type Sesion = {
+  token: string;
+  nombre_usuario: string;
+  rol: string;
+};
+
+export type Socio = {
+  id: number;
+  nombre: string;
+  apellido: string;
+  dni: string;
+  telefono: string | null;
+  email: string | null;
+  fecha_alta: string;
+  estado: string;
+  tipo_membresia_id: number;
+  tipo_membresia_nombre: string;
+  importe_mensual: string;
+  fecha_vencimiento: string | null;
+  estado_cuenta: string;
+  score: number | null;
+  categoria_riesgo: string | null;
+  tendencia: string | null;
+  dias_sin_asistir: number;
+  ultima_asistencia: string | null;
+};
+
+export type Asistencia = {
+  id: number;
+  socio_id: number;
+  nombre: string;
+  apellido: string;
+  dni: string;
+  fecha: string;
+  hora: string;
+  area: string;
+  estado: string;
+  score: number;
+};
+
+export type Diario = {
+  fecha: string;
+  total: number;
+  ingresos: Asistencia[];
+};
+
+export type PlanIngreso = {
+  nombre: string;
+  importe: string;
+};
+
+export type Dashboard = {
+  periodo: string;
+  retencion: number | null;
+  retencion_variacion: number | null;
+  activos: number;
+  activos_variacion: number | null;
+  en_riesgo: number;
+  inactivos: number;
+  inactivos_variacion: number | null;
+  vencidos: number;
+  monto_vencido: string;
+  ingresos: {
+    proyectado: string;
+    cobrado: string;
+    socios_cobrados: number;
+    pendiente: string;
+    socios_pendientes: number;
+    porcentaje: number;
+    por_plan: PlanIngreso[];
+  };
+  alertas: { socio_id: number; nombre: string; detalle: string; score: number }[];
+};
+
+export type PuntoRetencion = {
+  mes: string;
+  corto: string;
+  tasa: number | null;
+};
+
+export type Metricas = {
+  periodo: string;
+  checkins: number;
+  checkins_variacion: number | null;
+  retencion: number | null;
+  retencion_variacion: number | null;
+  ocupacion_pico: number | null;
+  ocupacion_variacion: number | null;
+  socios_activos: number;
+  socios_variacion: number | null;
+  dias: string[];
+  horas: string[];
+  celdas: number[][];
+  retencion_meses: PuntoRetencion[];
+  umbral_retencion: number;
+  meses_bajo_umbral: string[];
+};
+
+export type TipoMembresia = {
+  id: number;
+  nombre: string;
+  importe_mensual: string;
+  activa: boolean;
+};
+
+export type Pago = {
+  id: number;
+  socio_id: number;
+  importe: string;
+  fecha_pago: string;
+  periodo_desde: string;
+  periodo_hasta: string;
+  fecha_vencimiento: string;
+  estado_cuenta: string;
+};
+
+const CLAVE = "gymmaximum-sesion";
+
+export function leerSesion(): Sesion | null {
+  const guardada = localStorage.getItem(CLAVE);
+  if (!guardada) return null;
+  try {
+    const sesion = JSON.parse(guardada) as Sesion;
+    if (!sesion.token || sesion.rol === "socio") return null;
+    return sesion;
+  } catch {
+    return null;
+  }
+}
+
+export function guardarSesion(sesion: Sesion) {
+  localStorage.setItem(CLAVE, JSON.stringify(sesion));
+}
+
+export function cerrarSesion() {
+  localStorage.removeItem(CLAVE);
+}
+
+function mensajeError(body: unknown): string {
+  if (!body || typeof body !== "object" || !("detail" in body)) {
+    return "No se pudo completar la operación";
+  }
+  const detail = (body as { detail: unknown }).detail;
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) {
+    return detail
+      .map((item) => {
+        if (item && typeof item === "object" && "msg" in item) {
+          return String(item.msg).replace(/^Value error,\s*/i, "");
+        }
+        return String(item);
+      })
+      .join(". ");
+  }
+  return "No se pudo completar la operación";
+}
+
+export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const sesion = leerSesion();
+  const headers = new Headers(init.headers);
+  if (init.body) headers.set("Content-Type", "application/json");
+  if (sesion) headers.set("Authorization", `Bearer ${sesion.token}`);
+  const response = await fetch(`/api${path}`, { ...init, headers });
+  if (response.status === 401 && path !== "/auth/login") {
+    cerrarSesion();
+    window.location.assign("/login");
+    throw new Error("La sesión venció");
+  }
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    throw new Error(mensajeError(body));
+  }
+  return response.json() as Promise<T>;
+}
+
+export async function ingresar(nombreUsuario: string, password: string) {
+  const response = await fetch("/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nombre_usuario: nombreUsuario, password }),
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(mensajeError(body));
+  const token = (body as { access_token: string; rol: string }).access_token;
+  const rol = (body as { rol: string }).rol;
+  if (rol === "socio") {
+    throw new Error("Esta cuenta no entra al panel");
+  }
+  const me = await fetch("/api/auth/me", {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  const usuario = (await me.json()) as { nombre_usuario: string; rol: string };
+  guardarSesion({ token, nombre_usuario: usuario.nombre_usuario, rol: usuario.rol });
+}
+
+export function fecha(valor: string | null) {
+  if (!valor) return "—";
+  const [anio, mes, dia] = valor.split("-");
+  return `${dia}/${mes}/${anio}`;
+}
+
+export function pesos(valor: string | number) {
+  return Number(valor).toLocaleString("es-AR", {
+    style: "currency",
+    currency: "ARS",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+}
+
+export function entero(valor: number) {
+  return valor.toLocaleString("es-AR");
+}
+
+export function tasa(valor: number | null) {
+  if (valor === null) return "—";
+  return `${valor.toLocaleString("es-AR", { maximumFractionDigits: 1 })}%`;
+}
+
+export function cambio(valor: number | null) {
+  if (valor === null) return "sin mes anterior";
+  const signo = valor > 0 ? "+" : "";
+  return `${signo}${valor.toLocaleString("es-AR", { maximumFractionDigits: 1 })}% vs mes anterior`;
+}
+
+export function fechaHora(valor: string | null) {
+  if (!valor) return "—";
+  return `${fecha(valor.slice(0, 10))} ${valor.slice(11, 16)}`;
+}
+
+export function textoAsistencia(dias: number, ultima: string | null) {
+  if (ultima) {
+    const hoy = new Date();
+    const iso = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+    if (ultima.slice(0, 10) === iso) return "Asistió hoy";
+    return `Sin asistir hace ${dias} días`;
+  }
+  if (dias === 0) return "Sin ingresos";
+  return `Sin ingresos desde el alta, hace ${dias} días`;
+}

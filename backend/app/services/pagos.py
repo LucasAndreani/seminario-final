@@ -42,6 +42,9 @@ def registrar_pago(db: Session, gimnasio_id: int, socio_id: int, usuario_id: int
     db.add(pago)
     db.commit()
     db.refresh(pago)
+    from app.services.scores import recalcular_socio
+
+    recalcular_socio(db, gimnasio_id, socio_id)
     return _pago_out(db, pago)
 
 

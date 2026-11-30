@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -134,3 +134,11 @@ class SocioOut(BaseModel):
     estado: str
     tipo_membresia_id: int
     tipo_membresia_nombre: str
+    importe_mensual: Decimal
+    fecha_vencimiento: date | None
+    estado_cuenta: str
+    score: int | None
+    categoria_riesgo: str | None
+    tendencia: str | None
+    dias_sin_asistir: int
+    ultima_asistencia: datetime | None

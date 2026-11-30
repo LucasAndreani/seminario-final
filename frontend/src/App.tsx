@@ -1,7 +1,10 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { api, cerrarSesion, leerSesion } from "./api";
 import DashboardOperativo from "./pages/DashboardOperativo";
 import ListadoDeSocios from "./pages/ListadoDeSocios";
 import FichaDelSocio from "./pages/FichaDelSocio";
+import Login from "./pages/Login";
 import M_TricasAvanzadas from "./pages/M_TricasAvanzadas";
 import M_TricasMobile from "./pages/M_TricasMobile";
 import FichaSocioMobile2 from "./pages/FichaSocioMobile2";
@@ -10,22 +13,47 @@ import DashboardMobile2 from "./pages/DashboardMobile2";
 import Asistencia from "./pages/Asistencia";
 import AsistenciaMobile from "./pages/AsistenciaMobile";
 
+function RequireAuth() {
+  const [estado, setEstado] = useState<"revisando" | "ok" | "no">("revisando");
+
+  useEffect(() => {
+    const sesion = leerSesion();
+    if (!sesion) {
+      cerrarSesion();
+      setEstado("no");
+      return;
+    }
+    api("/auth/me")
+      .then(() => setEstado("ok"))
+      .catch(() => setEstado("no"));
+  }, []);
+
+  if (estado === "revisando") return <div className="h-full w-full bg-[#0a0a0a]" />;
+  if (estado === "no") return <Navigate to="/login" replace />;
+  return <Outlet />;
+}
+
 function App() {
   return (
     <BrowserRouter>
       <div className="h-full w-full">
         <Routes>
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
-          <Route path="/dashboard" element={<DashboardOperativo />} />
-          <Route path="/socios" element={<ListadoDeSocios />} />
-          <Route path="/socios/:id" element={<FichaDelSocio />} />
-          <Route path="/metricas" element={<M_TricasAvanzadas />} />
-          <Route path="/asistencia" element={<Asistencia />} />
-          <Route path="/mobile/dashboard" element={<DashboardMobile2 />} />
-          <Route path="/mobile/socios" element={<SociosMobile />} />
-          <Route path="/mobile/socios/:id" element={<FichaSocioMobile2 />} />
-          <Route path="/mobile/metricas" element={<M_TricasMobile />} />
-          <Route path="/mobile/asistencia" element={<AsistenciaMobile />} />
+          <Route path="/login" element={<Login />} />
+          <Route element={<RequireAuth />}>
+            <Route path="/" element={<Navigate to="/socios" replace />} />
+            <Route path="/dashboard" element={<DashboardOperativo />} />
+            <Route path="/socios" element={<ListadoDeSocios />} />
+            <Route path="/socios/:id" element={<FichaDelSocio />} />
+            <Route path="/metricas" element={<M_TricasAvanzadas />} />
+            <Route path="/asistencia" element={<Asistencia />} />
+            <Route path="/mobile/dashboard" element={<DashboardMobile2 />} />
+            <Route path="/mobile/socios" element={<SociosMobile />} />
+            <Route path="/mobile/socios/:id" element={<FichaSocioMobile2 />} />
+            <Route path="/mobile/metricas" element={<M_TricasMobile />} />
+            <Route path="/mobile/asistencia" element={<AsistenciaMobile />} />
+            <Route path="*" element={<Navigate to="/socios" replace />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </div>
     </BrowserRouter>
