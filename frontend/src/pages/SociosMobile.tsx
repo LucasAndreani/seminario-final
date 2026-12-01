@@ -64,7 +64,7 @@ export default function SociosMobile() {
         placeholder="Buscar por nombre o DNI..."
         className="h-11 w-full border border-solid border-[#e2e8f0] bg-white px-3 font-['Outfit'] text-[14px] outline-none"
       />
-      <div className="flex w-full gap-2 overflow-x-auto">
+      <div className="flex w-full flex-wrap gap-2">
         {filtros.map((item) => (
           <button
             key={item}

@@ -17,6 +17,15 @@ function filtroDe(params: URLSearchParams): Filtro {
 const campo =
   "h-10 w-full border border-solid border-[#e2e8f0] bg-white px-3 font-['Outfit'] text-[14px] text-[#0f172a] outline-none";
 
+const columnas = {
+  nombre: "min-w-[160px] flex-1 mobile:min-w-0",
+  dni: "w-24 flex-none max-xl:hidden",
+  pago: "w-24 flex-none mobile:w-16",
+  actividad: "w-24 flex-none mobile:w-20",
+  plan: "w-36 flex-none mobile:hidden",
+  vencimiento: "w-28 flex-none mobile:hidden",
+};
+
 export default function ListadoDeSocios() {
   const [params, setParams] = useSearchParams();
   const filtro = filtroDe(params);
@@ -82,7 +91,7 @@ export default function ListadoDeSocios() {
   return (
     <div className="flex h-full w-full items-stretch bg-[#f4f5f7] mobile:flex-col">
       <DesktopSidebar activeItem="socios" />
-      <div className="flex grow flex-col gap-6 overflow-y-auto px-10 py-8 mobile:px-4 mobile:py-6">
+      <div className="flex min-w-0 grow flex-col gap-6 overflow-y-auto px-10 py-8 max-xl:px-6 mobile:px-4 mobile:py-6 [&>*]:shrink-0">
         <div className="flex items-end justify-between gap-4 mobile:flex-col mobile:items-start">
           <div className="flex flex-col items-start gap-1">
             <span className="font-['Outfit'] text-[24px] font-[700] leading-[32px] text-[#0f172a]">
@@ -130,15 +139,15 @@ export default function ListadoDeSocios() {
             value={busqueda}
             onChange={(event) => setBusqueda(event.target.value)}
             placeholder="Buscar por nombre o DNI..."
-            className="h-10 w-80 border border-solid border-[#e2e8f0] bg-white px-3 font-['Outfit'] text-[14px] text-[#0f172a] outline-none mobile:w-full"
+            className="h-10 w-80 min-w-0 border border-solid border-[#e2e8f0] bg-white px-3 font-['Outfit'] text-[14px] text-[#0f172a] outline-none mobile:w-full"
           />
-          <div className="flex items-center gap-2 mobile:flex-wrap">
+          <div className="flex flex-none items-center gap-2 mobile:flex-wrap">
             {filtros.map((item) => (
               <button
                 key={item}
                 type="button"
                 onClick={() => elegir(item)}
-                className={`flex h-9 items-center px-4 font-['Outfit'] text-[14px] font-[500] ${
+                className={`flex h-9 flex-none items-center whitespace-nowrap px-4 font-['Outfit'] text-[14px] font-[500] ${
                   filtro === item
                     ? "bg-[#0a0a0a] text-white"
                     : "border border-solid border-[#e2e8f0] bg-white text-[#475569]"
@@ -162,48 +171,50 @@ export default function ListadoDeSocios() {
           </div>
         ) : null}
 
-        <div className="flex flex-col items-stretch overflow-hidden bg-white">
-          <div className="flex items-center gap-4 border-b border-solid border-[#e2e8f0] px-5 py-3">
-            <Cabecera className="flex-1">Nombre</Cabecera>
-            <Cabecera className="w-28 mobile:hidden">DNI</Cabecera>
-            <Cabecera className="w-28">Pago</Cabecera>
-            <button type="button" onClick={() => setPorScore((valor) => !valor)} className="w-32 text-right">
-              <Cabecera className="w-32 text-right">Actividad</Cabecera>
-            </button>
-            <Cabecera className="w-36 mobile:hidden">Plan</Cabecera>
-            <Cabecera className="w-40 mobile:hidden">Vencimiento</Cabecera>
+        <div className="overflow-x-auto bg-white">
+          <div className="flex w-max min-w-full flex-col items-stretch">
+            <div className="flex items-center gap-4 border-b border-solid border-[#e2e8f0] px-5 py-3 mobile:px-4">
+              <Cabecera className={columnas.nombre}>Nombre</Cabecera>
+              <Cabecera className={columnas.dni}>DNI</Cabecera>
+              <Cabecera className={columnas.pago}>Pago</Cabecera>
+              <button type="button" onClick={() => setPorScore((valor) => !valor)} className={`flex items-center text-left ${columnas.actividad}`}>
+                <Cabecera className="">Actividad</Cabecera>
+              </button>
+              <Cabecera className={columnas.plan}>Plan</Cabecera>
+              <Cabecera className={columnas.vencimiento}>Vencimiento</Cabecera>
+            </div>
+            {visibles.length === 0 ? (
+              <span className="px-5 py-6 font-['Outfit'] text-[14px] text-[#64748b]">
+                No hay socios para mostrar.
+              </span>
+            ) : null}
+            {ordenados.map((socio) => (
+              <Link
+                key={socio.id}
+                to={`/socios/${socio.id}`}
+                className="flex items-center gap-4 border-b border-solid border-[#f1f5f9] px-5 py-3.5 hover:bg-[#f8fafc] mobile:px-4"
+              >
+                <span className={`font-['Outfit'] text-[14px] font-[600] text-[#0f172a] ${columnas.nombre}`}>
+                  {socio.apellido}, {socio.nombre}
+                </span>
+                <span className={`font-['Outfit'] text-[14px] text-[#475569] ${columnas.dni}`}>
+                  {socio.dni}
+                </span>
+                <span className={`font-['Outfit'] text-[14px] font-[500] ${columnas.pago} ${clasePago(socio.estado_cuenta)}`}>
+                  {pagoDe(socio.estado_cuenta)}
+                </span>
+                <span className={`font-['Outfit'] text-[14px] font-[500] ${columnas.actividad} ${claseActividad(actividadDe(socio.score)?.etiqueta ?? "")}`}>
+                  {actividadDe(socio.score)?.etiqueta ?? "—"}
+                </span>
+                <span className={`font-['Outfit'] text-[14px] text-[#475569] ${columnas.plan}`}>
+                  {socio.tipo_membresia_nombre}
+                </span>
+                <span className={`font-['Outfit'] text-[14px] text-[#475569] ${columnas.vencimiento}`}>
+                  {fecha(socio.fecha_vencimiento)}
+                </span>
+              </Link>
+            ))}
           </div>
-          {visibles.length === 0 ? (
-            <span className="px-5 py-6 font-['Outfit'] text-[14px] text-[#64748b]">
-              No hay socios para mostrar.
-            </span>
-          ) : null}
-          {ordenados.map((socio) => (
-            <Link
-              key={socio.id}
-              to={`/socios/${socio.id}`}
-              className="flex items-center gap-4 border-b border-solid border-[#f1f5f9] px-5 py-3.5 hover:bg-[#f8fafc]"
-            >
-              <span className="flex-1 font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">
-                {socio.apellido}, {socio.nombre}
-              </span>
-              <span className="w-28 flex-none font-['Outfit'] text-[14px] text-[#475569] mobile:hidden">
-                {socio.dni}
-              </span>
-              <span className={`w-28 flex-none font-['Outfit'] text-[14px] font-[500] ${clasePago(socio.estado_cuenta)}`}>
-                {pagoDe(socio.estado_cuenta)}
-              </span>
-              <span className={`w-32 flex-none text-right font-['Outfit'] text-[14px] font-[600] ${claseActividad(actividadDe(socio.score)?.etiqueta ?? "")}`}>
-                {actividadDe(socio.score)?.etiqueta ?? "—"}
-              </span>
-              <span className="w-36 flex-none font-['Outfit'] text-[14px] text-[#475569] mobile:hidden">
-                {socio.tipo_membresia_nombre}
-              </span>
-              <span className="w-40 flex-none font-['Outfit'] text-[14px] text-[#475569] mobile:hidden">
-                {fecha(socio.fecha_vencimiento)}
-              </span>
-            </Link>
-          ))}
         </div>
       </div>
     </div>

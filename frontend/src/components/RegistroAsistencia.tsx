@@ -76,12 +76,12 @@ export default function RegistroAsistencia({
               setError("");
             }}
             placeholder="Nombre o DNI..."
-            className="h-12 flex-1 border border-solid border-[#e2e8f0] bg-white px-4 font-['Outfit'] text-[16px] text-[#0f172a] outline-none"
+            className={`h-12 border border-solid border-[#e2e8f0] bg-white px-4 font-['Outfit'] text-[16px] text-[#0f172a] outline-none ${compact ? "flex-none" : "flex-1 mobile:flex-none"}`}
           />
           <button
             type="button"
             onClick={registrar}
-            className="flex h-12 items-center bg-[#0a0a0a] px-5 font-['Outfit'] text-[14px] font-[600] text-white hover:bg-[#262626]"
+            className="flex h-12 flex-none items-center justify-center bg-[#0a0a0a] px-5 font-['Outfit'] text-[14px] font-[600] text-white hover:bg-[#262626]"
           >
             Registrar check-in
           </button>
@@ -143,7 +143,7 @@ export default function RegistroAsistencia({
         </div>
         <div className={`flex items-center gap-4 border-b border-solid border-[#e2e8f0] py-3 ${compact ? "hidden" : "mobile:hidden"}`}>
           <span className="w-16 flex-none font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">Hora</span>
-          <span className="flex-1 font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">Socio</span>
+          <span className="min-w-0 flex-1 font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">Socio</span>
           <span className="w-28 flex-none font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">DNI</span>
           <span className="w-36 flex-none font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">Plan</span>
           <span className="w-40 flex-none font-['Outfit'] text-[12px] font-[600] uppercase tracking-wide text-[#64748b]">Pago · Actividad</span>
@@ -155,22 +155,37 @@ export default function RegistroAsistencia({
           <Link
             key={ingreso.id}
             to={rutaSocio(ingreso.socio_id)}
-            className={`flex items-center gap-4 border-b border-solid border-[#e2e8f0] py-3.5 hover:bg-[#f8fafc] ${compact ? "flex-col items-start" : "mobile:flex-col mobile:items-start"}`}
+            className="flex flex-col border-b border-solid border-[#e2e8f0] py-3.5 hover:bg-[#f8fafc]"
           >
-            <span className="w-16 flex-none font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">{ingreso.hora}</span>
-            <span className="flex-1 font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">
-              {ingreso.nombre} {ingreso.apellido}
-            </span>
-            <span className={`w-28 flex-none font-['Outfit'] text-[14px] text-[#475569] ${compact ? "hidden" : "mobile:hidden"}`}>
-              {ingreso.dni}
-            </span>
-            <span className="w-36 flex-none font-['Outfit'] text-[14px] text-[#475569]">{ingreso.area}</span>
-            <span className="w-40 flex-none font-['Outfit'] text-[14px] font-[500]">
-              <span className={ingreso.estado === "Activo" ? "text-[#15803d]" : "text-[#dc2626]"}>{pagoDelIngreso(ingreso.estado)}</span>
-              <span className={claseActividad(actividadDe(ingreso.score)?.etiqueta ?? "")}>
-                {` · ${actividadDe(ingreso.score)?.etiqueta ?? "—"}`}
+            <div className={`items-center gap-4 ${compact ? "hidden" : "flex mobile:hidden"}`}>
+              <span className="w-16 flex-none font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">{ingreso.hora}</span>
+              <span className="min-w-0 flex-1 font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">
+                {ingreso.nombre} {ingreso.apellido}
               </span>
-            </span>
+              <span className="w-28 flex-none font-['Outfit'] text-[14px] text-[#475569]">{ingreso.dni}</span>
+              <span className="w-36 flex-none font-['Outfit'] text-[14px] text-[#475569]">{ingreso.area}</span>
+              <span className="w-40 flex-none font-['Outfit'] text-[14px] font-[500]">
+                <span className={ingreso.estado === "Activo" ? "text-[#15803d]" : "text-[#dc2626]"}>{pagoDelIngreso(ingreso.estado)}</span>
+                <span className={claseActividad(actividadDe(ingreso.score)?.etiqueta ?? "")}>
+                  {` · ${actividadDe(ingreso.score)?.etiqueta ?? "—"}`}
+                </span>
+              </span>
+            </div>
+            <div className={`flex-col gap-1 ${compact ? "flex" : "hidden mobile:flex"}`}>
+              <div className="flex items-baseline gap-3">
+                <span className="flex-none font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">{ingreso.hora}</span>
+                <span className="min-w-0 font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">
+                  {ingreso.nombre} {ingreso.apellido}
+                </span>
+              </div>
+              <span className="font-['Outfit'] text-[13px] font-[500]">
+                <span className="text-[#475569]">{ingreso.area} · </span>
+                <span className={ingreso.estado === "Activo" ? "text-[#15803d]" : "text-[#dc2626]"}>{pagoDelIngreso(ingreso.estado)}</span>
+                <span className={claseActividad(actividadDe(ingreso.score)?.etiqueta ?? "")}>
+                  {` · ${actividadDe(ingreso.score)?.etiqueta ?? "—"}`}
+                </span>
+              </span>
+            </div>
           </Link>
         ))}
       </div>

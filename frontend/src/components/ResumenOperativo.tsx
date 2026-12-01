@@ -48,8 +48,8 @@ export default function ResumenOperativo({
 
   return (
     <div className="flex w-full flex-col gap-6">
-      <div className="flex w-full flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col items-start gap-1">
+      <div className="flex w-full flex-wrap items-end gap-x-6 gap-y-4">
+        <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
           <span className="font-['Outfit'] text-[24px] font-[700] leading-[32px] text-[#0f172a] mobile:text-[20px]">
             Dashboard
           </span>
@@ -57,51 +57,49 @@ export default function ResumenOperativo({
             Resumen general · {datos.periodo}
           </span>
         </div>
-        <div className={`flex items-center gap-6 ${compact ? "w-full justify-between" : ""}`}>
-          <div className="flex flex-col items-end gap-1">
-            <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]">Retención</span>
-            <span className="font-['Outfit'] text-[11px] font-[500] leading-[14px] text-[#94a3b8]">de los que estaban al día al empezar el mes</span>
-            <div className="flex items-baseline gap-2">
-              <span className="font-['Outfit'] text-[18px] font-[700] leading-[24px] text-[#0f172a]">
-                {tasa(datos.retencion)}
-              </span>
-              <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#334155]">
-                {deSocios(datos.retencion_socios, datos.retencion_total)}
-              </span>
-            </div>
-            <span className={`max-w-xs text-right font-['Outfit'] text-[12px] font-[500] leading-[16px] ${tono(comparacion?.variacion ?? null)}`}>
-              {detalleRetencion(comparacion)}
+        <div className={`flex flex-col gap-1 ${compact ? "order-last w-full items-start" : "items-end mobile:order-last mobile:w-full mobile:items-start"}`}>
+          <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]">Retención</span>
+          <span className="font-['Outfit'] text-[11px] font-[500] leading-[14px] text-[#94a3b8]">de los que estaban al día al empezar el mes</span>
+          <div className="flex items-baseline gap-2">
+            <span className="font-['Outfit'] text-[18px] font-[700] leading-[24px] text-[#0f172a]">
+              {tasa(datos.retencion)}
             </span>
-            <div className="flex flex-wrap justify-end gap-1">
-              {datos.retencion_comparaciones.map((opcion) => (
-                <button
-                  key={opcion.clave}
-                  type="button"
-                  onClick={() => setComparar(opcion.clave)}
-                  className={`h-7 px-2 font-['Outfit'] text-[11px] font-[600] ${comparar === opcion.clave ? "bg-[#0a0a0a] text-white" : "border border-solid border-[#e2e8f0] bg-white text-[#334155]"}`}
-                >
-                  {opcion.etiqueta}
-                </button>
-              ))}
-            </div>
+            <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#334155]">
+              {deSocios(datos.retencion_socios, datos.retencion_total)}
+            </span>
           </div>
-          <Link to={rutaAlta} className="flex items-center gap-2 bg-[#0a0a0a] px-4 py-2 hover:bg-[#262626]">
-            <span className="font-['Outfit'] text-[14px] font-[600] leading-[20px] text-white">Nuevo socio</span>
-          </Link>
+          <span className={`font-['Outfit'] text-[12px] font-[500] leading-[16px] ${compact ? "" : "max-w-xs text-right mobile:max-w-none mobile:text-left"} ${tono(comparacion?.variacion ?? null)}`}>
+            {detalleRetencion(comparacion)}
+          </span>
+          <div className={`flex flex-wrap gap-1 ${compact ? "" : "justify-end mobile:justify-start"}`}>
+            {datos.retencion_comparaciones.map((opcion) => (
+              <button
+                key={opcion.clave}
+                type="button"
+                onClick={() => setComparar(opcion.clave)}
+                className={`h-7 px-2 font-['Outfit'] text-[11px] font-[600] ${comparar === opcion.clave ? "bg-[#0a0a0a] text-white" : "border border-solid border-[#e2e8f0] bg-white text-[#334155]"}`}
+              >
+                {opcion.etiqueta}
+              </button>
+            ))}
+          </div>
         </div>
+        <Link to={rutaAlta} className="flex flex-none items-center gap-2 bg-[#0a0a0a] px-4 py-2 hover:bg-[#262626]">
+          <span className="whitespace-nowrap font-['Outfit'] text-[14px] font-[600] leading-[20px] text-white">Nuevo socio</span>
+        </Link>
       </div>
 
-      <div className={`grid w-full border-y border-solid border-[#e2e8f0] py-4 ${compact ? "grid-cols-2" : "grid-cols-4 mobile:grid-cols-2"}`}>
-        <Indicador to={`${rutaListado}?estado=Activo`} etiqueta="Al día" valor={entero(datos.activos)} detalle={cambio(datos.activos_variacion, "fin del mes anterior")} tonoDetalle={tono(datos.activos_variacion)} />
-        <Indicador to={`${rutaListado}?segmento=En%20riesgo`} etiqueta="En riesgo" valor={entero(datos.en_riesgo)} detalle="Requieren seguimiento" borde />
-        <Indicador to={`${rutaListado}?estado=Inactivo`} etiqueta="Inactivos" valor={entero(datos.inactivos)} detalle="Dejaron de venir" borde valorClase="text-[#475569]" />
-        <Indicador to={`${rutaListado}?estado=Vencido`} etiqueta="Vencidos" valor={entero(datos.vencidos)} detalle={`Siguen viniendo · ${pesos(datos.monto_vencido)} pendientes`} tonoDetalle="text-[#dc2626]" borde valorClase="text-[#dc2626]" />
+      <div className={`grid w-full border-y border-solid border-[#e2e8f0] py-4 ${compact ? "grid-cols-2 gap-x-4 gap-y-5" : "grid-cols-4 mobile:grid-cols-2 mobile:gap-x-4 mobile:gap-y-5"}`}>
+        <Indicador compact={compact} to={`${rutaListado}?estado=Activo`} etiqueta="Al día" valor={entero(datos.activos)} detalle={cambio(datos.activos_variacion, "fin del mes anterior")} tonoDetalle={tono(datos.activos_variacion)} />
+        <Indicador compact={compact} to={`${rutaListado}?segmento=En%20riesgo`} etiqueta="En riesgo" valor={entero(datos.en_riesgo)} detalle="Requieren seguimiento" borde />
+        <Indicador compact={compact} to={`${rutaListado}?estado=Inactivo`} etiqueta="Inactivos" valor={entero(datos.inactivos)} detalle="Dejaron de venir" borde valorClase="text-[#475569]" />
+        <Indicador compact={compact} to={`${rutaListado}?estado=Vencido`} etiqueta="Vencidos" valor={entero(datos.vencidos)} detalle={`Siguen viniendo · ${pesos(datos.monto_vencido)} pendientes`} tonoDetalle="text-[#dc2626]" borde valorClase="text-[#dc2626]" />
       </div>
 
       <div className={`flex w-full items-start gap-6 ${compact ? "flex-col" : "mobile:flex-col"}`}>
         <div className="flex grow flex-col gap-6 border border-solid border-[#e2e8f0] bg-white px-6 py-6">
-          <div className="flex w-full items-start justify-between gap-4">
-            <div className="flex flex-col items-start gap-1">
+          <div className="flex w-full flex-wrap items-start justify-between gap-x-4 gap-y-2">
+            <div className="flex min-w-[220px] flex-1 flex-col items-start gap-1">
               <span className="font-['Outfit'] text-[18px] font-[700] leading-[28px] text-[#0f172a]">
                 Ingresos proyectados del mes
               </span>
@@ -109,7 +107,7 @@ export default function ResumenOperativo({
                 Membresías que vencen este mes o ya vencieron, según la renovación de los últimos 3 meses
               </span>
             </div>
-            <span className="font-['Outfit'] text-[24px] font-[700] leading-[32px] text-[#0f172a]">
+            <span className="flex-none whitespace-nowrap font-['Outfit'] text-[24px] font-[700] leading-[32px] text-[#0f172a]">
               {datos.ingresos.proyectado ? pesos(datos.ingresos.proyectado) : "—"}
             </span>
           </div>
@@ -181,6 +179,7 @@ function Indicador({
   tonoDetalle = "text-[#737373]",
   valorClase = "text-[#0a0a0a]",
   borde = false,
+  compact = false,
   to,
 }: {
   etiqueta: string;
@@ -189,17 +188,21 @@ function Indicador({
   tonoDetalle?: string;
   valorClase?: string;
   borde?: boolean;
+  compact?: boolean;
   to?: string;
 }) {
+  const marco = compact
+    ? ""
+    : `px-6 first:pl-0 last:pr-0 mobile:px-0 ${borde ? "border-l border-solid border-[#e2e8f0] mobile:border-l-0" : ""}`;
   const cuerpo = (
-    <div className={`flex flex-col items-start gap-1 px-6 first:pl-0 last:pr-0 mobile:px-0 ${borde ? "border-l border-solid border-[#e2e8f0] mobile:border-l-0" : ""}`}>
+    <div className={`flex flex-col items-start gap-1 ${to ? "" : marco}`}>
       <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]">{etiqueta}</span>
       <span className={`font-['Outfit'] text-[30px] font-[700] leading-[36px] tracking-[-0.03em] ${valorClase}`}>{valor}</span>
       <span className={`font-['Outfit'] text-[12px] font-[500] leading-[16px] ${tonoDetalle}`}>{detalle}</span>
     </div>
   );
   if (!to) return cuerpo;
-  return <Link to={to} className="hover:bg-[#f8fafc]">{cuerpo}</Link>;
+  return <Link to={to} className={`hover:bg-[#f8fafc] ${marco}`}>{cuerpo}</Link>;
 }
 
 function Fila({ titulo, detalle, monto }: { titulo: string; detalle: string; monto: string }) {

@@ -65,11 +65,11 @@ export default function MapaMetricas({ compact = false }: { compact?: boolean })
           Análisis de rendimiento y actividad del gimnasio · {datos.periodo}
         </span>
       </div>
-      <div className={`grid w-full border-y border-solid border-[#e2e8f0] py-4 ${compact ? "grid-cols-2" : "grid-cols-4 mobile:grid-cols-2"}`}>
-        <Indicador etiqueta="Check-ins" valor={entero(datos.checkins)} detalle={cambio(datos.checkins_variacion, referencia)} tonoDetalle={tono(datos.checkins_variacion)} />
-        <Indicador etiqueta="Retención" valor={tasa(datos.retencion)} detalle={[cuenta, detalleRetencion(comparacion)].filter(Boolean).join(" · ")} tonoDetalle={tono(comparacion?.variacion ?? null)} borde />
-        <Indicador etiqueta="Ocupación pico" valor={tasa(datos.ocupacion_pico)} detalle={detalleOcupacion(datos, referencia)} tonoDetalle={tono(datos.ocupacion_variacion)} borde />
-        <Indicador etiqueta="Socios al día" valor={entero(datos.socios_activos)} detalle={cambio(datos.socios_variacion, "fin del mes anterior")} tonoDetalle={tono(datos.socios_variacion)} borde />
+      <div className={`grid w-full border-y border-solid border-[#e2e8f0] py-4 ${compact ? "grid-cols-2 gap-x-4 gap-y-5" : "grid-cols-4 mobile:grid-cols-2 mobile:gap-x-4 mobile:gap-y-5"}`}>
+        <Indicador compact={compact} etiqueta="Check-ins" valor={entero(datos.checkins)} detalle={cambio(datos.checkins_variacion, referencia)} tonoDetalle={tono(datos.checkins_variacion)} />
+        <Indicador compact={compact} etiqueta="Retención" valor={tasa(datos.retencion)} detalle={[cuenta, detalleRetencion(comparacion)].filter(Boolean).join(" · ")} tonoDetalle={tono(comparacion?.variacion ?? null)} borde />
+        <Indicador compact={compact} etiqueta="Ocupación pico" valor={tasa(datos.ocupacion_pico)} detalle={detalleOcupacion(datos, referencia)} tonoDetalle={tono(datos.ocupacion_variacion)} borde />
+        <Indicador compact={compact} etiqueta="Socios al día" valor={entero(datos.socios_activos)} detalle={cambio(datos.socios_variacion, "fin del mes anterior")} tonoDetalle={tono(datos.socios_variacion)} borde />
       </div>
       <div className={`grid w-full items-start gap-6 ${compact ? "grid-cols-1" : "grid-cols-2 mobile:grid-cols-1"}`}>
         <div className="flex flex-col gap-5 border border-solid border-[#e2e8f0] bg-white px-6 py-6">
@@ -93,7 +93,7 @@ export default function MapaMetricas({ compact = false }: { compact?: boolean })
             <div className="flex items-center gap-1.5">
               <div className="w-12 flex-none" />
               {datos.dias.map((dia) => (
-                <span key={dia} className="min-w-[36px] flex-1 text-center font-['Outfit'] text-[12px] font-[500] text-[#64748b]">
+                <span key={dia} className="min-w-[28px] flex-1 text-center font-['Outfit'] text-[12px] font-[500] text-[#64748b]">
                   {dia}
                 </span>
               ))}
@@ -107,7 +107,7 @@ export default function MapaMetricas({ compact = false }: { compact?: boolean })
                     <div
                       key={`${hora}-${datos.dias[columna]}`}
                       title={`${datos.dias[columna]} ${hora}: ${valor}`}
-                      className="flex h-7 min-w-[36px] flex-1 items-center justify-center"
+                      className="flex h-7 min-w-[28px] flex-1 items-center justify-center"
                       style={{ backgroundColor: tinta.fondo }}
                     >
                       <span className="font-['Outfit'] text-[11px] font-[600]" style={{ color: tinta.texto }}>
@@ -175,15 +175,20 @@ function Indicador({
   detalle,
   tonoDetalle,
   borde = false,
+  compact = false,
 }: {
   etiqueta: string;
   valor: string;
   detalle: string;
   tonoDetalle: string;
   borde?: boolean;
+  compact?: boolean;
 }) {
+  const marco = compact
+    ? ""
+    : `px-6 first:pl-0 last:pr-0 mobile:px-0 ${borde ? "border-l border-solid border-[#e2e8f0] mobile:border-l-0" : ""}`;
   return (
-    <div className={`flex flex-col items-start gap-1 px-6 first:pl-0 last:pr-0 mobile:px-0 ${borde ? "border-l border-solid border-[#e2e8f0] mobile:border-l-0" : ""}`}>
+    <div className={`flex flex-col items-start gap-1 ${marco}`}>
       <span className="font-['Outfit'] text-[12px] font-[500] text-[#64748b]">{etiqueta}</span>
       <span className="font-['Outfit'] text-[30px] font-[700] leading-[36px] tracking-[-0.03em] text-[#0a0a0a]">{valor}</span>
       <span className={`font-['Outfit'] text-[12px] font-[500] ${tonoDetalle}`}>{detalle}</span>

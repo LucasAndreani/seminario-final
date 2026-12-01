@@ -75,7 +75,7 @@ const navItems: {
 
 export default function MobileBottomNav({ activeItem }: MobileBottomNavProps) {
   return (
-    <div className="flex w-full border-t border-solid border-[#e2e8f0] bg-[#ffffff] px-2 py-2.5 items-center justify-around">
+    <div className="flex w-full flex-none items-center justify-around border-t border-solid border-[#e2e8f0] bg-[#ffffff] px-2 py-2.5">
       {navItems.map((item) => {
         const isActive = item.id === activeItem;
         return (
