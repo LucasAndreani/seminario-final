@@ -10,7 +10,7 @@ function tono(valor: number | null) {
 export default function ResumenOperativo({
   compact = false,
   rutaSocio = (id: number) => `/socios/${id}`,
-  rutaAlta = "/socios",
+  rutaAlta = "/socios?alta=1",
   rutaListado = "/socios",
 }: {
   compact?: boolean;

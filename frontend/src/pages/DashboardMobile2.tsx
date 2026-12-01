@@ -7,7 +7,7 @@ export default function DashboardMobile2() {
       <ResumenOperativo
         compact
         rutaSocio={(id) => `/mobile/socios/${id}`}
-        rutaAlta="/socios"
+        rutaAlta="/mobile/socios?alta=1"
         rutaListado="/mobile/socios"
       />
     </MarcoMobile>

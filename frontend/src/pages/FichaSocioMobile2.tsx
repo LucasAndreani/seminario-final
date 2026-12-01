@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { actividadDe, api, claseActividad, clasePago, fecha, fechaHora, pagoDe, pesos, textoPago, vigente, type Asistencia, type Pago, type Socio } from "../api";
+import { actividadDe, api, claseActividad, clasePago, fecha, fechaHora, pagoDe, pesos, textoPago, vigente, type Asistencia, type Pago, type Socio, type TipoMembresia } from "../api";
+import { EditarSocio, NuevoPago } from "../components/FormulariosSocio";
 import MarcoMobile from "../components/MarcoMobile";
 import SeguimientoSocio from "../components/SeguimientoSocio";
 
@@ -13,11 +14,20 @@ export default function FichaSocioMobile2() {
   const [avisoAsistencia, setAvisoAsistencia] = useState("");
   const [marcaScore, setMarcaScore] = useState(0);
   const [todas, setTodas] = useState(false);
+  const [tipos, setTipos] = useState<TipoMembresia[]>([]);
+  const [editando, setEditando] = useState(false);
+  const [avisoEdicion, setAvisoEdicion] = useState("");
+  const [avisoPago, setAvisoPago] = useState("");
 
   function cargarFicha() {
-    return Promise.all([api<Socio>(`/socios/${id}`), api<Pago[]>(`/socios/${id}/pagos`)]).then(([ficha, historial]) => {
+    return Promise.all([
+      api<Socio>(`/socios/${id}`),
+      api<Pago[]>(`/socios/${id}/pagos`),
+      api<TipoMembresia[]>("/tipos-membresia"),
+    ]).then(([ficha, historial, planes]) => {
       setSocio(ficha);
       setPagos(historial);
+      setTipos(planes.filter((plan) => plan.activa));
     });
   }
 
@@ -62,6 +72,31 @@ export default function FichaSocioMobile2() {
               valorClase={vigente(socio.fecha_vencimiento) ? "text-[#15803d]" : "text-[#dc2626]"}
             />
           </Bloque>
+          <Bloque titulo="Editar socio">
+            {editando ? (
+              <EditarSocio
+                compact
+                socio={socio}
+                onGuardar={async (datos) => {
+                  setAvisoEdicion("");
+                  await api(`/socios/${socio.id}`, { method: "PATCH", body: JSON.stringify(datos) });
+                  setEditando(false);
+                  setMarcaScore((valor) => valor + 1);
+                  await cargarFicha();
+                }}
+                onError={setAvisoEdicion}
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setEditando(true)}
+                className="h-10 w-fit border border-solid border-[#0a0a0a] px-4 font-['Outfit'] text-[13px] font-[600]"
+              >
+                Modificar datos
+              </button>
+            )}
+            {avisoEdicion ? <span className="font-['Outfit'] text-[13px] text-[#b91c1c]">{avisoEdicion}</span> : null}
+          </Bloque>
           <Bloque titulo="Asistencias">
             <button
               type="button"
@@ -102,6 +137,19 @@ export default function FichaSocioMobile2() {
             ) : null}
           </Bloque>
           <Bloque titulo="Pagos">
+            <NuevoPago
+              compact
+              tipos={tipos}
+              planId={socio.tipo_membresia_id}
+              onCrear={async (datos) => {
+                setAvisoPago("");
+                await api(`/socios/${socio.id}/pagos`, { method: "POST", body: JSON.stringify(datos) });
+                setMarcaScore((valor) => valor + 1);
+                await cargarFicha();
+              }}
+              onError={setAvisoPago}
+            />
+            {avisoPago ? <span className="font-['Outfit'] text-[13px] text-[#b91c1c]">{avisoPago}</span> : null}
             {pagos.length === 0 ? (
               <span className="font-['Outfit'] text-[13px] text-[#64748b]">Todavía no hay pagos.</span>
             ) : (

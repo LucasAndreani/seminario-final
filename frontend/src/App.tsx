@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { api, cerrarSesion, leerSesion } from "./api";
 import DashboardOperativo from "./pages/DashboardOperativo";
 import ListadoDeSocios from "./pages/ListadoDeSocios";
@@ -16,8 +16,22 @@ import HistorialDePagos, { HistorialDePagosMobile } from "./pages/HistorialDePag
 import Vencimientos, { VencimientosMobile } from "./pages/Vencimientos";
 import Configuracion, { ConfiguracionMobile } from "./pages/Configuracion";
 
+const pantallaChica = window.matchMedia("(max-width: 767px)");
+
+function useCelular() {
+  return useSyncExternalStore(
+    (avisar) => {
+      pantallaChica.addEventListener("change", avisar);
+      return () => pantallaChica.removeEventListener("change", avisar);
+    },
+    () => pantallaChica.matches,
+  );
+}
+
 function RequireAuth() {
   const [estado, setEstado] = useState<"revisando" | "ok" | "no">("revisando");
+  const celular = useCelular();
+  const { pathname, search } = useLocation();
 
   useEffect(() => {
     const sesion = leerSesion();
@@ -33,6 +47,9 @@ function RequireAuth() {
 
   if (estado === "revisando") return <div className="h-full w-full bg-[#0a0a0a]" />;
   if (estado === "no") return <Navigate to="/login" replace />;
+  if (celular && !pathname.startsWith("/mobile")) {
+    return <Navigate to={`/mobile${pathname === "/" ? "/dashboard" : pathname}${search}`} replace />;
+  }
   return <Outlet />;
 }
 

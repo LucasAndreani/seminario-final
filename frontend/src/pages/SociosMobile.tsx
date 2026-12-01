@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { actividadDe, api, claseActividad, clasePago, fecha, pagoDe, type Socio } from "../api";
+import { actividadDe, api, claseActividad, clasePago, fecha, pagoDe, type Socio, type TipoMembresia } from "../api";
+import { AltaSocio } from "../components/FormulariosSocio";
 import MarcoMobile from "../components/MarcoMobile";
 
 const filtros = ["Todos", "Al día", "Vencidos", "Inactivos", "En riesgo"] as const;
@@ -20,11 +21,21 @@ export default function SociosMobile() {
   const [socios, setSocios] = useState<Socio[]>([]);
   const [busqueda, setBusqueda] = useState("");
   const [error, setError] = useState("");
+  const [tipos, setTipos] = useState<TipoMembresia[]>([]);
+  const [creando, setCreando] = useState(params.get("alta") === "1");
+  const [aviso, setAviso] = useState("");
+
+  async function cargar() {
+    const [lista, planes] = await Promise.all([
+      api<Socio[]>("/socios"),
+      api<TipoMembresia[]>("/tipos-membresia"),
+    ]);
+    setSocios(lista);
+    setTipos(planes.filter((plan) => plan.activa));
+  }
 
   useEffect(() => {
-    api<Socio[]>("/socios")
-      .then(setSocios)
-      .catch((caught) => setError(caught instanceof Error ? caught.message : "Error"));
+    cargar().catch((caught) => setError(caught instanceof Error ? caught.message : "Error"));
   }, []);
 
   const activos = socios.filter((socio) => socio.estado === "Activo").length;
@@ -52,12 +63,45 @@ export default function SociosMobile() {
 
   return (
     <MarcoMobile active="socios">
-      <div className="flex flex-col items-start gap-1">
-        <span className="font-['Outfit'] text-[22px] font-[700] leading-[28px] text-[#0f172a]">Listado de Socios</span>
-        <span className="font-['Outfit'] text-[13px] text-[#64748b]">
-          {socios.length === 1 ? "1 socio registrado" : `${socios.length} socios registrados`} · {activos} al día
-        </span>
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 flex-col items-start gap-1">
+          <span className="font-['Outfit'] text-[22px] font-[700] leading-[28px] text-[#0f172a]">Listado de Socios</span>
+          <span className="font-['Outfit'] text-[13px] text-[#64748b]">
+            {socios.length === 1 ? "1 socio registrado" : `${socios.length} socios registrados`} · {activos} al día
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setCreando((valor) => !valor);
+            setAviso("");
+          }}
+          className="flex h-10 flex-none items-center whitespace-nowrap bg-[#0a0a0a] px-4 font-['Outfit'] text-[14px] font-[600] text-white"
+        >
+          Nuevo socio
+        </button>
       </div>
+      {creando ? (
+        <AltaSocio
+          compact
+          tipos={tipos}
+          onPlan={async (nombre, importe) => {
+            await api("/tipos-membresia", {
+              method: "POST",
+              body: JSON.stringify({ nombre, importe_mensual: importe }),
+            });
+            await cargar();
+          }}
+          onCrear={async (datos) => {
+            await api("/socios", { method: "POST", body: JSON.stringify(datos) });
+            setCreando(false);
+            setAviso("");
+            await cargar();
+          }}
+          onError={setAviso}
+          aviso={aviso}
+        />
+      ) : null}
       <input
         value={busqueda}
         onChange={(event) => setBusqueda(event.target.value)}

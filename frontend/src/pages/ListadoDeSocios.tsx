@@ -1,7 +1,8 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { actividadDe, api, claseActividad, clasePago, descargar, fecha, hoyIso, leerSesion, pagoDe, pesos, type Socio, type TipoMembresia } from "../api";
+import { actividadDe, api, claseActividad, clasePago, descargar, fecha, leerSesion, pagoDe, type Socio, type TipoMembresia } from "../api";
 import DesktopSidebar from "../components/DesktopSidebar";
+import { AltaSocio } from "../components/FormulariosSocio";
 
 const filtros = ["Todos", "Al día", "Vencidos", "Inactivos", "En riesgo"] as const;
 type Filtro = (typeof filtros)[number];
@@ -13,9 +14,6 @@ function filtroDe(params: URLSearchParams): Filtro {
   if (params.get("estado") === "Activo") return "Al día";
   return "Todos";
 }
-
-const campo =
-  "h-10 w-full border border-solid border-[#e2e8f0] bg-white px-3 font-['Outfit'] text-[14px] text-[#0f172a] outline-none";
 
 const columnas = {
   nombre: "min-w-[160px] flex-1 mobile:min-w-0",
@@ -34,7 +32,7 @@ export default function ListadoDeSocios() {
   const [busqueda, setBusqueda] = useState("");
   const [porScore, setPorScore] = useState(filtro === "En riesgo");
   const [error, setError] = useState("");
-  const [creando, setCreando] = useState(false);
+  const [creando, setCreando] = useState(params.get("alta") === "1");
   const [aviso, setAviso] = useState("");
   const admin = leerSesion()?.rol === "administrador";
 
@@ -228,151 +226,5 @@ function Cabecera({ children, className }: { children: string; className: string
     >
       {children}
     </span>
-  );
-}
-
-function mesSiguiente(iso: string) {
-  const [anio, mes, dia] = iso.split("-").map(Number);
-  const fecha = new Date(anio, mes - 1, dia);
-  fecha.setMonth(fecha.getMonth() + 1);
-  const m = String(fecha.getMonth() + 1).padStart(2, "0");
-  const d = String(fecha.getDate()).padStart(2, "0");
-  return `${fecha.getFullYear()}-${m}-${d}`;
-}
-
-function AltaSocio({
-  tipos,
-  onPlan,
-  onCrear,
-  onError,
-  aviso,
-}: {
-  tipos: TipoMembresia[];
-  onPlan: (nombre: string, importe: string) => Promise<void>;
-  onCrear: (datos: Record<string, string | number>) => Promise<void>;
-  onError: (mensaje: string) => void;
-  aviso: string;
-}) {
-  const [planNombre, setPlanNombre] = useState("");
-  const [planImporte, setPlanImporte] = useState("");
-  const [nombre, setNombre] = useState("");
-  const [apellido, setApellido] = useState("");
-  const [dni, setDni] = useState("");
-  const [telefono, setTelefono] = useState("");
-  const [email, setEmail] = useState("");
-  const [tipoId, setTipoId] = useState("");
-  const hoy = hoyIso();
-  const [importe, setImporte] = useState("");
-  const [fechaPago, setFechaPago] = useState(hoy);
-  const [desde, setDesde] = useState(hoy);
-  const [hasta, setHasta] = useState(mesSiguiente(hoy));
-
-  function elegirPlan(id: string) {
-    setTipoId(id);
-    const plan = tipos.find((tipo) => String(tipo.id) === id);
-    setImporte(plan ? String(Number(plan.importe_mensual)) : "");
-    if (plan?.por_clase) setHasta(desde);
-    else if (plan) setHasta(mesSiguiente(desde));
-  }
-
-  async function crearPlan(event: FormEvent) {
-    event.preventDefault();
-    try {
-      await onPlan(planNombre, planImporte);
-      setPlanNombre("");
-      setPlanImporte("");
-    } catch (caught) {
-      onError(caught instanceof Error ? caught.message : "No se pudo crear el plan");
-    }
-  }
-
-  async function crearSocio(event: FormEvent) {
-    event.preventDefault();
-    try {
-      await onCrear({
-        nombre,
-        apellido,
-        dni,
-        telefono,
-        email,
-        tipo_membresia_id: Number(tipoId),
-        importe,
-        fecha_pago: fechaPago,
-        periodo_desde: desde,
-        periodo_hasta: hasta,
-      });
-    } catch (caught) {
-      onError(caught instanceof Error ? caught.message : "No se pudo crear el socio");
-    }
-  }
-
-  return (
-    <div className="flex flex-col gap-4 border border-solid border-[#e2e8f0] bg-white p-6">
-      {tipos.length === 0 ? (
-        <form onSubmit={crearPlan} className="flex flex-col gap-3">
-          <span className="font-['Outfit'] text-[16px] font-[600] text-[#0f172a]">
-            Primero cargá un plan
-          </span>
-          <div className="grid grid-cols-2 gap-3 mobile:grid-cols-1">
-            <input value={planNombre} onChange={(event) => setPlanNombre(event.target.value)} placeholder="Nombre del plan" className={campo} />
-            <input value={planImporte} onChange={(event) => setPlanImporte(event.target.value)} placeholder="Importe mensual" className={campo} />
-          </div>
-          <button type="submit" className="h-10 w-fit bg-[#0a0a0a] px-4 font-['Outfit'] text-[14px] font-[600] text-white">
-            Guardar plan
-          </button>
-        </form>
-      ) : (
-        <form onSubmit={crearSocio} className="flex flex-col gap-3">
-          <span className="font-['Outfit'] text-[16px] font-[600] text-[#0f172a]">Nuevo socio</span>
-          <div className="grid grid-cols-2 gap-3 mobile:grid-cols-1">
-            <input value={nombre} onChange={(event) => setNombre(event.target.value)} placeholder="Nombre" className={campo} />
-            <input value={apellido} onChange={(event) => setApellido(event.target.value)} placeholder="Apellido" className={campo} />
-            <input value={dni} onChange={(event) => setDni(event.target.value)} placeholder="DNI" className={campo} />
-            <input value={telefono} onChange={(event) => setTelefono(event.target.value)} placeholder="Teléfono" className={campo} />
-            <input value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Email" className={campo} />
-            <select value={tipoId} onChange={(event) => elegirPlan(event.target.value)} className={campo}>
-              <option value="">Plan</option>
-              {tipos.map((tipo) => (
-                <option key={tipo.id} value={tipo.id}>
-                  {tipo.nombre} · {pesos(tipo.importe_mensual)}
-                </option>
-              ))}
-            </select>
-          </div>
-          <span className="font-['Outfit'] text-[14px] font-[600] text-[#0f172a]">Primer pago</span>
-          <div className="grid grid-cols-4 gap-3 mobile:grid-cols-1">
-            <label className="flex flex-col gap-1">
-              <span className="font-['Outfit'] text-[12px] font-[600] uppercase text-[#94a3b8]">Importe</span>
-              <input value={importe} onChange={(event) => setImporte(event.target.value)} className={campo} />
-            </label>
-            <label className="flex flex-col gap-1">
-              <span className="font-['Outfit'] text-[12px] font-[600] uppercase text-[#94a3b8]">Fecha del pago</span>
-              <input type="date" value={fechaPago} onChange={(event) => setFechaPago(event.target.value)} className={campo} />
-            </label>
-            <label className="flex flex-col gap-1">
-              <span className="font-['Outfit'] text-[12px] font-[600] uppercase text-[#94a3b8]">Cubre desde</span>
-              <input
-                type="date"
-                value={desde}
-                onChange={(event) => {
-                  setDesde(event.target.value);
-                  const plan = tipos.find((tipo) => String(tipo.id) === tipoId);
-                  if (plan?.por_clase) setHasta(event.target.value);
-                }}
-                className={campo}
-              />
-            </label>
-            <label className="flex flex-col gap-1">
-              <span className="font-['Outfit'] text-[12px] font-[600] uppercase text-[#94a3b8]">Cubre hasta</span>
-              <input type="date" value={hasta} onChange={(event) => setHasta(event.target.value)} className={campo} />
-            </label>
-          </div>
-          <button type="submit" className="h-10 w-fit bg-[#0a0a0a] px-4 font-['Outfit'] text-[14px] font-[600] text-white">
-            Guardar socio
-          </button>
-        </form>
-      )}
-      {aviso ? <span className="font-['Outfit'] text-[14px] text-[#b91c1c]">{aviso}</span> : null}
-    </div>
   );
 }
