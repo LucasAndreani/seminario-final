@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api, cambio, deSocios, detalleRetencion, entero, pesos, tasa, type Dashboard } from "../api";
+import { api, cambio, entero, pesos, type Dashboard } from "../api";
 
 function tono(valor: number | null) {
   if (valor === null || valor === 0) return "text-[#737373]";
@@ -20,7 +20,6 @@ export default function ResumenOperativo({
 }) {
   const [datos, setDatos] = useState<Dashboard | null>(null);
   const [error, setError] = useState("");
-  const [comparar, setComparar] = useState("mes");
 
   useEffect(() => {
     api<Dashboard>("/dashboard")
@@ -35,7 +34,6 @@ export default function ResumenOperativo({
     return <span className="font-['Outfit'] text-[14px] text-[#b91c1c]">{error}</span>;
   }
 
-  const comparacion = datos.retencion_comparaciones.find((item) => item.clave === comparar) ?? datos.retencion_comparaciones[0];
   const cobraron =
     datos.ingresos.socios_cobrados === 1
       ? "1 socio pagó"
@@ -56,33 +54,6 @@ export default function ResumenOperativo({
           <span className="font-['Outfit'] text-[14px] font-[500] leading-[20px] text-[#64748b]">
             Resumen general · {datos.periodo}
           </span>
-        </div>
-        <div className={`flex flex-col gap-1 ${compact ? "order-last w-full items-start" : "items-end mobile:order-last mobile:w-full mobile:items-start"}`}>
-          <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#64748b]">Retención</span>
-          <span className="font-['Outfit'] text-[11px] font-[500] leading-[14px] text-[#94a3b8]">de los que estaban al día al empezar el mes</span>
-          <div className="flex items-baseline gap-2">
-            <span className="font-['Outfit'] text-[18px] font-[700] leading-[24px] text-[#0f172a]">
-              {tasa(datos.retencion)}
-            </span>
-            <span className="font-['Outfit'] text-[12px] font-[500] leading-[16px] text-[#334155]">
-              {deSocios(datos.retencion_socios, datos.retencion_total)}
-            </span>
-          </div>
-          <span className={`font-['Outfit'] text-[12px] font-[500] leading-[16px] ${compact ? "" : "max-w-xs text-right mobile:max-w-none mobile:text-left"} ${tono(comparacion?.variacion ?? null)}`}>
-            {detalleRetencion(comparacion)}
-          </span>
-          <div className={`flex flex-wrap gap-1 ${compact ? "" : "justify-end mobile:justify-start"}`}>
-            {datos.retencion_comparaciones.map((opcion) => (
-              <button
-                key={opcion.clave}
-                type="button"
-                onClick={() => setComparar(opcion.clave)}
-                className={`h-7 px-2 font-['Outfit'] text-[11px] font-[600] ${comparar === opcion.clave ? "bg-[#0a0a0a] text-white" : "border border-solid border-[#e2e8f0] bg-white text-[#334155]"}`}
-              >
-                {opcion.etiqueta}
-              </button>
-            ))}
-          </div>
         </div>
         <Link to={rutaAlta} className="flex flex-none items-center gap-2 bg-[#0a0a0a] px-4 py-2 hover:bg-[#262626]">
           <span className="whitespace-nowrap font-['Outfit'] text-[14px] font-[600] leading-[20px] text-white">Nuevo socio</span>

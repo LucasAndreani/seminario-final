@@ -61,11 +61,6 @@ export type ComparacionRetencion = {
 
 export type Dashboard = {
   periodo: string;
-  retencion: number | null;
-  retencion_socios: number | null;
-  retencion_total: number | null;
-  retencion_variacion: number | null;
-  retencion_comparaciones: ComparacionRetencion[];
   activos: number;
   activos_variacion: number | null;
   en_riesgo: number;

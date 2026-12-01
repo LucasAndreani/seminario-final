@@ -40,11 +40,6 @@ class ComparacionRetencionOut(BaseModel):
 
 class DashboardOut(BaseModel):
     periodo: str
-    retencion: float | None
-    retencion_socios: int | None
-    retencion_total: int | None
-    retencion_variacion: float | None
-    retencion_comparaciones: list[ComparacionRetencionOut]
     activos: int
     activos_variacion: float | None
     en_riesgo: int

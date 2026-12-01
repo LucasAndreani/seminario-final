@@ -342,8 +342,6 @@ def resumen(db: Session, gimnasio_id: int) -> DashboardOut:
     vencidos = [socio for socio in socios if socio.estado == EstadoSocio.VENCIDO.value]
     coberturas = _pagos_por_socio(db, gimnasio_id)
     activos_base = len(_al_dia(coberturas, inicio - timedelta(days=1), con_clases=True))
-    retencion = _retencion(coberturas, dia)
-    _guardar_metrica(db, gimnasio_id, inicio, retencion.actual)
     desde_hist = _inicio_mes(dia, -3)
     pagos = list(
         db.scalars(
@@ -420,11 +418,6 @@ def resumen(db: Session, gimnasio_id: int) -> DashboardOut:
     alertas_orden.sort(key=lambda item: (-item[0], -item[1], item[2]))
     return DashboardOut(
         periodo=_periodo(dia),
-        retencion=retencion.actual.tasa,
-        retencion_socios=retencion.actual.retenidos,
-        retencion_total=retencion.actual.total,
-        retencion_variacion=_puntos(retencion.actual.tasa, retencion.anterior),
-        retencion_comparaciones=retencion.comparaciones,
         activos=len(activos),
         activos_variacion=_variacion(len(activos), activos_base),
         en_riesgo=len(alertas_orden),
